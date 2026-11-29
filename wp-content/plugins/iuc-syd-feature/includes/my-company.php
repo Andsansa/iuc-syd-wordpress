@@ -517,8 +517,7 @@ function iuc_my_company_shortcode() {
 					</div>
 					<div class="mf-column">
 						<?php // Identifierade behov och Engagemang i communityt byggs separat och hamnar i den här kolumnen. ?>
-						<?php iuc_mc_render_participations( array() ); ?>
-					</div>
+						<?php iuc_mc_render_participations( iuc_signup_get_participations( $company->ID ) ); ?>					</div>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -680,7 +679,6 @@ function iuc_mc_render_participations( $participations ) {
 			<?php endforeach; ?>
 		</ul>
 		<?php endif; ?>
-		<span class="mf-badge mf-badge-waiting mf-badge-standalone">kommer ksk senare</span>
 	</section>
 	<?php
 }

@@ -430,6 +430,7 @@ function iuc_news_shortcode( $atts ) {
 		<p class="iuc-news-lead">
 			Det senaste från IUC Syd: nyheter och kommande event i nätverket.
 		</p>
+		<?php iuc_signup_render_notice(); ?>
 
 		<?php if ( $show_tabs ) : ?>
 			<nav class="iuc-news-tabs" aria-label="Filtrera">
@@ -473,6 +474,9 @@ function iuc_news_shortcode( $atts ) {
 								<span class="iuc-news-badge">
 									<?php echo esc_html( isset( $types[ $type ] ) ? $types[ $type ] : '' ); ?>
 								</span>
+																<?php if ( 'event' === $type ) : ?>
+									<?php iuc_signup_render_badge( $item->ID ); ?>
+								<?php endif; ?>
 
 								<h2><?php echo esc_html( get_the_title( $item ) ); ?></h2>
 
@@ -493,6 +497,9 @@ function iuc_news_shortcode( $atts ) {
 						<div class="iuc-news-body">
 							<?php echo wp_kses_post( apply_filters( 'the_content', $item->post_content ) ); ?>
 						</div>
+												<?php if ( 'event' === $type ) : ?>
+							<?php iuc_signup_render_button( $item->ID ); ?>
+						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>
 			</div>

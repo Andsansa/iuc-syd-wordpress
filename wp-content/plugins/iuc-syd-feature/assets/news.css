@@ -287,6 +287,76 @@ a.iuc-news-page-link:focus-visible {
   font-weight: 700;
 }
 
+/* Event sign-up ------------------------------------------------------- */
+
+/* Shown next to the type badge when the member's company is signed up. */
+.iuc-news-event .iuc-news-badge-signed {
+  background: var(--iuc-white);
+  color: var(--iuc-petrol);
+}
+
+.iuc-news-signup {
+  margin: 1.5rem 0 0;
+}
+
+/* Pill buttons. The event plate is petrol, so the button is inverted.
+ * Drivkraft is not used here because the date box already uses Guld. */
+.iuc-news-button {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--iuc-white);
+  border-radius: 999px;
+  background: var(--iuc-white);
+  color: var(--iuc-petrol);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.iuc-news-button:hover {
+  border-color: var(--iuc-syre);
+  background: var(--iuc-syre);
+}
+
+.iuc-news-button-quiet,
+.iuc-news-button-quiet:hover {
+  background: transparent;
+  color: var(--iuc-white);
+}
+
+.iuc-news-button-quiet:hover {
+  text-decoration: underline;
+}
+
+.iuc-news-button:focus-visible {
+  outline: 3px solid var(--iuc-white);
+  outline-offset: 2px;
+}
+
+.iuc-news-signup-note {
+  margin: 1.5rem 0 0;
+  color: var(--iuc-syre);
+  font-size: 0.95rem;
+}
+
+/* Message after a sign-up. */
+.iuc-news-notice {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--iuc-petrol);
+  border-radius: 6px;
+  background: var(--iuc-syre);
+  color: var(--iuc-petrol);
+  font-weight: 700;
+}
+
+.iuc-news-notice.is-error {
+  border-left-color: #a33a2c;
+  background: var(--iuc-white);
+  color: #a33a2c;
+}
 /* Small screens ------------------------------------------------------ */
 
 @media (max-width: 600px) {
@@ -315,3 +385,4 @@ a.iuc-news-page-link:focus-visible {
     padding-right: 1rem;
   }
 }
+
