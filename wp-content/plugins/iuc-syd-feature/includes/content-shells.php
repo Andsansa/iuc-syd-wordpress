@@ -15,24 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function iuc_shell_pages() {
 	return array(
-		'iuc-syd-posts'    => array(
-			'title'   => 'Inlägg',
-			'menu'    => 'Inlägg',
-			'intro'   => 'Nyheter och inlägg som publiceras i medlemsportalen.',
-			'button'  => 'Nytt inlägg',
-			'type'    => 'list',
-			'search'  => 'Sök på rubrik eller författare…',
-			'filters' => array(
-				'Status'   => array( 'Alla', 'Publicerade', 'Utkast', 'Schemalagda' ),
-				'Kategori' => array( 'Alla kategorier', 'Nyheter', 'Event', 'Kunskap' ),
-			),
-			'cols'    => array( 'Rubrik', 'Författare', 'Kategori', 'Datum', 'Status' ),
-			'rows'    => array(
-				array( 'Exempelrubrik: Ny kurs i automation', 'Redaktör', 'Nyheter', '12 nov 2026', 'Publicerad' ),
-				array( 'Exempelrubrik: Nätverksträff i december', 'Redaktör', 'Event', '8 nov 2026', 'Utkast' ),
-				array( 'Exempelrubrik: Så kommer du igång med AI', 'Redaktör', 'Kunskap', '2 nov 2026', 'Publicerad' ),
-			),
-		),
 		'iuc-syd-media'    => array(
 			'title'   => 'Media',
 			'menu'    => 'Media',

@@ -39,16 +39,6 @@
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
      "status": "Deltar"
-    },
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -85,11 +75,6 @@
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
      "status": "Deltar"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -121,13 +106,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "ystad",
@@ -159,11 +138,6 @@
    ],
    "participation": [
     {
-     "name": "Webinar: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
-    },
-    {
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
      "status": "Deltar"
@@ -193,13 +167,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Workshop: Effektivisering och 5S",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "skane-ytbehandling",
@@ -224,7 +192,8 @@
      "vis": "Endast IUC Syd"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 3
   },
   {
    "key": "lunds-automation",
@@ -255,16 +224,6 @@
     }
    ],
    "participation": [
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
     {
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
@@ -305,11 +264,6 @@
      "name": "Hållbarhetsforum",
      "sub": "Genomfört i september",
      "status": "Deltog"
-    },
-    {
-     "name": "Webinar: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -336,13 +290,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Workshop: Effektivisering och 5S",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "kristianstad-elektronik",
@@ -367,7 +315,8 @@
      "vis": "Endast IUC Syd"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 5
   },
   {
    "key": "hassleholm-maskin",
@@ -433,7 +382,8 @@
      "vis": "Endast IUC Syd"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 8
   },
   {
    "key": "malmo-verktyg",
@@ -468,11 +418,6 @@
      "name": "Hållbarhetsforum",
      "sub": "Genomfört i september",
      "status": "Deltog"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -499,13 +444,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Workshop: Effektivisering och 5S",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "kristianstad-plast",
@@ -530,7 +469,8 @@
      "vis": "Endast IUC Syd"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 11
   },
   {
    "key": "lomma-fordon",
@@ -570,11 +510,6 @@
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
      "status": "Deltar"
-    },
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -612,16 +547,6 @@
     }
    ],
    "participation": [
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
     {
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
@@ -662,7 +587,8 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 14
   },
   {
    "key": "angelholm-flyg",
@@ -702,16 +628,6 @@
      "name": "Hållbarhetsspåret",
      "sub": "Genomfört i september",
      "status": "Deltog"
-    },
-    {
-     "name": "Workshop: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -743,23 +659,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Workshop: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Kompetensförsörjning",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "hoor-packaging",
@@ -804,11 +704,6 @@
      "name": "Produktionslyftet",
      "sub": "Pågående projekt",
      "status": "Deltar"
-    },
-    {
-     "name": "Workshop: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
     }
    ]
   },
@@ -835,23 +730,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Workshop: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Nätverksträff: Automation",
-     "sub": "14 okt · Anmälan via Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "kavlinge-sensor",
@@ -886,7 +765,8 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 17
   },
   {
    "key": "osby-tra",
@@ -947,7 +827,8 @@
      "vis": "Endast IUC Syd"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 20
   },
   {
    "key": "tomelilla-metall",
@@ -982,23 +863,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Nätverksträff: Kompetensförsörjning",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    },
-    {
-     "name": "Workshop: Cybersäkerhet",
-     "sub": "22 okt · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "bromolla-robot",
@@ -1069,7 +934,8 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 24
   },
   {
    "key": "vellinge-3d",
@@ -1099,13 +965,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Kickstart AI",
-     "sub": "Anmälan via Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   },
   {
    "key": "landskrona-logistik",
@@ -1130,13 +990,7 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": [
-    {
-     "name": "Nätverksträff: Kompetensförsörjning",
-     "sub": "5 nov · Ungapped",
-     "status": "Anmäld"
-    }
-   ]
+   "participation": []
   }
  ],
  "users": [
@@ -1149,7 +1003,8 @@
    "status": "approved",
    "registered_days_ago": 60,
    "consent": true,
-   "phone": "040-000 00 01"
+   "phone": "040-000 00 01",
+   "company_consent": true
   },
   {
    "login": "peter.ek",
@@ -1160,7 +1015,8 @@
    "status": "approved",
    "registered_days_ago": 55,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "sara.holm",
@@ -1182,7 +1038,8 @@
    "status": "approved",
    "registered_days_ago": 50,
    "consent": true,
-   "phone": "046-100 20 31"
+   "phone": "046-100 20 31",
+   "company_consent": true
   },
   {
    "login": "karin.dahl",
@@ -1204,7 +1061,8 @@
    "status": "approved",
    "registered_days_ago": 33,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "lena.hakansson",
@@ -1215,7 +1073,8 @@
    "status": "approved",
    "registered_days_ago": 45,
    "consent": true,
-   "phone": "042-200 30 41"
+   "phone": "042-200 30 41",
+   "company_consent": true
   },
   {
    "login": "tomas.wiberg",
@@ -1248,7 +1107,8 @@
    "status": "approved",
    "registered_days_ago": 40,
    "consent": true,
-   "phone": "0411-300 41"
+   "phone": "0411-300 41",
+   "company_consent": true
   },
   {
    "login": "olof.berg",
@@ -1270,7 +1130,8 @@
    "status": "approved",
    "registered_days_ago": 38,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "johan.nilsson",
@@ -1281,7 +1142,8 @@
    "status": "approved",
    "registered_days_ago": 36,
    "consent": true,
-   "phone": "0410-400 51"
+   "phone": "0410-400 51",
+   "company_consent": true
   },
   {
    "login": "ida.persson",
@@ -1292,7 +1154,8 @@
    "status": "approved",
    "registered_days_ago": 30,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "bo.karlsson",
@@ -1314,7 +1177,8 @@
    "status": "approved",
    "registered_days_ago": 70,
    "consent": true,
-   "phone": "046-600 70 81"
+   "phone": "046-600 70 81",
+   "company_consent": true
   },
   {
    "login": "emma.lund",
@@ -1325,7 +1189,8 @@
    "status": "approved",
    "registered_days_ago": 65,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "viktor.aberg",
@@ -1347,7 +1212,8 @@
    "status": "approved",
    "registered_days_ago": 48,
    "consent": true,
-   "phone": "042-700 80 91"
+   "phone": "042-700 80 91",
+   "company_consent": true
   },
   {
    "login": "jonas.berglund",
@@ -1358,7 +1224,8 @@
    "status": "approved",
    "registered_days_ago": 47,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "mats.holmgren",
@@ -1369,7 +1236,8 @@
    "status": "approved",
    "registered_days_ago": 52,
    "consent": true,
-   "phone": "0413-800 91"
+   "phone": "0413-800 91",
+   "company_consent": true
   },
   {
    "login": "lisa.sjogren",
@@ -1380,7 +1248,8 @@
    "status": "approved",
    "registered_days_ago": 51,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "viktor.sandell",
@@ -1402,7 +1271,8 @@
    "status": "approved",
    "registered_days_ago": 58,
    "consent": true,
-   "phone": "0451-100 11 13"
+   "phone": "0451-100 11 13",
+   "company_consent": true
   },
   {
    "login": "oskar.nyberg",
@@ -1435,7 +1305,8 @@
    "status": "approved",
    "registered_days_ago": 62,
    "consent": true,
-   "phone": "040-300 13 15"
+   "phone": "040-300 13 15",
+   "company_consent": true
   },
   {
    "login": "sofia.axelsson",
@@ -1446,7 +1317,8 @@
    "status": "approved",
    "registered_days_ago": 61,
    "consent": true,
-   "phone": ""
+   "phone": "",
+   "company_consent": true
   },
   {
    "login": "anders.wallin",
@@ -2001,6 +1873,195 @@
    "status": "answered",
    "days_ago": 12,
    "message": "Vi har en fråga till er som vi inte hittat svar på: intresse för nätverksträff i Kristianstad. Hör gärna av er via mejl eller telefon."
+  }
+ ],
+ "news": [
+  {
+   "key": "n-kickstart",
+   "type": "event",
+   "title": "Kickstart AI – höstens workshop",
+   "text": "Introduktionsworkshop för medlemsföretag som vill komma igång med AI i produktionen. Begränsat antal platser, anmäl ert företag här.",
+   "days": 12,
+   "time": "09:00",
+   "location": "IUC Syd, Malmö",
+   "status": "publish",
+   "signups": [
+    "hoglunds",
+    "nordisk",
+    "ystad",
+    "helsingborgs-plast",
+    "sydstal",
+    "lunds-automation",
+    "lomma-fordon",
+    "simrishamn-livs",
+    "staffanstorp-cnc",
+    "tomelilla-metall",
+    "vellinge-3d"
+   ]
+  },
+  {
+   "key": "n-natverk-automation",
+   "type": "event",
+   "title": "Nätverksträff: Automation i små serier",
+   "text": "Möt andra tillverkare och dela erfarenheter av robotisering i små serier. Lunch ingår.",
+   "days": 20,
+   "time": "13:00",
+   "location": "Lunds Automation, Lund",
+   "status": "publish",
+   "signups": [
+    "nordisk",
+    "sydstal",
+    "lunds-automation",
+    "hoglunds",
+    "malmo-verktyg",
+    "simrishamn-livs",
+    "angelholm-flyg",
+    "sodersslatt-kabel",
+    "staffanstorp-cnc"
+   ]
+  },
+  {
+   "key": "n-cyber",
+   "type": "event",
+   "title": "Workshop: Cybersäkerhet i produktionsnätet",
+   "text": "En praktisk förmiddag om hur ni skyddar maskiner och styrsystem. Ta gärna med er IT-ansvarig.",
+   "days": 33,
+   "time": "08:30",
+   "location": "Digitalt (Teams)",
+   "status": "publish",
+   "signups": [
+    "hoglunds",
+    "trelleborg",
+    "ystad",
+    "helsingborgs-plast",
+    "angelholm-flyg",
+    "sodersslatt-kabel",
+    "hoor-packaging",
+    "staffanstorp-cnc",
+    "tomelilla-metall"
+   ]
+  },
+  {
+   "key": "n-hallbarhet",
+   "type": "event",
+   "title": "Hållbarhetsspåret – avslutande seminarium",
+   "text": "Deltagande företag presenterar vad de lärt sig om energi, material och cirkulära flöden.",
+   "days": 45,
+   "time": "10:00",
+   "location": "Kristianstad",
+   "status": "publish",
+   "signups": [
+    "angelholm-flyg",
+    "hoor-packaging",
+    "bromolla-robot"
+   ]
+  },
+  {
+   "key": "n-5s",
+   "type": "event",
+   "title": "Workshop: Effektivisering och 5S",
+   "text": "Praktisk workshop om 5S och flödeseffektivisering i verkstaden. Ta gärna med en kollega från produktionen.",
+   "days": 27,
+   "time": "09:00",
+   "location": "Hässleholms Maskinverkstad, Hässleholm",
+   "status": "publish",
+   "signups": [
+    "trelleborg",
+    "eslov-svets",
+    "lundagard-mekanik"
+   ]
+  },
+  {
+   "key": "n-kompetens",
+   "type": "event",
+   "title": "Nätverksträff: Kompetensförsörjning",
+   "text": "Hur hittar och behåller vi rätt kompetens? Erfarenhetsutbyte mellan medlemsföretag.",
+   "days": 38,
+   "time": "13:00",
+   "location": "IUC Syd, Malmö",
+   "status": "publish",
+   "signups": [
+    "sodersslatt-kabel",
+    "tomelilla-metall",
+    "landskrona-logistik"
+   ]
+  },
+  {
+   "key": "n-produktionslyftet-genomfort",
+   "type": "event",
+   "title": "Produktionslyftet – kickoff",
+   "text": "Kickoff för höstens deltagare. Eventet är genomfört.",
+   "days": -9,
+   "time": "09:00",
+   "location": "Helsingborg",
+   "status": "publish",
+   "signups": [
+    "hoglunds",
+    "sydstal",
+    "nordisk",
+    "ystad",
+    "lunds-automation",
+    "hassleholm-maskin",
+    "lomma-fordon",
+    "simrishamn-livs",
+    "hoor-packaging",
+    "osby-tra"
+   ]
+  },
+  {
+   "key": "n-utkast-event",
+   "type": "event",
+   "title": "Studiebesök hos ett medlemsföretag (utkast)",
+   "text": "Preliminär plan, datum inte spikat än.",
+   "days": 60,
+   "time": "",
+   "location": "",
+   "status": "draft",
+   "signups": []
+  },
+  {
+   "key": "n-ny-rapport",
+   "type": "news",
+   "title": "Ny rapport: kompetensbehov i skånsk industri",
+   "text": "IUC Syd har sammanställt en rapport om vilka kompetenser medlemsföretagen behöver de kommande åren. Läs den och hör av er om ni vill diskutera resultaten.",
+   "days": -2,
+   "time": "",
+   "location": "",
+   "status": "publish",
+   "signups": []
+  },
+  {
+   "key": "n-finansiering",
+   "type": "news",
+   "title": "Öppet för ansökan: stöd till automationsprojekt",
+   "text": "Nu kan medlemsföretag söka stöd för förstudier inom automation. Kontakta oss så hjälper vi till med ansökan.",
+   "days": -6,
+   "time": "",
+   "location": "",
+   "status": "publish",
+   "signups": []
+  },
+  {
+   "key": "n-ny-medlem",
+   "type": "news",
+   "title": "Välkommen till nya medlemmar i höst",
+   "text": "Flera nya företag har blivit medlemmar i portalen. Kika under Medlemsföretag och hör av er om ni vill samarbeta.",
+   "days": -12,
+   "time": "",
+   "location": "",
+   "status": "publish",
+   "signups": []
+  },
+  {
+   "key": "n-nyhetsbrev",
+   "type": "news",
+   "title": "Nyhetsbrevet: höstens aktiviteter",
+   "text": "Här är en sammanfattning av aktiviteterna som är på gång.",
+   "days": -20,
+   "time": "",
+   "location": "",
+   "status": "publish",
+   "signups": []
   }
  ]
 }

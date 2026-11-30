@@ -480,6 +480,41 @@ function iuc_admin_initials( $name ) {
 	return $initials ? $initials : '?';
 }
 
+/**
+ * Date of a post for display. Pending posts have no GMT date stored (it is
+ * 0000-00-00), so the local date is used when that is the case.
+ */
+function iuc_admin_post_date( $post ) {
+	$post = get_post( $post );
+
+	if ( ! $post ) {
+		return '';
+	}
+
+	$stamp = ( '' === $post->post_date_gmt || 0 === strpos( $post->post_date_gmt, '0000' ) )
+		? strtotime( $post->post_date )
+		: strtotime( $post->post_date_gmt . ' UTC' ) + (int) ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS );
+
+	return $stamp ? wp_date( 'j M Y', $stamp, new DateTimeZone( 'UTC' ) ) : '';
+}
+
+/**
+ * Keep the IUC Syd pages clean: WordPress and plugin notices (password
+ * reminders, update nags) are not shown above our own layout.
+ */
+function iuc_admin_hide_foreign_notices() {
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+	if ( 0 !== strpos( $page, 'iuc-syd' ) ) {
+		return;
+	}
+
+	remove_all_actions( 'admin_notices' );
+	remove_all_actions( 'all_admin_notices' );
+	remove_all_actions( 'user_admin_notices' );
+}
+add_action( 'in_admin_header', 'iuc_admin_hide_foreign_notices', 1 );
+
 function iuc_admin_render_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -592,7 +627,7 @@ function iuc_admin_render_page() {
 							<span class="iuc-avatar" aria-hidden="true"><?php echo esc_html( iuc_admin_initials( $company_post->post_title ) ); ?></span>
 							<div>
 								<strong><a href="<?php echo esc_url( iuc_company_card_url( $company_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $company_post ) ); ?></a></strong>
-								<span class="iuc-meta">Skapad <?php echo esc_html( date_i18n( 'j M Y', strtotime( $company_post->post_date_gmt . ' UTC' ) ) ); ?></span>
+								<span class="iuc-meta">Skapad <?php echo esc_html( iuc_admin_post_date( $company_post ) ); ?></span>
 							</div>
 						</div>
 						<?php

@@ -343,6 +343,17 @@ function iuc_company_render_card( $company ) {
 	$deltar  = get_post_meta( $id, 'iuc_participation', true );
 	$needs   = is_array( $needs ) ? $needs : array();
 	$deltar  = is_array( $deltar ) ? $deltar : array();
+
+	// Riktiga anmälningar till event (event-signups.php) visas efter de manuellt inlagda.
+	if ( function_exists( 'iuc_signup_get_participations' ) ) {
+		foreach ( iuc_signup_get_participations( $id ) as $signup ) {
+			$deltar[] = array(
+				'name'   => $signup['title'],
+				'sub'    => $signup['detail'],
+				'status' => 'Anmäld',
+			);
+		}
+	}
 	$kommun  = iuc_company_meta( $id, 'iuc_kommun' );
 	$bransch = iuc_company_meta( $id, 'iuc_industry' );
 	$desc    = iuc_company_meta( $id, 'iuc_description' );

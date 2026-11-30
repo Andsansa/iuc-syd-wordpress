@@ -27,6 +27,11 @@ require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-view.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-link.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/user-admin.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/request-admin.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/news-events.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/my-company.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/event-signups.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/news-admin.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/startsida.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/content-shells.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/mock-data.php';
 
