@@ -156,7 +156,7 @@
 	width: 34px;
 	height: 34px;
 	border-radius: 50%;
-	background-color: var(--iuc-drivkraft);
+	background-color: var(--iuc-white);
 	color: var(--iuc-petrol);
 	font-weight: 800;
 	font-size: 13px;
@@ -250,7 +250,7 @@
 	font-size: 13px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
-	color: var(--iuc-drivkraft);
+	color: var(--iuc-syre);
 	margin-bottom: 8px;
 }
 
@@ -342,7 +342,7 @@
 
 .iuc-col-network {
 	background-color: var(--iuc-white);
-	border: 2px solid var(--iuc-syre);
+	border: 1px solid var(--iuc-border);
 	border-radius: var(--iuc-radius);
 	padding: 22px;
 	display: flex;
@@ -665,8 +665,8 @@
 }
 
 .iuc-tag--iuc-answered {
-	background-color: var(--iuc-petrol);
-	color: var(--iuc-drivkraft);
+	background-color: var(--iuc-petrol-dark);
+	color: var(--iuc-white);
 }
 
 .iuc-post-card__body {
@@ -807,6 +807,19 @@
 	gap: 10px;
 }
 
+.iuc-hero__card-title {
+	color: var(--iuc-white);
+	font-size: 24px;
+	font-weight: 800;
+	margin: 0 0 10px;
+	line-height: 1.25;
+}
+
+.iuc-card--petrol-outline {
+	background-color: var(--iuc-white);
+	border: 2px solid var(--iuc-petrol);
+}
+
 /* Systemfeedback Toast */
 .iuc-toast {
 	position: fixed;
@@ -820,6 +833,7 @@
 	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 	z-index: 200;
 }
+
 
 /* Responsivitet */
 @media (max-width: 960px) {

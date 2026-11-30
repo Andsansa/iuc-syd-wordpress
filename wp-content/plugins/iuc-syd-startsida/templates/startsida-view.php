@@ -77,7 +77,7 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 			<!-- Visuellt industri-kort med bild + snabbknapp (efterfrågat av Helen & Linda) -->
 			<aside class="iuc-hero__card">
 				<div class="iuc-hero__card-body">
-					<h2 class="iuc-gold-heading">Behöver ni bolla en utmaning?</h2>
+					<h2 class="iuc-hero__card-title">Behöver ni bolla en utmaning?</h2>
 					<p>Ställ en fråga till nätverket eller skicka ett personligt ärende direkt till IUC Syds rådgivare.</p>
 					<div class="iuc-hero__card-actions">
 						<button type="button" class="iuc-btn iuc-btn--drivkraft" data-open-modal="iuc-new-post-modal">
@@ -277,7 +277,7 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 			</div>
 
 			<!-- Personlig kontakt med IUC Syd -->
-			<div class="iuc-card iuc-card--syre" id="personlig-kontakt">
+			<div class="iuc-card iuc-card--petrol-outline" id="personlig-kontakt">
 				<h3>Ett behov som bara ska till IUC Syd?</h3>
 				<p>Vill ni diskutera en utmaning konfidentiellt innan ni delar den öppet? Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.</p>
 				<a href="#personligt-formular" class="iuc-btn iuc-btn--petrol-drivkraft">
