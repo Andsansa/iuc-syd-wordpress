@@ -1,6 +1,7 @@
 /* ==========================================================================
    IUC Syd Medlemsportal – Grafisk profil & Startsida
    ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 
 :root {
 	--iuc-petrol: #036e78;
@@ -14,8 +15,7 @@
 	--iuc-muted: #4b5d60;
 	--iuc-border: #cbd9db;
 	--iuc-radius: 10px;
-	--iuc-font: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
-}
+	--iuc-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
 .iuc-portal-wrapper {
 	font-family: var(--iuc-font);
@@ -59,40 +59,24 @@
 .iuc-logo {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
+	gap: 12px;
 	text-decoration: none;
 	color: var(--iuc-white);
 }
 
-.iuc-logo__circle {
-	width: 44px;
-	height: 44px;
-	border-radius: 50%;
-	background-color: var(--iuc-white);
-	color: var(--iuc-petrol);
-	font-weight: 900;
-	font-size: 15px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	letter-spacing: 0.04em;
+.iuc-logo__img {
+	height: 42px;
+	width: auto;
+	display: block;
 }
 
-.iuc-logo__text {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.1;
-}
-
-.iuc-logo__text strong {
-	font-size: 18px;
-	letter-spacing: 0.03em;
-}
-
-.iuc-logo__text small {
+.iuc-logo__portal-label {
 	font-size: 11px;
-	letter-spacing: 0.08em;
+	font-weight: 700;
+	letter-spacing: 0.1em;
 	color: var(--iuc-syre);
+	border-left: 1px solid rgba(255, 255, 255, 0.35);
+	padding-left: 12px;
 }
 
 .iuc-nav {
@@ -410,6 +394,19 @@
 
 .iuc-card--featured {
 	border-left: 5px solid var(--iuc-petrol);
+}
+
+.iuc-card__media {
+	margin: -20px -20px 16px -20px;
+	overflow: hidden;
+	border-radius: 6px 6px 0 0;
+}
+
+.iuc-card__image {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	display: block;
 }
 
 .iuc-card__header {
@@ -821,52 +818,77 @@
 	z-index: 200;
 }
 
+/* Sidfot */
+.iuc-footer {
+	background-color: var(--iuc-petrol);
+	color: var(--iuc-white);
+	border-top: 4px solid var(--iuc-drivkraft);
+	padding: 36px 0;
+	margin-top: 24px;
+}
+
+.iuc-footer__inner {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr 1fr 1fr;
+	gap: 24px;
+	align-items: start;
+}
+
+.iuc-footer__logo {
+	height: 48px;
+	width: auto;
+	display: block;
+	margin-bottom: 10px;
+}
+
+.iuc-footer__org,
+.iuc-footer__copy {
+	margin: 0;
+	font-size: 13px;
+	color: var(--iuc-syre);
+}
+
+.iuc-footer__col h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--iuc-drivkraft);
+	letter-spacing: 0.04em;
+}
+
+.iuc-footer__col p {
+	margin: 0 0 6px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--iuc-white);
+}
+
+.iuc-footer__col a {
+	color: var(--iuc-white);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.iuc-footer__col a:hover {
+	color: var(--iuc-drivkraft);
+}
+
 /* Responsivitet */
 @media (max-width: 960px) {
 	.iuc-hero__grid,
 	.iuc-main-grid {
 		grid-template-columns: 1fr;
 	}
+
+	.iuc-footer__inner {
+		grid-template-columns: 1fr 1fr;
+	}
 }
 
-/* Dölj temats standard-header, sidfot och sidmarginaler på startsidan */
-body.home header.wp-block-template-part,
-body.home footer.wp-block-template-part {
-	display: none !important;
-}
-
-body.home .wp-site-blocks,
-body.home main.wp-block-group,
-body.home .entry-content {
-	padding: 0 !important;
-	margin: 0 !important;
-	max-width: 100% !important;
-}
-
-/* Tvinga fullbredd i Twenty Twenty-Five / Gutenberg på alla sidor med portalen */
-body:has(.iuc-portal-wrapper) {
-	margin: 0 !important;
-	padding: 0 !important;
-	background-color: #ffffff !important;
-}
-
-body:has(.iuc-portal-wrapper) header.wp-block-template-part,
-body:has(.iuc-portal-wrapper) footer.wp-block-template-part {
-	display: none !important;
-}
-
-body:has(.iuc-portal-wrapper) .wp-site-blocks,
-body:has(.iuc-portal-wrapper) .is-layout-constrained,
-body:has(.iuc-portal-wrapper) .is-layout-constrained > *,
-body:has(.iuc-portal-wrapper) .wp-block-group,
-body:has(.iuc-portal-wrapper) .wp-block-post-content,
-body:has(.iuc-portal-wrapper) .iuc-portal-wrapper {
-	max-width: none !important;
-	width: 100% !important;
-	margin-left: 0 !important;
-	margin-right: 0 !important;
-	padding-left: 0 !important;
-	padding-right: 0 !important;
+@media (max-width: 560px) {
+	.iuc-footer__inner {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* Justera sticky-menyn när WordPress admin-bar visas högst upp */

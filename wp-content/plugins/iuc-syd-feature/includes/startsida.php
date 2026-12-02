@@ -171,6 +171,10 @@ function iuc_startsida_get_data() {
 		);
 	}
 
+	$default_image = plugin_dir_url( __DIR__ ) . 'assets/images/featured-industri.png';
+
+$default_image = IUC_PORTAL_FEATURES_URL . 'assets/images/featured-industri.png';
+
 	// The soonest event is pinned at the top; without one, the latest news item.
 	if ( $upcoming ) {
 		$first    = $upcoming[0];
@@ -180,6 +184,7 @@ function iuc_startsida_get_data() {
 			'title'    => get_the_title( $first ),
 			'excerpt'  => wp_trim_words( wp_strip_all_tags( $first->post_content ), 30 ),
 			'deadline' => $stamp ? date_i18n( 'j F Y', $stamp ) : '',
+			'image'    => get_the_post_thumbnail_url( $first->ID, 'large' ) ?: $default_image,
 			'cta_text' => 'Läs mer och anmäl',
 			'cta_url'  => $news,
 		);
@@ -189,6 +194,7 @@ function iuc_startsida_get_data() {
 			'title'    => 'Inga kommande aktiviteter just nu',
 			'excerpt'  => 'Nya event publiceras här så fort de är klara.',
 			'deadline' => '',
+			'image'    => $default_image,
 			'cta_text' => 'Se alla nyheter',
 			'cta_url'  => $news,
 		);

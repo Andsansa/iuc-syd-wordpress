@@ -15,14 +15,15 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 	<header class="iuc-topbar">
 		<div class="iuc-topbar__inner">
 			<!-- Klickbar logotyp enligt användartest -->
+			<!-- Klickbar SVG-logotyp -->
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="iuc-logo" aria-label="Gå till startsidan för IUC Syd Medlemsportal">
-				<span class="iuc-logo__circle">IUC</span>
-				<span class="iuc-logo__text">
-					<strong>SYD</strong>
-					<small>MEDLEMSPORTAL</small>
-				</span>
+				<img
+					src="<?php echo esc_url( plugin_dir_url( __DIR__ ) . 'assets/images/iuc-syd-vit.svg' ); ?>"
+					alt="IUC Syd"
+					class="iuc-logo__img"
+				>
+				<span class="iuc-logo__portal-label">MEDLEMSPORTAL</span>
 			</a>
-
 			<!-- Försvenskad och tydlig huvudmeny -->
 			<nav class="iuc-nav" aria-label="Huvudmeny">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="iuc-nav__link is-active">Start</a>
@@ -107,9 +108,22 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 
 			<!-- Fäst överst -->
 			<article class="iuc-card iuc-card--featured">
+				<?php if ( ! empty( $data['featured_iuc']['image'] ) ) : ?>
+					<div class="iuc-card__media">
+						<img
+							src="<?php echo esc_url( $data['featured_iuc']['image'] ); ?>"
+							alt="<?php echo esc_attr( $data['featured_iuc']['title'] ); ?>"
+							class="iuc-card__image"
+							loading="lazy"
+						>
+					</div>
+				<?php endif; ?>
+
 				<div class="iuc-card__meta">
 					<span class="iuc-badge iuc-badge--petrol"><?php echo esc_html( $data['featured_iuc']['badge'] ); ?></span>
-					<?php if ( $data['featured_iuc']['deadline'] ) : ?><span class="iuc-deadline"><?php echo esc_html( $data['featured_iuc']['deadline'] ); ?></span><?php endif; ?>
+					<?php if ( $data['featured_iuc']['deadline'] ) : ?>
+						<span class="iuc-deadline"><?php echo esc_html( $data['featured_iuc']['deadline'] ); ?></span>
+					<?php endif; ?>
 				</div>
 				<h3><?php echo esc_html( $data['featured_iuc']['title'] ); ?></h3>
 				<p><?php echo esc_html( $data['featured_iuc']['excerpt'] ); ?></p>
@@ -288,7 +302,43 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 		</section>
 
 	</main>
+<!-- PORTAL-SIDFOT -->
+	<footer class="iuc-footer">
+		<div class="iuc-container iuc-footer__inner">
+			<div class="iuc-footer__brand">
+				<img
+					src="<?php echo esc_url( plugin_dir_url( __DIR__ ) . 'assets/images/iuc-syd-vit.svg' ); ?>"
+					alt="IUC Syd"
+					class="iuc-footer__logo"
+				>
+				<p class="iuc-footer__org">Org.nr: 556101-2153</p>
+			</div>
 
+			<div class="iuc-footer__col">
+				<h3>Adress</h3>
+				<p>Kosterögatan 15<br>211 24 Malmö</p>
+			</div>
+
+			<div class="iuc-footer__col">
+				<h3>Kontakt</h3>
+				<p>
+					<a href="tel:+46733448080">0733-44 80 80</a><br>
+					<a href="mailto:info@iucsyd.se">info@iucsyd.se</a>
+				</p>
+			</div>
+
+			<div class="iuc-footer__col iuc-footer__col--legal">
+				<h3>Information</h3>
+				<p>
+					<a href="<?php echo esc_url( get_privacy_policy_url() ?: 'https://iucsyd.se/integritetspolicy/' ); ?>">
+						Integritetspolicy
+					</a>
+				</p>
+				<p class="iuc-footer__copy">&copy; <?php echo esc_html( date( 'Y' ) ); ?> IUC Syd</p>
+			</div>
+		</div>
+	</footer>
+	
 	<!-- MODAL FÖR ATT SKAPA INLÄGG (Lindas feedback om tydlig pop-up & synlighetsinfo) -->
 	<div id="iuc-new-post-modal" class="iuc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
 		<div class="iuc-modal__backdrop" data-close-modal></div>
