@@ -30,19 +30,6 @@ function iuc_startsida_pages() {
 	);
 }
 
-/**
- * Oldest published page that contains the shortcode, or 0.
- */
-function iuc_find_page_with_shortcode( $needle ) {
-	global $wpdb;
-
-	return (int) $wpdb->get_var(
-		$wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID ASC LIMIT 1",
-			'%' . $wpdb->esc_like( $needle ) . '%'
-		)
-	);
-}
 
 /**
  * Address of one of those pages, or '#' while it does not exist.
@@ -70,8 +57,8 @@ function iuc_startsida_enqueue_assets() {
 		return;
 	}
 
-	wp_enqueue_style( 'iuc-startsida-style', IUC_PORTAL_FEATURES_URL . 'assets/startsida/startsida.css', array(), '1.1.0' );
-	wp_enqueue_script( 'iuc-startsida-script', IUC_PORTAL_FEATURES_URL . 'assets/startsida/startsida.js', array(), '1.1.0', true );
+	wp_enqueue_style( 'iuc-startsida-style', IUC_STARTSIDA_URL . 'assets/startsida/startsida.css', array(), '1.1.0' );
+	wp_enqueue_script( 'iuc-startsida-script', IUC_STARTSIDA_URL . 'assets/startsida/startsida.js', array(), '1.1.0', true );
 	wp_localize_script(
 		'iuc-startsida-script',
 		'iucPortalData',
@@ -171,9 +158,7 @@ function iuc_startsida_get_data() {
 		);
 	}
 
-	$default_image = plugin_dir_url( __DIR__ ) . 'assets/images/featured-industri.png';
-
-$default_image = IUC_PORTAL_FEATURES_URL . 'assets/images/featured-industri.png';
+$default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 
 	// The soonest event is pinned at the top; without one, the latest news item.
 	if ( $upcoming ) {
@@ -313,12 +298,12 @@ function iuc_startsida_forum_posts() {
 }
 
 function iuc_startsida_render_shortcode() {
-	$data = iuc_startsida_get_data();
+    $data = iuc_startsida_get_data();
 
-	ob_start();
-	include IUC_PORTAL_FEATURES_PATH . 'templates/startsida-view.php';
+    ob_start();
+    include IUC_STARTSIDA_PATH . 'templates/startsida-view.php';
 
-	return ob_get_clean();
+    return ob_get_clean();
 }
 add_shortcode( 'iuc_syd_startsida', 'iuc_startsida_render_shortcode' );
 
@@ -326,10 +311,10 @@ add_shortcode( 'iuc_syd_startsida', 'iuc_startsida_render_shortcode' );
  * The start page uses its own full-screen template, without the theme's header.
  */
 function iuc_startsida_fullscreen_template( $template ) {
-	if ( iuc_startsida_is_startsida() && file_exists( IUC_PORTAL_FEATURES_PATH . 'templates/canvas.php' ) ) {
-		return IUC_PORTAL_FEATURES_PATH . 'templates/canvas.php';
-	}
+    if ( iuc_startsida_is_startsida() && file_exists( IUC_STARTSIDA_PATH . 'templates/canvas.php' ) ) {
+        return IUC_STARTSIDA_PATH . 'templates/canvas.php';
+    }
 
-	return $template;
+    return $template;
 }
 add_filter( 'template_include', 'iuc_startsida_fullscreen_template', PHP_INT_MAX );
