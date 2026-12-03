@@ -34,6 +34,7 @@ require_once IUC_PORTAL_FEATURES_PATH . 'includes/news-admin.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/startsida.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/content-shells.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/mock-data.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-onboarding.php';
 
 /**
  * Load the plugin's frontend styles.
