@@ -3,51 +3,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$initials = '';
-foreach ( explode( ' ', $data['user_name'] ) as $part ) {
-	$initials .= strtoupper( mb_substr( $part, 0, 1 ) );
-}
 ?>
 
 <div class="iuc-portal-wrapper">
 
-	<!-- TOPPNAVIGATION -->
-	<header class="iuc-topbar">
-		<div class="iuc-topbar__inner">
-			<!-- Klickbar logotyp enligt användartest -->
-			<!-- Klickbar SVG-logotyp -->
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="iuc-logo" aria-label="Gå till startsidan för IUC Syd Medlemsportal">
-				<img
-					src="<?php echo esc_url( plugin_dir_url( __DIR__ ) . 'assets/images/iuc-syd-vit.svg' ); ?>"
-					alt="IUC Syd"
-					class="iuc-logo__img"
-				>
-				<span class="iuc-logo__portal-label">MEDLEMSPORTAL</span>
-			</a>
-			<!-- Försvenskad och tydlig huvudmeny -->
-			<nav class="iuc-nav" aria-label="Huvudmeny">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="iuc-nav__link is-active">Start</a>
-				<a href="#natverk-forum" class="iuc-nav__link">Nätverk &amp; Forum</a>
-				<a href="#medlemsforetag" class="iuc-nav__link">Medlemsföretag</a>
-				<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-nav__link">Nyheter &amp; Event</a>
-				<a href="<?php echo esc_url( $data['urls']['my_company'] ); ?>" class="iuc-nav__link">Mitt företag</a>
-			</nav>
+	<?php
+	if ( function_exists( 'iuc_layout_render_header' ) ) {
+		iuc_layout_render_header();
+	}
+	?>
 
-			<!-- Personlig profil / Mitt företag uppe till höger (efterfrågat i användartest) -->
-			<div class="iuc-topbar__actions">
-				<a href="<?php echo esc_url( $data['urls']['contact'] ); ?>" class="iuc-btn iuc-btn--outline-light">
-					Personlig kontakt med IUC
-				</a>
-				<a href="<?php echo esc_url( $data['urls']['my_company'] ); ?>" class="iuc-user-badge" title="Hantera ditt företag och din profil">
-					<span class="iuc-avatar"><?php echo esc_html( mb_substr( $initials, 0, 2 ) ); ?></span>
-					<span class="iuc-user-badge__info">
-						<strong><?php echo esc_html( $data['user_name'] ); ?></strong>
-						<small><?php echo esc_html( $data['company_name'] ); ?></small>
-					</span>
-				</a>
-			</div>
-		</div>
-	</header>
 
 	<!-- HERO / VÄLKOMST- & SNABBSÖKSSEKTION -->
 	<section class="iuc-hero">
@@ -302,42 +267,12 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 		</section>
 
 	</main>
-<!-- PORTAL-SIDFOT -->
-	<footer class="iuc-footer">
-		<div class="iuc-container iuc-footer__inner">
-			<div class="iuc-footer__brand">
-				<img
-					src="<?php echo esc_url( plugin_dir_url( __DIR__ ) . 'assets/images/iuc-syd-vit.svg' ); ?>"
-					alt="IUC Syd"
-					class="iuc-footer__logo"
-				>
-				<p class="iuc-footer__org">Org.nr: 556101-2153</p>
-			</div>
 
-			<div class="iuc-footer__col">
-				<h3>Adress</h3>
-				<p>Kosterögatan 15<br>211 24 Malmö</p>
-			</div>
-
-			<div class="iuc-footer__col">
-				<h3>Kontakt</h3>
-				<p>
-					<a href="tel:+46733448080">0733-44 80 80</a><br>
-					<a href="mailto:info@iucsyd.se">info@iucsyd.se</a>
-				</p>
-			</div>
-
-			<div class="iuc-footer__col iuc-footer__col--legal">
-				<h3>Information</h3>
-				<p>
-					<a href="<?php echo esc_url( get_privacy_policy_url() ?: 'https://iucsyd.se/integritetspolicy/' ); ?>">
-						Integritetspolicy
-					</a>
-				</p>
-				<p class="iuc-footer__copy">&copy; <?php echo esc_html( date( 'Y' ) ); ?> IUC Syd</p>
-			</div>
-		</div>
-	</footer>
+	<?php
+	if ( function_exists( 'iuc_layout_render_footer' ) ) {
+		iuc_layout_render_footer();
+	}
+	?>
 	
 	<!-- MODAL FÖR ATT SKAPA INLÄGG (Lindas feedback om tydlig pop-up & synlighetsinfo) -->
 	<div id="iuc-new-post-modal" class="iuc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>

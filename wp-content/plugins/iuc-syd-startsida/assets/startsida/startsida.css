@@ -16,7 +16,7 @@
 	--iuc-border: #cbd9db;
 	--iuc-radius: 10px;
 	--iuc-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
+}
 .iuc-portal-wrapper {
 	font-family: var(--iuc-font);
 	color: var(--iuc-text);
@@ -33,107 +33,6 @@
 	max-width: 1280px;
 	margin: 0 auto;
 	padding: 0 24px;
-}
-
-/* Toppnavigation */
-.iuc-topbar {
-	background-color: var(--iuc-petrol);
-	color: var(--iuc-white);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-	position: sticky;
-	top: 0;
-	z-index: 50;
-}
-
-.iuc-topbar__inner {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 14px 24px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
-	flex-wrap: wrap;
-}
-
-.iuc-logo {
-	display: inline-flex;
-	align-items: center;
-	gap: 12px;
-	text-decoration: none;
-	color: var(--iuc-white);
-}
-
-.iuc-logo__img {
-	height: 42px;
-	width: auto;
-	display: block;
-}
-
-.iuc-logo__portal-label {
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	color: var(--iuc-syre);
-	border-left: 1px solid rgba(255, 255, 255, 0.35);
-	padding-left: 12px;
-}
-
-.iuc-nav {
-	display: flex;
-	gap: 8px;
-	flex-wrap: wrap;
-}
-
-.iuc-nav__link {
-	color: var(--iuc-white);
-	text-decoration: none;
-	font-weight: 600;
-	font-size: 15px;
-	padding: 8px 14px;
-	border-radius: 6px;
-	transition: background-color 0.15s ease;
-}
-
-.iuc-nav__link:hover,
-.iuc-nav__link.is-active {
-	background-color: rgba(255, 255, 255, 0.16);
-}
-
-.iuc-topbar__actions {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-}
-
-.iuc-user-badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	text-decoration: none;
-	color: var(--iuc-white);
-	background: rgba(0, 0, 0, 0.18);
-	padding: 6px 12px;
-	border-radius: 999px;
-}
-
-.iuc-user-badge:hover {
-	background: rgba(0, 0, 0, 0.3);
-}
-
-.iuc-user-badge__info {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.2;
-}
-
-.iuc-user-badge__info strong {
-	font-size: 14px;
-}
-
-.iuc-user-badge__info small {
-	font-size: 12px;
-	color: var(--iuc-syre);
 }
 
 .iuc-avatar {
@@ -818,61 +717,6 @@
 	z-index: 200;
 }
 
-/* Sidfot */
-.iuc-footer {
-	background-color: var(--iuc-petrol);
-	color: var(--iuc-white);
-	border-top: 4px solid var(--iuc-drivkraft);
-	padding: 36px 0;
-	margin-top: 24px;
-}
-
-.iuc-footer__inner {
-	display: grid;
-	grid-template-columns: 1.2fr 1fr 1fr 1fr;
-	gap: 24px;
-	align-items: start;
-}
-
-.iuc-footer__logo {
-	height: 48px;
-	width: auto;
-	display: block;
-	margin-bottom: 10px;
-}
-
-.iuc-footer__org,
-.iuc-footer__copy {
-	margin: 0;
-	font-size: 13px;
-	color: var(--iuc-syre);
-}
-
-.iuc-footer__col h3 {
-	margin: 0 0 8px;
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--iuc-drivkraft);
-	letter-spacing: 0.04em;
-}
-
-.iuc-footer__col p {
-	margin: 0 0 6px;
-	font-size: 14px;
-	line-height: 1.6;
-	color: var(--iuc-white);
-}
-
-.iuc-footer__col a {
-	color: var(--iuc-white);
-	text-decoration: underline;
-	text-underline-offset: 3px;
-}
-
-.iuc-footer__col a:hover {
-	color: var(--iuc-drivkraft);
-}
-
 /* Responsivitet */
 @media (max-width: 960px) {
 	.iuc-hero__grid,
@@ -880,18 +724,4 @@
 		grid-template-columns: 1fr;
 	}
 
-	.iuc-footer__inner {
-		grid-template-columns: 1fr 1fr;
-	}
-}
-
-@media (max-width: 560px) {
-	.iuc-footer__inner {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* Justera sticky-menyn när WordPress admin-bar visas högst upp */
-body.admin-bar .iuc-topbar {
-	top: 32px;
 }
