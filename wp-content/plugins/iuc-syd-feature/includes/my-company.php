@@ -156,9 +156,12 @@ function iuc_my_company_shortcode() {
 		);
 	}
 
-	$company = iuc_mc_find_company_for_user( get_current_user_id() );
-	if ( ! $company ) {
-		return iuc_mc_render_message( 'Ditt konto är inte kopplat till något företag i portalen. Kontakta IUC Syd.' );
+		if ( ! $company ) {
+		return iuc_co_render_create_form();
+	}
+
+	if ( 'publish' !== $company->post_status ) {
+		return iuc_co_render_pending( $company );
 	}
 
 	$contact_persons   = iuc_mc_get_contact_persons( $company->ID );
