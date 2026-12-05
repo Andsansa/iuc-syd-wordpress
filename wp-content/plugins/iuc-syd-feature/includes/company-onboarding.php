@@ -177,6 +177,8 @@ function iuc_co_render_create_form() {
 				</div>
 			</header>
 
+			<?php iuc_ci_render_invitations(); ?>
+
 			<section class="mf-card mf-form-card" aria-labelledby="mf-create-title">
 				<h2 id="mf-create-title" class="mf-card-title">Skapa företag</h2>
 				<p class="mf-card-intro">
