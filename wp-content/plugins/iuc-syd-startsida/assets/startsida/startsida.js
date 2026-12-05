@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	const topicChips = document.querySelectorAll('.iuc-chip');
 	const clearFiltersBtn = document.getElementById('iuc-clear-filters');
 	const forumPosts = document.querySelectorAll('.iuc-post-card');
-	const eventItems = document.querySelectorAll('.iuc-event-item');
 	const searchInput = document.getElementById('iuc-global-search-input');
 	const searchBtn = document.getElementById('iuc-global-search-btn');
 	const toast = document.getElementById('iuc-toast');
@@ -27,10 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
 			post.style.display = match ? '' : 'none';
 		});
 
-		eventItems.forEach((item) => {
-			const match = selectedTopic === 'all' || item.dataset.topic === selectedTopic;
-			item.style.display = match ? '' : 'none';
-		});
 
 		if (clearFiltersBtn) {
 			clearFiltersBtn.hidden = selectedTopic === 'all';

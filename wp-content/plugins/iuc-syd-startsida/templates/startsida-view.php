@@ -19,47 +19,93 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="iuc-container iuc-hero__grid">
 			<div class="iuc-hero__content">
 				<span class="iuc-eyebrow">VÄLKOMMEN TILLBAKA, <?php echo esc_html( mb_strtoupper( $data['first_name'] ) ); ?></span>
-				<h1 class="iuc-hero__title">Samlad kunskap och samverkan för skånsk industri</h1>
-				<p class="iuc-hero__lead">
-					Till vänster hittar du nyheter, stöd och aktiviteter från <strong>IUC Syd</strong>.
-					Till höger möter du <strong>andra medlemsföretag</strong> för att bolla utmaningar och hitta samarbeten.
-				</p>
+				<h1 class="iuc-hero__title">
+					Välkommen till medlemsportalen
+				</h1>
 
-				<!-- Global snabbsök för företag & ämnen direkt på startsidan (Kosovars feedback) -->
+				<p class="iuc-hero__lead">
+					Ta del av nyheter och aktiviteter från IUC Syd,
+					utbyt erfarenheter och hitta nya samarbeten
+					med andra medlemsföretag.
+				</p>
+				
+
+				<!-- Snabbsök bland inlägg i nätverket -->
 				<form class="iuc-global-search" role="search" onsubmit="return false;">
-					<label for="iuc-global-search-input" class="screen-reader-text">Sök medlemsföretag, ämne eller inlägg</label>
+
+					<label for="iuc-global-search-input" class="screen-reader-text">
+						Sök bland inlägg i nätverket
+					</label>
+
 					<input
 						type="search"
 						id="iuc-global-search-input"
 						class="iuc-global-search__input"
-						placeholder="Sök medlemsföretag, t.ex. Automation, Plåtbearbetning..."
+						placeholder="Sök bland inlägg i nätverket..."
 					>
+
 					<button type="button" id="iuc-global-search-btn" class="iuc-btn iuc-btn--drivkraft">
-						Sök i portalen
+						Sök
 					</button>
+
 				</form>
 			</div>
 
-			<!-- Visuellt industri-kort med bild + snabbknapp (efterfrågat av Helen & Linda) -->
-			<aside class="iuc-hero__card">
-				<div class="iuc-hero__card-body">
-					<h2 class="iuc-gold-heading">Behöver ni bolla en utmaning?</h2>
-					<p>Ställ en fråga till nätverket eller skicka ett personligt ärende direkt till IUC Syds rådgivare.</p>
-					<div class="iuc-hero__card-actions">
-						<button type="button" class="iuc-btn iuc-btn--drivkraft" data-open-modal="iuc-new-post-modal">
-							+ Skapa inlägg i nätverket
-						</button>
-						<a href="#personlig-kontakt" class="iuc-link-light">
-							Skicka personligt till IUC Syd &rarr;
-						</a>
-					</div>
-				</div>
-			</aside>
 		</div>
 	</section>
 
 	<!-- HUVUDINNEHÅLL: TYDLIG TVÅSPALTS-STRUKTUR -->
 	<main class="iuc-container iuc-main-grid">
+				<!-- Snabbgenvägar till medlemsportalens centrala funktioner -->
+		<nav class="iuc-quick-actions" aria-label="Snabbgenvägar">
+
+			<h2 class="iuc-quick-actions__heading">
+				Snabbgenvägar
+			</h2>
+
+			<div class="iuc-quick-actions__grid">
+
+				<button
+					type="button"
+					class="iuc-quick-action"
+					data-open-modal="iuc-new-post-modal"
+				>
+					<span class="iuc-quick-action__title">
+						Skapa inlägg
+					</span>
+					<span class="iuc-quick-action__description">
+						Dela en fråga, erfarenhet eller utmaning.
+					</span>
+				</button>
+
+				<a href="#medlemsforetag" class="iuc-quick-action">
+					<span class="iuc-quick-action__title">
+						Medlemsföretag
+					</span>
+					<span class="iuc-quick-action__description">
+						Upptäck företag i medlemsnätverket.
+					</span>
+				</a>
+
+				<a href="#aktuellt-event" class="iuc-quick-action">
+					<span class="iuc-quick-action__title">
+						Kommande event
+					</span>
+					<span class="iuc-quick-action__description">
+						Hitta aktuella aktiviteter från IUC Syd.
+					</span>
+				</a>
+
+				<a href="#personlig-kontakt" class="iuc-quick-action">
+					<span class="iuc-quick-action__title">
+						Privat kontakt
+					</span>
+					<span class="iuc-quick-action__description">
+						Kontakta IUC Syd utan att dela frågan med nätverket.
+					</span>
+				</a>
+			</div>
+		</nav>
 
 		<!-- VÄNSTER SPALT: FRÅN IUC SYD (Officiell avsändare i Petrol & Syre) -->
 		<section class="iuc-col-iuc" aria-labelledby="heading-fran-iuc">
@@ -68,8 +114,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span class="iuc-sender-tag iuc-sender-tag--iuc">OFFICIELL INFORMATION</span>
 					<h2 id="heading-fran-iuc">Från IUC Syd</h2>
 				</div>
-				<span class="iuc-section-banner__sub">Nyheter, aktiviteter &amp; stöd</span>
+				<span class="iuc-section-banner__sub">
+					Nyheter, event och medlemsförmåner
+				</span>
 			</div>
+
+			<p class="iuc-section-description">
+				Här publicerar IUC Syd officiell information,
+				aktuella aktiviteter och möjligheter för ert medlemsföretag.
+			</p>
 
 			<!-- Fäst överst -->
 			<article class="iuc-card iuc-card--featured">
@@ -152,17 +205,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 		</section>
 
-		<!-- HÖGER SPALT: NÄTVERK & FORUM (Medlemsföretagens yta i Vitt & Platina) -->
-		<section class="iuc-col-network" id="natverk-forum" aria-labelledby="heading-natverk">
-			<div class="iuc-section-banner iuc-section-banner--network">
-				<div>
-					<span class="iuc-sender-tag iuc-sender-tag--member">MEDLEMSNÄTVERK</span>
-					<h2 id="heading-natverk">Nätverk &amp; Forum</h2>
+		
+		<!-- HÖGER SPALT: COMMUNITY, MEDLEMSFÖRETAG OCH PRIVAT KONTAKT -->
+		<div class="iuc-dashboard-side">
+
+			<section class="iuc-col-network" id="natverk-forum" aria-labelledby="heading-natverk">
+				<div class="iuc-section-banner iuc-section-banner--network">
+					<div>
+						<span class="iuc-sender-tag iuc-sender-tag--member">
+							INNEHÅLL FRÅN MEDLEMMAR
+						</span>
+						<h2 id="heading-natverk">Nätverk &amp; Forum</h2>
+					</div>
+
+					<button type="button" class="iuc-btn iuc-btn--petrol-drivkraft" data-open-modal="iuc-new-post-modal">
+						+ Skriv inlägg
+					</button>
 				</div>
-				<button type="button" class="iuc-btn iuc-btn--petrol-drivkraft" data-open-modal="iuc-new-post-modal">
-					+ Skriv inlägg
-				</button>
-			</div>
+
+				<p class="iuc-section-description">
+					Här kan medlemsföretag utbyta erfarenheter,
+					ställa frågor och hitta nya samarbeten.
+				</p>
 
 			<!-- Filter och ämnesval med "Rensa filter" (Samirs feedback) -->
 			<div class="iuc-filter-bar" aria-label="Filtrera inlägg efter ämne">
@@ -237,10 +301,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php endforeach; ?>
 			</div>
 
+			</section>
+			
 			<!-- Välkomna nya medlemsföretag (Kristines feedback) -->
-			<div class="iuc-card iuc-card--platina" id="medlemsforetag">
+			<section
+				class="iuc-card iuc-card--platina"
+				id="medlemsforetag"
+				aria-labelledby="heading-medlemsforetag"
+				>
+			
 				<div class="iuc-card__header">
-					<h3>Nya medlemsföretag i nätverket</h3>
+					<h2 id="heading-medlemsforetag" class="iuc-standalone-heading">
+						Nya medlemsföretag
+					</h2>
 					<a href="#alla-medlemmar" class="iuc-text-link">Alla medlemsföretag &rarr;</a>
 				</div>
 				<ul class="iuc-member-list">
@@ -254,17 +327,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 						</li>
 					<?php endforeach; ?>
 				</ul>
-			</div>
+			</section>
 
 			<!-- Personlig kontakt med IUC Syd -->
-			<div class="iuc-card iuc-card--syre" id="personlig-kontakt">
-				<h3>Ett behov som bara ska till IUC Syd?</h3>
-				<p>Vill ni diskutera en utmaning konfidentiellt innan ni delar den öppet? Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.</p>
+			<section
+				class="iuc-card iuc-card--syre"
+				id="personlig-kontakt"
+				aria-labelledby="heading-personlig-kontakt"
+				>
+				<h2 id="heading-personlig-kontakt" class="iuc-standalone-heading">
+					Privat kontakt med IUC Syd
+				</h2>
+
+				<p>
+					Vill ni diskutera en utmaning konfidentiellt innan ni delar den öppet?
+					Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.
+				</p>
+
 				<a href="<?php echo esc_url( $data['urls']['contact'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft">
 					Skicka personligt meddelande till IUC Syd
 				</a>
-			</div>
-		</section>
+			</section>
+		</div>
 
 	</main>
 

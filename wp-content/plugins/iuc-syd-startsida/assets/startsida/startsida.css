@@ -116,16 +116,16 @@
 
 /* Hero-sektion */
 .iuc-hero {
-	background-color: var(--iuc-petrol);
-	color: var(--iuc-white);
-	padding: 36px 0 44px;
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+    padding: 28px 0 32px;
 }
 
 .iuc-hero__grid {
-	display: grid;
-	grid-template-columns: 1.5fr 1fr;
-	gap: 32px;
-	align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
 }
 
 .iuc-eyebrow {
@@ -724,4 +724,157 @@
 		grid-template-columns: 1fr;
 	}
 
+}
+
+/* Snabbgenvägar */
+
+.iuc-quick-actions {
+    grid-column: 1 / -1;
+}
+
+.iuc-quick-actions__heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--iuc-petrol);
+    margin: 0 0 16px;
+}
+
+.iuc-quick-actions__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.iuc-quick-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    padding: 20px;
+    border: 1px solid var(--iuc-border);
+    border-radius: var(--iuc-radius);
+
+    background-color: var(--iuc-white);
+    color: var(--iuc-text);
+
+    font-family: var(--iuc-font);
+    font-size: 15px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.iuc-quick-action:hover {
+    background-color: var(--iuc-syre);
+    border-color: var(--iuc-petrol);
+}
+
+.iuc-quick-action:focus-visible {
+    outline: 3px solid var(--iuc-petrol);
+    outline-offset: 3px;
+}
+
+.iuc-quick-action__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--iuc-petrol);
+}
+
+.iuc-quick-action__description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--iuc-muted);
+}
+
+/* Undvik att sektioner döljs bakom den fasta headern */
+
+#medlemsforetag,
+#aktuellt-event,
+#personlig-kontakt,
+#natverk-forum {
+    scroll-margin-top: 120px;
+}
+
+/* Responsiva snabbgenvägar */
+
+@media (max-width: 960px) {
+    .iuc-quick-actions__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .iuc-quick-actions__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .iuc-quick-action {
+        padding: 16px;
+    }
+
+    .iuc-global-search {
+        flex-direction: column;
+    }
+
+    .iuc-global-search__input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .iuc-hero__title {
+        font-size: 26px;
+    }
+}
+
+/* Förbättrad informationsstruktur */
+
+.iuc-dashboard-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.iuc-section-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--iuc-muted);
+    margin: -4px 0 0;
+}
+
+.iuc-standalone-heading {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--iuc-petrol);
+    margin: 0 0 12px;
+}
+
+.iuc-dashboard-side > .iuc-card {
+    border: 1px solid var(--iuc-border);
+}
+
+@media (max-width: 560px) {
+
+    .iuc-section-banner {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .iuc-col-iuc,
+    .iuc-col-network {
+        padding: 16px;
+    }
+
+    .iuc-dashboard-side {
+        gap: 16px;
+    }
+
+    .iuc-standalone-heading {
+        font-size: 19px;
+    }
 }
