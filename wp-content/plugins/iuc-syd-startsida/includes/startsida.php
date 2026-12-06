@@ -144,9 +144,9 @@ function iuc_startsida_get_data() {
 
 	// Events.
 	$events   = array();
-	$upcoming = iuc_startsida_upcoming_events( 4 );
+	$upcoming = iuc_startsida_upcoming_events( 3 );
 
-	foreach ( $upcoming as $event ) {
+	foreach ( array_slice( $upcoming, 1 ) as $event ) {
 		$stamp    = strtotime( (string) get_post_meta( $event->ID, IUC_NEWS_DATE_META, true ) );
 		$events[] = array(
 			'day'      => $stamp ? date_i18n( 'j', $stamp ) : '',
@@ -192,7 +192,7 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 		array(
 			'post_type'      => 'iuc_news',
 			'post_status'    => 'publish',
-			'posts_per_page' => 3,
+			'posts_per_page' => 2,
 			'meta_key'       => IUC_NEWS_TYPE_META,
 			'meta_value'     => 'news',
 		)

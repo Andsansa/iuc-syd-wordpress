@@ -206,7 +206,7 @@
 /* Tvåspalts-grid */
 .iuc-main-grid {
 	display: grid;
-	grid-template-columns: 1fr 1.15fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
 	gap: 32px;
 	padding-top: 32px;
 	padding-bottom: 56px;
@@ -877,4 +877,237 @@
     .iuc-standalone-heading {
         font-size: 19px;
     }
+}
+
+/* Återkoppling vid sökning och filtrering */
+
+.iuc-search-results {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--iuc-muted);
+    margin: 0;
+}
+
+.iuc-search-results.is-empty {
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+    border: 1px solid var(--iuc-border);
+    border-radius: var(--iuc-radius);
+    padding: 18px;
+    text-align: center;
+}
+
+.iuc-chip:focus-visible,
+.iuc-clear-btn:focus-visible {
+    outline: 2px solid var(--iuc-petrol);
+    outline-offset: 3px;
+}
+
+/* Responsiv innehållsstruktur */
+
+.iuc-col-iuc,
+.iuc-col-network,
+.iuc-card,
+.iuc-post-card,
+.iuc-event-item__info,
+.iuc-post-author {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.iuc-card__header,
+.iuc-card__meta,
+.iuc-member-item {
+    flex-wrap: wrap;
+}
+
+.iuc-global-search__input {
+    min-width: 0;
+}
+
+.iuc-card__image {
+    max-width: 100%;
+}
+
+/* Surfplattor */
+
+@media (max-width: 960px) {
+
+    .iuc-main-grid {
+        gap: 24px;
+        padding-top: 24px;
+        padding-bottom: 40px;
+    }
+
+    .iuc-hero {
+        padding: 24px 0 28px;
+    }
+
+    .iuc-global-search {
+        max-width: 100%;
+    }
+
+}
+
+/* Mobiltelefoner */
+
+@media (max-width: 560px) {
+
+    .iuc-hero .iuc-container,
+    .iuc-main-grid {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .iuc-main-grid {
+        gap: 20px;
+        padding-top: 20px;
+        padding-bottom: 32px;
+    }
+
+    .iuc-card {
+        padding: 16px;
+    }
+
+    .iuc-card__media {
+        margin: -16px -16px 12px;
+    }
+
+    .iuc-card__image {
+        height: 160px;
+    }
+
+    .iuc-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .iuc-event-item {
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+    }
+
+    .iuc-event-item > .iuc-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .iuc-news-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .iuc-post-card {
+        padding: 14px;
+    }
+
+    .iuc-post-card__header {
+        flex-wrap: wrap;
+    }
+
+    .iuc-section-banner h2 {
+        font-size: 21px;
+    }
+
+    .iuc-main-grid .iuc-btn {
+        min-height: 44px;
+        white-space: normal;
+    }
+
+    .iuc-chip {
+        min-height: 44px;
+    }
+
+    #personlig-kontakt .iuc-btn {
+        width: 100%;
+    }
+
+}
+
+/* Responsiv modal */
+
+.iuc-modal__dialog {
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+}
+
+.iuc-form-row select,
+.iuc-form-row textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+}
+
+@media (max-width: 560px) {
+
+    .iuc-modal {
+        padding: 12px;
+    }
+
+    .iuc-modal__dialog {
+        padding: 18px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .iuc-modal__header h2 {
+        font-size: 19px;
+    }
+
+    .iuc-modal__footer {
+        flex-direction: column;
+    }
+
+    .iuc-modal__footer .iuc-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .iuc-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* Tillgänglighet och tangentbordsnavigering */
+
+.iuc-main-grid a:focus-visible,
+.iuc-main-grid button:focus-visible,
+.iuc-modal a:focus-visible,
+.iuc-modal button:focus-visible,
+.iuc-modal select:focus-visible,
+.iuc-modal textarea:focus-visible {
+    outline: 3px solid var(--iuc-petrol);
+    outline-offset: 3px;
+}
+
+.iuc-hero input:focus-visible,
+.iuc-hero button:focus-visible {
+    outline: 3px solid var(--iuc-white);
+    outline-offset: 3px;
+}
+
+/* Tomma tillstånd och saknad information */
+
+.iuc-empty-state {
+    background-color: var(--iuc-white);
+    color: var(--iuc-muted);
+    border: 1px dashed var(--iuc-border);
+    border-radius: var(--iuc-radius);
+
+    padding: 18px;
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
 }

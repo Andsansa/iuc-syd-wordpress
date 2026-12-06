@@ -153,11 +153,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<!-- Aktuellt & Event -->
 			<div class="iuc-card iuc-card--syre" id="aktuellt-event">
 				<div class="iuc-card__header">
-					<h3>Aktuellt &amp; Event att anmäla sig till</h3>
+					<h3>Fler kommande event</h3>
 					<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-text-link">Alla event &rarr;</a>
 				</div>
 				<ul class="iuc-event-list">
-					<?php if ( ! $data['events'] ) : ?><li class="iuc-muted">Inga kommande event just nu.</li><?php endif; ?>
+					<?php if ( empty( $data['events'] ) ) : ?>
+						<li class="iuc-muted">
+							Inga ytterligare event att visa just nu.
+						</li>
+					<?php endif; ?>
 					<?php foreach ( $data['events'] as $event ) : ?>
 						<li class="iuc-event-item" data-topic="<?php echo esc_attr( $event['topic'] ); ?>">
 							<div class="iuc-date-box" aria-hidden="true">
@@ -167,7 +171,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<div class="iuc-event-item__info">
 								<?php if ( $event['topic'] ) : ?><span class="iuc-topic-pill"><?php echo esc_html( $event['topic'] ); ?></span><?php endif; ?>
 								<h4><?php echo esc_html( $event['title'] ); ?></h4>
-								<p class="iuc-muted"><?php echo esc_html( $event['location'] ); ?></p>
+								<p class="iuc-muted">
+									<?php if ( ! empty( $event['location'] ) ) : ?>
+
+										<?php echo esc_html( $event['location'] ); ?>
+
+									<?php else : ?>
+
+										Plats meddelas senare.
+
+									<?php endif; ?>
+								</p>
 							</div>
 							<a href="<?php echo esc_url( $event['url'] ); ?>" class="iuc-btn iuc-btn--small-petrol">
 								Anmäl
@@ -180,10 +194,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<!-- Medlemsnyheter -->
 			<div class="iuc-card">
 				<div class="iuc-card__header">
-					<h3>Medlemsnyheter</h3>
+					<h3>Senaste nyheter från IUC Syd</h3>
 					<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-text-link">Alla nyheter &rarr;</a>
 				</div>
 				<ul class="iuc-news-list">
+					<?php if ( empty( $data['news_items'] ) ) : ?>
+						<li class="iuc-muted">
+							Det finns inga publicerade nyheter just nu.
+						</li>
+					<?php endif; ?>
+
 					<?php foreach ( $data['news_items'] as $news ) : ?>
 						<li class="iuc-news-item">
 							<time class="iuc-news-item__date"><?php echo esc_html( $news['date'] ); ?></time>
@@ -237,14 +257,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</button>
 				</div>
 				<div class="iuc-chip-group">
-					<button type="button" class="iuc-chip is-active" data-filter-topic="all">Alla ämnen</button>
+					<button type="button" class="iuc-chip is-active" data-filter-topic="all" aria-pressed="true">Alla ämnen</button>
 					<?php foreach ( $data['amnen'] as $amne ) : ?>
-						<button type="button" class="iuc-chip" data-filter-topic="<?php echo esc_attr( $amne ); ?>">
+						<button type="button" class="iuc-chip" data-filter-topic="<?php echo esc_attr( $amne ); ?>"
+							aria-pressed="false">
+
 							<?php echo esc_html( $amne ); ?>
 						</button>
 					<?php endforeach; ?>
 				</div>
 			</div>
+
+			<p
+				id="iuc-search-results"
+				class="iuc-search-results"
+				role="status"
+				aria-live="polite"
+			></p>
 
 			<!-- Flöde med inlägg från medlemsföretag -->
 			<div class="iuc-feed" id="iuc-forum-feed">
@@ -275,28 +304,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<p class="iuc-post-card__body"><?php echo esc_html( $post['body'] ); ?></p>
 
 						<!-- Hopfällbara kommentarer som standard (Samirs feedback) -->
-						<div class="iuc-comments-section">
-							<button
-								type="button"
-								class="iuc-toggle-comments"
-								aria-expanded="false"
-								data-target="comments-<?php echo esc_attr( $post['id'] ); ?>"
-							>
-								Visa <?php echo count( $post['comments'] ); ?> kommentarer
-							</button>
+						<?php if ( ! empty( $post['comments'] ) ) : ?>
 
-							<div id="comments-<?php echo esc_attr( $post['id'] ); ?>" class="iuc-comments-list" hidden>
-								<?php foreach ( $post['comments'] as $comment ) : ?>
-									<div class="iuc-comment <?php echo $comment['is_iuc'] ? 'is-iuc-comment' : ''; ?>">
-										<div class="iuc-comment__head">
-											<strong><?php echo esc_html( $comment['author'] ); ?></strong>
-											<span>· <?php echo esc_html( $comment['company'] ); ?></span>
+							<div class="iuc-comments-section">
+								<button
+									type="button"
+									class="iuc-toggle-comments"
+									aria-expanded="false"
+									aria-controls="comments-<?php echo esc_attr( $post['id'] ); ?>"
+									data-target="comments-<?php echo esc_attr( $post['id'] ); ?>"
+								>
+									Visa <?php echo count( $post['comments'] ); ?> kommentarer
+								</button>
+
+								<div id="comments-<?php echo esc_attr( $post['id'] ); ?>" class="iuc-comments-list" hidden>
+									<?php foreach ( $post['comments'] as $comment ) : ?>
+
+										<div class="iuc-comment <?php echo $comment['is_iuc'] ? 'is-iuc-comment' : ''; ?>">
+											<div class="iuc-comment__head">
+												<strong><?php echo esc_html( $comment['author'] ); ?></strong>
+												<span>· <?php echo esc_html( $comment['company'] ); ?></span>
+											</div>
+											<p><?php echo esc_html( $comment['text'] ); ?></p>
 										</div>
-										<p><?php echo esc_html( $comment['text'] ); ?></p>
-									</div>
-								<?php endforeach; ?>
+
+									<?php endforeach; ?>
+								</div>
 							</div>
-						</div>
+
+						<?php else : ?>
+
+							<p class="iuc-muted">
+								Inga kommentarer ännu.
+							</p>
+
+						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -317,6 +359,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<a href="#alla-medlemmar" class="iuc-text-link">Alla medlemsföretag &rarr;</a>
 				</div>
 				<ul class="iuc-member-list">
+					<?php if ( empty( $data['new_members'] ) ) : ?>
+						<li class="iuc-empty-state">
+							Det finns inga nya medlemsföretag att visa just nu.
+						</li>
+					<?php endif; ?>
 					<?php foreach ( $data['new_members'] as $member ) : ?>
 						<li class="iuc-member-item">
 							<div>
@@ -344,9 +391,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 					Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.
 				</p>
 
-				<a href="<?php echo esc_url( $data['urls']['contact'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft">
-					Skicka personligt meddelande till IUC Syd
-				</a>
+				<?php if (
+					! empty( $data['urls']['contact'] ) &&
+					$data['urls']['contact'] !== '#'
+				) : ?>
+
+					<a
+						href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
+						class="iuc-btn iuc-btn--petrol-drivkraft"
+					>
+						Skicka personligt meddelande till IUC Syd
+					</a>
+
+				<?php else : ?>
+
+					<p class="iuc-empty-state">
+						Funktionen för privat kontakt är inte tillgänglig just nu.
+					</p>
+
+				<?php endif; ?>
 			</section>
 		</div>
 
