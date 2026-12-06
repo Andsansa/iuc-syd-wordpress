@@ -86,6 +86,7 @@ body:has(.iuc-news) .wp-block-post-title {
 /* Cards -------------------------------------------------------------- */
 
 .iuc-news-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.75rem;
@@ -386,3 +387,251 @@ a.iuc-news-page-link:focus-visible {
   }
 }
 
+/* Clickable cards ----------------------------------------------------- */
+
+/* The title link is stretched over the whole card, so the card looks the
+ * same as before but a click anywhere on it opens the detail view. */
+.iuc-news-card .iuc-news-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.iuc-news-card .iuc-news-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.iuc-news-card .iuc-news-card-link:focus-visible {
+  outline: none;
+}
+
+.iuc-news-card .iuc-news-card-link:focus-visible::after {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* On hover the title is underlined and an arrow slides in. */
+.iuc-news-arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.iuc-news-card:hover .iuc-news-card-link,
+.iuc-news-card-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.iuc-news-card:hover .iuc-news-arrow,
+.iuc-news-card-link:focus-visible .iuc-news-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iuc-news-arrow {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The sign-up button stays clickable on top of the stretched link. */
+.iuc-news-signup,
+.iuc-news-signup-note {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Detail view ---------------------------------------------------------- */
+
+.iuc-news-back {
+  margin: 0 0 1.5rem;
+}
+
+.iuc-news-back a {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--iuc-petrol);
+  border-radius: 999px;
+  color: var(--iuc-petrol);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.iuc-news-back a:hover {
+  background: var(--iuc-petrol);
+  color: var(--iuc-white);
+}
+
+.iuc-news-back a:focus-visible {
+  outline: 3px solid var(--iuc-petrol);
+  outline-offset: 2px;
+}
+
+/* ======================================================================
+ * Page polish (list + detail). Cards in the list are left as they were.
+ * ====================================================================== */
+
+/* Intro: large, light petrol heading under a thin rule, as in the
+ * profile's "Röst & ton" and "Färgpalett" pages. */
+.iuc-news-lead {
+  max-width: 32ch;
+  margin: 0 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1a1a1a;
+  color: var(--iuc-petrol);
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.iuc-news-tabs {
+  margin-bottom: 2.25rem;
+}
+
+.iuc-news-list {
+  gap: 1.75rem;
+}
+
+.iuc-news-pagination {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+/* Detail view ---------------------------------------------------------- */
+
+.iuc-news-back {
+  margin: 1.5rem 0 1.75rem;
+}
+
+/* The plate (title, date, place, sign-up) keeps the card colours; the text
+ * sits below it on white so it is easy to read. */
+.iuc-news-card.iuc-news-news.is-detail,
+.iuc-news-card.iuc-news-event.is-detail {
+  padding: 0;
+  background: transparent;
+  color: var(--iuc-petrol);
+  transition: none;
+}
+
+.iuc-news-card.is-detail:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.is-detail .iuc-news-plate {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 6px;
+}
+
+.is-detail.iuc-news-news .iuc-news-plate {
+  background: var(--iuc-syre);
+  color: var(--iuc-petrol);
+}
+
+.is-detail.iuc-news-event .iuc-news-plate {
+  background: var(--iuc-petrol);
+  color: var(--iuc-white);
+}
+
+.is-detail .iuc-news-head {
+  gap: 0.75rem;
+}
+
+.is-detail h2 {
+  max-width: 24ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.is-detail .iuc-news-meta {
+  gap: 0.35rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+.is-detail .iuc-news-day {
+  font-size: 64px;
+}
+
+.is-detail .iuc-news-datebox {
+  min-width: 5rem;
+  padding-right: 1.5rem;
+}
+
+.is-detail .iuc-news-signup,
+.is-detail .iuc-news-signup-note {
+  margin-top: 2rem;
+}
+
+/* Text below the plate. The short text leads, then the full text. */
+.is-detail .iuc-news-body {
+  max-width: 68ch;
+  margin-top: 0;
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+  color: var(--iuc-petrol);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.is-detail .iuc-news-ingress {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.is-detail .iuc-news-body p,
+.is-detail .iuc-news-body ul,
+.is-detail .iuc-news-body ol {
+  margin: 0 0 1.25rem;
+}
+
+.is-detail .iuc-news-body ul,
+.is-detail .iuc-news-body ol {
+  padding-left: 1.4rem;
+}
+
+.is-detail .iuc-news-body li {
+  margin-bottom: 0.4rem;
+}
+
+.is-detail .iuc-news-body h3,
+.is-detail .iuc-news-body h4 {
+  margin: 2rem 0 0.75rem;
+  color: var(--iuc-petrol);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.is-detail .iuc-news-body a {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .is-detail .iuc-news-day {
+    font-size: 48px;
+  }
+
+  .is-detail .iuc-news-datebox {
+    min-width: 3.75rem;
+    padding-right: 1rem;
+  }
+
+  .is-detail .iuc-news-body {
+    font-size: 1.05rem;
+  }
+}

@@ -7,6 +7,9 @@
  * - Members: the shortcode [iuc_news] shows them to logged-in users.
  *
  * Usage: [iuc_news]  [iuc_news type="event" limit="5"]  (limit = items per page)
+ *
+ * The list shows cards with the title and a short text (the excerpt). Clicking
+ * a card opens the same page with ?nyhet=ID, which shows the full text.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -89,6 +92,48 @@ function iuc_news_add_meta_box() {
 	);
 }
 add_action( 'add_meta_boxes', 'iuc_news_add_meta_box' );
+
+/* ---------------------------------------------------------------------
+ * Short text: shown in the card. The editor below holds the full text,
+ * which is shown when the member opens the card.
+ * ------------------------------------------------------------------ */
+
+function iuc_news_render_excerpt_field( $post ) {
+	if ( 'iuc_news' !== $post->post_type ) {
+		return;
+	}
+
+	wp_nonce_field( 'iuc_news_excerpt', 'iuc_news_excerpt_nonce' );
+	?>
+	<div id="iuc-news-excerpt-wrap" style="margin:16px 0 4px;">
+		<label for="iuc-news-excerpt" style="display:block;margin-bottom:4px;font-weight:600;">Kort text (visas i kortet)</label>
+		<textarea id="iuc-news-excerpt" name="iuc_news_excerpt" rows="3" maxlength="300" style="width:100%;"><?php echo esc_textarea( $post->post_excerpt ); ?></textarea>
+		<p class="description">En eller två meningar som visas i kortet i listan. Hela texten skriver du i fältet nedan – den visas när medlemmen öppnar kortet.</p>
+	</div>
+	<?php
+}
+add_action( 'edit_form_after_title', 'iuc_news_render_excerpt_field' );
+
+function iuc_news_save_excerpt( $data, $postarr ) {
+	if ( 'iuc_news' !== $data['post_type'] || ! isset( $_POST['iuc_news_excerpt_nonce'], $_POST['iuc_news_excerpt'] ) ) {
+		return $data;
+	}
+
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return $data;
+	}
+
+	$nonce = sanitize_text_field( wp_unslash( $_POST['iuc_news_excerpt_nonce'] ) );
+
+	if ( ! wp_verify_nonce( $nonce, 'iuc_news_excerpt' ) || ! current_user_can( 'manage_options' ) ) {
+		return $data;
+	}
+
+	$data['post_excerpt'] = sanitize_textarea_field( wp_unslash( $_POST['iuc_news_excerpt'] ) );
+
+	return $data;
+}
+add_filter( 'wp_insert_post_data', 'iuc_news_save_excerpt', 10, 2 );
 
 function iuc_news_render_meta_box( $post ) {
 	$types = iuc_news_types();
@@ -307,6 +352,106 @@ function iuc_news_meta_query( $filter ) {
 }
 
 /**
+ * Short text for the card: the excerpt, or the start of the full text when
+ * no short text has been written.
+ */
+function iuc_news_card_text( $post ) {
+	$text = trim( (string) $post->post_excerpt );
+
+	if ( '' === $text ) {
+		$text = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 30 );
+	}
+
+	return $text;
+}
+
+/**
+ * Address of the detail view of one item on the current page.
+ */
+function iuc_news_detail_url( $post_id ) {
+	return add_query_arg( 'nyhet', (int) $post_id, remove_query_arg( 'nyhet' ) ) . '#iuc-news';
+}
+
+/**
+ * One card. In the list it shows the short text and the whole card is a link;
+ * in the detail view it shows the full text.
+ */
+function iuc_news_render_card( $item, $detail = false ) {
+	$types = iuc_news_types();
+	$type  = get_post_meta( $item->ID, IUC_NEWS_TYPE_META, true );
+	$type  = isset( $types[ $type ] ) ? $type : 'news';
+	$date  = get_post_meta( $item->ID, IUC_NEWS_DATE_META, true );
+	$place = get_post_meta( $item->ID, IUC_NEWS_LOCATION_META, true );
+	$parts = ( 'event' === $type && $date ) ? iuc_news_date_parts( $date ) : null;
+	$title = get_the_title( $item );
+	?>
+	<article class="iuc-news-card iuc-news-<?php echo esc_attr( $type ); ?><?php echo $detail ? ' is-detail' : ''; ?>">
+		<?php if ( $detail ) : ?>
+			<div class="iuc-news-plate">
+		<?php endif; ?>
+
+		<header>
+			<?php if ( $parts ) : ?>
+				<div class="iuc-news-datebox" aria-hidden="true">
+					<span class="iuc-news-day"><?php echo esc_html( $parts['day'] ); ?></span>
+					<span class="iuc-news-month"><?php echo esc_html( $parts['month'] ); ?></span>
+				</div>
+			<?php endif; ?>
+
+			<div class="iuc-news-head">
+				<span class="iuc-news-badge"><?php echo esc_html( $types[ $type ] ); ?></span>
+				<?php if ( 'event' === $type ) : ?>
+					<?php iuc_signup_render_badge( $item->ID ); ?>
+				<?php endif; ?>
+
+				<h2>
+					<?php if ( $detail ) : ?>
+						<?php echo esc_html( $title ); ?>
+					<?php else : ?>
+						<a class="iuc-news-card-link" href="<?php echo esc_url( iuc_news_detail_url( $item->ID ) ); ?>"><?php echo esc_html( $title ); ?><span class="iuc-news-arrow" aria-hidden="true"> &rarr;</span></a>
+					<?php endif; ?>
+				</h2>
+
+				<p class="iuc-news-meta">
+					<?php if ( 'event' === $type && $date ) : ?>
+						<span class="iuc-news-date"><?php echo esc_html( iuc_news_format_date( $date ) ); ?></span>
+					<?php else : ?>
+						<span class="iuc-news-published">Publicerad <?php echo esc_html( get_the_date( 'j F Y', $item ) ); ?></span>
+					<?php endif; ?>
+
+					<?php if ( 'event' === $type && $place ) : ?>
+						<span class="iuc-news-place"><?php echo esc_html( $place ); ?></span>
+					<?php endif; ?>
+				</p>
+			</div>
+		</header>
+
+		<?php if ( $detail ) : ?>
+			<?php if ( 'event' === $type && iuc_signup_is_open( $item->ID ) ) : ?>
+				<?php iuc_signup_render_button( $item->ID ); ?>
+			<?php endif; ?>
+			</div>
+		<?php endif; ?>
+
+		<div class="iuc-news-body">
+			<?php if ( $detail ) : ?>
+				<?php if ( '' !== trim( (string) $item->post_excerpt ) ) : ?>
+					<p class="iuc-news-ingress"><?php echo esc_html( $item->post_excerpt ); ?></p>
+				<?php endif; ?>
+				<?php echo wp_kses_post( apply_filters( 'the_content', $item->post_content ) ); ?>
+			<?php else : ?>
+				<p><?php echo esc_html( iuc_news_card_text( $item ) ); ?></p>
+			<?php endif; ?>
+		</div>
+
+		<?php if ( ! $detail && 'event' === $type ) : ?>
+			<?php iuc_signup_render_button( $item->ID ); ?>
+		<?php endif; ?>
+	</article>
+	<?php
+}
+
+/**
  * Display news and events a few at a time, with paging and a filter.
  *
  * Usage: [iuc_news]  [iuc_news type="event" limit="5"]
@@ -414,112 +559,83 @@ function iuc_news_shortcode( $atts ) {
 		return $url . '#iuc-news';
 	};
 
-	$types = iuc_news_types();
-	$tabs  = array(
+	$tabs = array(
 		'all'   => 'Alla',
 		'news'  => 'Nyheter',
 		'event' => 'Event',
 	);
 
+	// Detail view: ?nyhet=ID shows one item with its full text.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only.
+	$detail_id   = isset( $_GET['nyhet'] ) ? absint( $_GET['nyhet'] ) : 0;
+	$detail_post = $detail_id ? get_post( $detail_id ) : null;
+
+	if ( ! $detail_post || 'iuc_news' !== $detail_post->post_type || 'publish' !== $detail_post->post_status ) {
+		$detail_post = null;
+	}
+
 	ob_start();
 	?>
 
 	<section id="iuc-news" class="iuc-news alignwide" aria-label="Nyheter och event">
-		<p class="iuc-news-lead">
-			Det senaste från IUC Syd: nyheter och kommande event i nätverket.
-		</p>
 		<?php iuc_signup_render_notice(); ?>
 
-		<?php if ( $show_tabs ) : ?>
-			<nav class="iuc-news-tabs" aria-label="Filtrera">
-				<?php foreach ( $tabs as $key => $label ) : ?>
-					<?php
-					$tab_url = 'all' === $key
-						? remove_query_arg( array( 'visa', 'sida' ) )
-						: add_query_arg( 'visa', $key, remove_query_arg( 'sida' ) );
-					?>
-					<a
-						href="<?php echo esc_url( $tab_url . '#iuc-news' ); ?>"
-						<?php echo $key === $filter ? 'aria-current="true" class="is-active"' : ''; ?>
-					>
-						<?php echo esc_html( $label ); ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-		<?php endif; ?>
-
-		<?php if ( ! $items ) : ?>
-			<p class="iuc-news-empty">Inga nyheter eller event just nu.</p>
+		<?php if ( $detail_post ) : ?>
+			<p class="iuc-news-back">
+				<a href="<?php echo esc_url( remove_query_arg( 'nyhet' ) . '#iuc-news' ); ?>">&larr; Tillbaka till nyheter och event</a>
+			</p>
+			<?php iuc_news_render_card( $detail_post, true ); ?>
 		<?php else : ?>
-			<div class="iuc-news-list">
-				<?php foreach ( $items as $item ) : ?>
-					<?php
-					$type  = get_post_meta( $item->ID, IUC_NEWS_TYPE_META, true );
-					$date  = get_post_meta( $item->ID, IUC_NEWS_DATE_META, true );
-					$place = get_post_meta( $item->ID, IUC_NEWS_LOCATION_META, true );
-					$parts = ( 'event' === $type && $date ) ? iuc_news_date_parts( $date ) : null;
-					?>
-					<article class="iuc-news-card iuc-news-<?php echo esc_attr( $type ); ?>">
-						<header>
-							<?php if ( $parts ) : ?>
-								<div class="iuc-news-datebox" aria-hidden="true">
-									<span class="iuc-news-day"><?php echo esc_html( $parts['day'] ); ?></span>
-									<span class="iuc-news-month"><?php echo esc_html( $parts['month'] ); ?></span>
-								</div>
-							<?php endif; ?>
+			<p class="iuc-news-lead">
+				Det senaste från IUC Syd: nyheter och kommande event i nätverket.
+			</p>
 
-							<div class="iuc-news-head">
-								<span class="iuc-news-badge">
-									<?php echo esc_html( isset( $types[ $type ] ) ? $types[ $type ] : '' ); ?>
-								</span>
-																<?php if ( 'event' === $type ) : ?>
-									<?php iuc_signup_render_badge( $item->ID ); ?>
-								<?php endif; ?>
-
-								<h2><?php echo esc_html( get_the_title( $item ) ); ?></h2>
-
-								<p class="iuc-news-meta">
-									<?php if ( 'event' === $type && $date ) : ?>
-										<span class="iuc-news-date"><?php echo esc_html( iuc_news_format_date( $date ) ); ?></span>
-									<?php else : ?>
-										<span class="iuc-news-published">Publicerad <?php echo esc_html( get_the_date( 'j F Y', $item ) ); ?></span>
-									<?php endif; ?>
-
-									<?php if ( 'event' === $type && $place ) : ?>
-										<span class="iuc-news-place"><?php echo esc_html( $place ); ?></span>
-									<?php endif; ?>
-								</p>
-							</div>
-						</header>
-
-						<div class="iuc-news-body">
-							<?php echo wp_kses_post( apply_filters( 'the_content', $item->post_content ) ); ?>
-						</div>
-												<?php if ( 'event' === $type ) : ?>
-							<?php iuc_signup_render_button( $item->ID ); ?>
-						<?php endif; ?>
-					</article>
-				<?php endforeach; ?>
-			</div>
-
-			<?php if ( $pages > 1 ) : ?>
-				<nav class="iuc-news-pagination" aria-label="Bläddra bland inlägg">
-					<?php if ( $current > 1 ) : ?>
-						<a class="iuc-news-page-link" rel="prev" href="<?php echo esc_url( $page_url( $current - 1 ) ); ?>">&larr; Föregående</a>
-					<?php else : ?>
-						<span class="iuc-news-page-link is-disabled" aria-disabled="true">&larr; Föregående</span>
-					<?php endif; ?>
-
-					<span class="iuc-news-page-status">
-						Sida <?php echo esc_html( (string) $current ); ?> av <?php echo esc_html( (string) $pages ); ?>
-					</span>
-
-					<?php if ( $current < $pages ) : ?>
-						<a class="iuc-news-page-link" rel="next" href="<?php echo esc_url( $page_url( $current + 1 ) ); ?>">Nästa &rarr;</a>
-					<?php else : ?>
-						<span class="iuc-news-page-link is-disabled" aria-disabled="true">Nästa &rarr;</span>
-					<?php endif; ?>
+			<?php if ( $show_tabs ) : ?>
+				<nav class="iuc-news-tabs" aria-label="Filtrera">
+					<?php foreach ( $tabs as $key => $label ) : ?>
+						<?php
+						$tab_url = 'all' === $key
+							? remove_query_arg( array( 'visa', 'sida' ) )
+							: add_query_arg( 'visa', $key, remove_query_arg( 'sida' ) );
+						?>
+						<a
+							href="<?php echo esc_url( $tab_url . '#iuc-news' ); ?>"
+							<?php echo $key === $filter ? 'aria-current="true" class="is-active"' : ''; ?>
+						>
+							<?php echo esc_html( $label ); ?>
+						</a>
+					<?php endforeach; ?>
 				</nav>
+			<?php endif; ?>
+
+			<?php if ( ! $items ) : ?>
+				<p class="iuc-news-empty">Inga nyheter eller event just nu.</p>
+			<?php else : ?>
+				<div class="iuc-news-list">
+					<?php foreach ( $items as $item ) : ?>
+						<?php iuc_news_render_card( $item ); ?>
+					<?php endforeach; ?>
+				</div>
+
+				<?php if ( $pages > 1 ) : ?>
+					<nav class="iuc-news-pagination" aria-label="Bläddra bland inlägg">
+						<?php if ( $current > 1 ) : ?>
+							<a class="iuc-news-page-link" rel="prev" href="<?php echo esc_url( $page_url( $current - 1 ) ); ?>">&larr; Föregående</a>
+						<?php else : ?>
+							<span class="iuc-news-page-link is-disabled" aria-disabled="true">&larr; Föregående</span>
+						<?php endif; ?>
+
+						<span class="iuc-news-page-status">
+							Sida <?php echo esc_html( (string) $current ); ?> av <?php echo esc_html( (string) $pages ); ?>
+						</span>
+
+						<?php if ( $current < $pages ) : ?>
+							<a class="iuc-news-page-link" rel="next" href="<?php echo esc_url( $page_url( $current + 1 ) ); ?>">Nästa &rarr;</a>
+						<?php else : ?>
+							<span class="iuc-news-page-link is-disabled" aria-disabled="true">Nästa &rarr;</span>
+						<?php endif; ?>
+					</nav>
+				<?php endif; ?>
 			<?php endif; ?>
 		<?php endif; ?>
 	</section>
