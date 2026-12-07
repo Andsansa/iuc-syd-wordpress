@@ -34,6 +34,8 @@ require_once IUC_PORTAL_FEATURES_PATH . 'includes/news-admin.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/startsida.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/content-shells.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/mock-data.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/privatamessages.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/community.php';
 
 /**
  * Load the plugin's frontend styles.
@@ -49,3 +51,13 @@ function iuc_syd_features_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'iuc_syd_features_assets' );
+
+add_action( 'init', function () {
+	// Grant the capability to Subscribers, Contributors, Authors, Editors, and Admins
+	foreach ( array( 'subscriber', 'contributor', 'author', 'editor', 'administrator' ) as $role_name ) {
+		$role = get_role( $role_name );
+		if ( $role && ! $role->has_cap( 'iuc_use_messages' ) ) {
+			$role->add_cap( 'iuc_use_messages' );
+		}
+	}
+} );

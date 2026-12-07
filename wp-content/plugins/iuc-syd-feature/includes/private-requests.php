@@ -25,7 +25,7 @@ function iuc_register_private_requests() {
 			'publicly_queryable'  => false,
 			'exclude_from_search' => true,
 			'show_ui'             => true,
-			'show_in_menu'        => true,
+			'show_in_menu'        => true, //'show_in_menu' => 'iuc-syd-admin'????????//
 			'show_in_nav_menus'   => false,
 			'menu_icon'           => 'dashicons-lock',
 			'supports'            => array( 'title', 'editor', 'author' ),
