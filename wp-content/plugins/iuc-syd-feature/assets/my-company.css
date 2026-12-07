@@ -441,6 +441,104 @@
   border: 0;
 }
 
+
+/* Skapa företag: formulär och väntemeddelande */
+
+.mf-form-card {
+  max-width: 760px;
+}
+
+.mf-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.mf-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--mf-petrol);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.mf-required {
+  color: var(--mf-text-muted);
+  font-weight: 400;
+}
+
+.mf-field input,
+.mf-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--mf-white);
+  border: 1px solid var(--mf-petrol);
+  border-radius: 4px;
+  color: var(--mf-text);
+  font-family: var(--mf-font);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.mf-field textarea {
+  resize: vertical;
+}
+
+.mf-field input:focus-visible,
+.mf-field textarea:focus-visible {
+  outline: 3px solid var(--mf-focus);
+  outline-offset: 1px;
+}
+
+.mf-form-contact {
+  margin: 0 0 1.25rem;
+  color: var(--mf-text-muted);
+  font-size: 0.92rem;
+}
+
+/* Inbjudningar */
+
+.mf-invitations {
+  margin-bottom: 1.5rem;
+}
+
+.mf-invite-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.mf-invite-form .mf-field {
+  flex: 1 1 240px;
+}
+
+.mf-invite-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mf-card-subtitle {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--mf-petrol);
+  font-family: var(--mf-font);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .mf-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mf-field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Mobil: knappar och etiketter hamnar under namnet */
 
 @media (max-width: 519px) {
