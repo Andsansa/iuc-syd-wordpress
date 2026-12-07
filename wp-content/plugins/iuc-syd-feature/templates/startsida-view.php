@@ -26,7 +26,6 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 			<!-- Försvenskad och tydlig huvudmeny -->
 			<nav class="iuc-nav" aria-label="Huvudmeny">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="iuc-nav__link is-active">Start</a>
-				<a href="#natverk-forum" class="iuc-nav__link">Nätverk &amp; Forum</a>
 				<a href="#medlemsforetag" class="iuc-nav__link">Medlemsföretag</a>
 				<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-nav__link">Nyheter &amp; Event</a>
 				<a href="<?php echo esc_url( $data['urls']['my_company'] ); ?>" class="iuc-nav__link">Mitt företag</a>
@@ -55,8 +54,8 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 				<span class="iuc-eyebrow">VÄLKOMMEN TILLBAKA, <?php echo esc_html( mb_strtoupper( $data['first_name'] ) ); ?></span>
 				<h1 class="iuc-hero__title">Samlad kunskap och samverkan för skånsk industri</h1>
 				<p class="iuc-hero__lead">
-					Till vänster hittar du nyheter, stöd och aktiviteter från <strong>IUC Syd</strong>.
-					Till höger möter du <strong>andra medlemsföretag</strong> för att bolla utmaningar och hitta samarbeten.
+					Här möter du <strong>andra medlemsföretag</strong> för att bolla utmaningar och hitta samarbeten.
+					I sidokolumnen hittar du nyheter, stöd och aktiviteter från <strong>IUC Syd</strong>.
 				</p>
 
 				<!-- Global snabbsök för företag & ämnen direkt på startsidan (Kosovars feedback) -->
@@ -92,88 +91,10 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 		</div>
 	</section>
 
-	<!-- HUVUDINNEHÅLL: TYDLIG TVÅSPALTS-STRUKTUR -->
+	<!-- HUVUDINNEHÅLL: INLÄGG I HUVUDKOLUMN, IUC SYD I SIDOKOLUMN -->
 	<main class="iuc-container iuc-main-grid">
 
-		<!-- VÄNSTER SPALT: FRÅN IUC SYD (Officiell avsändare i Petrol & Syre) -->
-		<section class="iuc-col-iuc" aria-labelledby="heading-fran-iuc">
-			<div class="iuc-section-banner iuc-section-banner--iuc">
-				<div>
-					<span class="iuc-sender-tag iuc-sender-tag--iuc">OFFICIELL INFORMATION</span>
-					<h2 id="heading-fran-iuc">Från IUC Syd</h2>
-				</div>
-				<span class="iuc-section-banner__sub">Nyheter, aktiviteter &amp; stöd</span>
-			</div>
-
-			<!-- Fäst överst -->
-			<article class="iuc-card iuc-card--featured">
-				<div class="iuc-card__meta">
-					<span class="iuc-badge iuc-badge--petrol"><?php echo esc_html( $data['featured_iuc']['badge'] ); ?></span>
-					<?php if ( $data['featured_iuc']['deadline'] ) : ?><span class="iuc-deadline"><?php echo esc_html( $data['featured_iuc']['deadline'] ); ?></span><?php endif; ?>
-				</div>
-				<h3><?php echo esc_html( $data['featured_iuc']['title'] ); ?></h3>
-				<p><?php echo esc_html( $data['featured_iuc']['excerpt'] ); ?></p>
-				<a href="<?php echo esc_url( $data['featured_iuc']['cta_url'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft">
-					<?php echo esc_html( $data['featured_iuc']['cta_text'] ); ?>
-				</a>
-			</article>
-
-			<!-- Aktuellt & Event -->
-			<div class="iuc-card iuc-card--syre" id="aktuellt-event">
-				<div class="iuc-card__header">
-					<h3>Aktuellt &amp; Event att anmäla sig till</h3>
-					<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-text-link">Alla event &rarr;</a>
-				</div>
-				<ul class="iuc-event-list">
-					<?php if ( ! $data['events'] ) : ?><li class="iuc-muted">Inga kommande event just nu.</li><?php endif; ?>
-					<?php foreach ( $data['events'] as $event ) : ?>
-						<li class="iuc-event-item" data-topic="<?php echo esc_attr( $event['topic'] ); ?>">
-							<div class="iuc-date-box" aria-hidden="true">
-								<strong><?php echo esc_html( $event['day'] ); ?></strong>
-								<span><?php echo esc_html( $event['month'] ); ?></span>
-							</div>
-							<div class="iuc-event-item__info">
-								<?php if ( $event['topic'] ) : ?><span class="iuc-topic-pill"><?php echo esc_html( $event['topic'] ); ?></span><?php endif; ?>
-								<h4><?php echo esc_html( $event['title'] ); ?></h4>
-								<p class="iuc-muted"><?php echo esc_html( $event['location'] ); ?></p>
-							</div>
-							<a href="<?php echo esc_url( $event['url'] ); ?>" class="iuc-btn iuc-btn--small-petrol">
-								Anmäl
-							</a>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-
-			<!-- Medlemsnyheter -->
-			<div class="iuc-card">
-				<div class="iuc-card__header">
-					<h3>Medlemsnyheter</h3>
-					<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-text-link">Alla nyheter &rarr;</a>
-				</div>
-				<ul class="iuc-news-list">
-					<?php foreach ( $data['news_items'] as $news ) : ?>
-						<li class="iuc-news-item">
-							<time class="iuc-news-item__date"><?php echo esc_html( $news['date'] ); ?></time>
-							<div>
-								<h4><a href="<?php echo esc_url( $news['url'] ); ?>"><?php echo esc_html( $news['title'] ); ?></a></h4>
-								<p><?php echo esc_html( $news['excerpt'] ); ?></p>
-							</div>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-
-			<!-- Stöd och erbjudanden -->
-			<div class="iuc-card iuc-card--syre">
-				<span class="iuc-badge iuc-badge--outline">MEDLEMSFÖRMÅN</span>
-				<h3>Förtur i utvecklingsprojekt &amp; rådgivning</h3>
-				<p>Som medlem i IUC Syd har ni förtur till behovsanalyser, coachning och samverkansprojekt inom produktion och omställning.</p>
-				<a href="#stod-erbjudanden" class="iuc-text-link">Se ert medlemserbjudande &rarr;</a>
-			</div>
-		</section>
-
-		<!-- HÖGER SPALT: NÄTVERK & FORUM (Medlemsföretagens yta i Vitt & Platina) -->
+		<!-- HUVUDKOLUMN (vänster): NÄTVERK & FORUM (Medlemsföretagens yta i Vitt & Platina) -->
 		<section class="iuc-col-network" id="natverk-forum" aria-labelledby="heading-natverk">
 			<div class="iuc-section-banner iuc-section-banner--network">
 				<div>
@@ -257,9 +178,50 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
+		</section>
 
-			<!-- Välkomna nya medlemsföretag (Kristines feedback) -->
-			<div class="iuc-card iuc-card--platina" id="medlemsforetag">
+		<!-- SIDOKOLUMN (höger): FRÅN IUC SYD (Officiell avsändare i Petrol & Syre) -->
+		<section class="iuc-col-iuc" aria-labelledby="heading-fran-iuc">
+			<div class="iuc-section-banner iuc-section-banner--iuc">
+				<div>
+					<span class="iuc-sender-tag iuc-sender-tag--iuc">OFFICIELL INFORMATION</span>
+					<h2 id="heading-fran-iuc">Från IUC Syd</h2>
+				</div>
+				<span class="iuc-section-banner__sub">Nyheter, aktiviteter &amp; stöd</span>
+			</div>
+
+			<!-- Senaste nytt: de två senaste nyheterna/eventen. Ett klick öppnar detaljvyn. -->
+			<div class="iuc-card iuc-card--syre" id="aktuellt-event">
+				<div class="iuc-card__header">
+					<h3>Senaste nytt</h3>
+				</div>
+				<ul class="iuc-side-list">
+					<?php if ( ! $data['sidebar_items'] ) : ?><li class="iuc-muted">Inga nyheter eller event just nu.</li><?php endif; ?>
+					<?php foreach ( $data['sidebar_items'] as $side_item ) : ?>
+						<li class="iuc-side-item">
+							<div class="iuc-side-item__meta">
+								<span class="iuc-badge iuc-badge--petrol"><?php echo esc_html( mb_strtoupper( $side_item['type_label'] ) ); ?></span>
+								<time><?php echo esc_html( $side_item['date_label'] ); ?></time>
+							</div>
+							<h4><a href="<?php echo esc_url( $side_item['url'] ); ?>"><?php echo esc_html( $side_item['title'] ); ?></a></h4>
+							<?php if ( $side_item['text'] ) : ?><p><?php echo esc_html( $side_item['text'] ); ?></p><?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<a href="<?php echo esc_url( $data['urls']['news'] ); ?>" class="iuc-text-link">Se alla nyheter &amp; event &rarr;</a>
+			</div>
+
+			<!-- Personlig kontakt med IUC Syd -->
+			<div class="iuc-card iuc-card--syre" id="personlig-kontakt">
+				<h3>Ett behov som bara ska till IUC Syd?</h3>
+				<p>Vill ni diskutera en utmaning konfidentiellt innan ni delar den öppet? Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.</p>
+				<a href="<?php echo esc_url( $data['urls']['contact'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft">
+					Skicka personligt meddelande till IUC Syd
+				</a>
+			</div>
+
+			<!-- Nya medlemsföretag (flyttad från forumkolumnen) -->
+			<div class="iuc-card" id="medlemsforetag">
 				<div class="iuc-card__header">
 					<h3>Nya medlemsföretag i nätverket</h3>
 					<a href="#alla-medlemmar" class="iuc-text-link">Alla medlemsföretag &rarr;</a>
@@ -277,13 +239,12 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 				</ul>
 			</div>
 
-			<!-- Personlig kontakt med IUC Syd -->
-			<div class="iuc-card iuc-card--syre" id="personlig-kontakt">
-				<h3>Ett behov som bara ska till IUC Syd?</h3>
-				<p>Vill ni diskutera en utmaning konfidentiellt innan ni delar den öppet? Skicka ett personligt ärende – endast IUC Syds rådgivare ser meddelandet.</p>
-				<a href="<?php echo esc_url( $data['urls']['contact'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft">
-					Skicka personligt meddelande till IUC Syd
-				</a>
+			<!-- Stöd och erbjudanden -->
+			<div class="iuc-card iuc-card--syre">
+				<span class="iuc-badge iuc-badge--outline">MEDLEMSFÖRMÅN</span>
+				<h3>Förtur i utvecklingsprojekt &amp; rådgivning</h3>
+				<p>Som medlem i IUC Syd har ni förtur till behovsanalyser, coachning och samverkansprojekt inom produktion och omställning.</p>
+				<a href="#stod-erbjudanden" class="iuc-text-link">Se ert medlemserbjudande &rarr;</a>
 			</div>
 		</section>
 
@@ -339,4 +300,3 @@ foreach ( explode( ' ', $data['user_name'] ) as $part ) {
 	<div id="iuc-toast" class="iuc-toast" role="status" aria-live="polite" hidden></div>
 
 </div>
-

@@ -214,6 +214,36 @@ function iuc_startsida_get_data() {
 		);
 	}
 
+	// Sidebar: the two newest news items or upcoming events. A click opens the
+	// detail view on the news page (?nyhet=ID).
+	$sidebar_items = array();
+	$news_types    = function_exists( 'iuc_news_types' ) ? iuc_news_types() : array();
+
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'iuc_news',
+			'post_status'    => 'publish',
+			'posts_per_page' => 2,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'meta_query'     => iuc_news_meta_query( 'all' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		)
+	) as $item ) {
+		$item_type = (string) get_post_meta( $item->ID, IUC_NEWS_TYPE_META, true );
+		$item_date = (string) get_post_meta( $item->ID, IUC_NEWS_DATE_META, true );
+		$item_text = function_exists( 'iuc_news_card_text' )
+			? iuc_news_card_text( $item )
+			: wp_trim_words( wp_strip_all_tags( $item->post_content ), 20 );
+
+		$sidebar_items[] = array(
+			'type_label' => isset( $news_types[ $item_type ] ) ? $news_types[ $item_type ] : 'Nyhet',
+			'date_label' => ( 'event' === $item_type && $item_date ) ? iuc_news_format_date( $item_date ) : get_the_date( 'j M Y', $item ),
+			'title'      => get_the_title( $item ),
+			'text'       => $item_text,
+			'url'        => '#' === $news ? '#' : add_query_arg( 'nyhet', (int) $item->ID, $news ) . '#iuc-news',
+		);
+	}
+
 	// Newest approved companies.
 	$new_members = array();
 
@@ -247,6 +277,7 @@ function iuc_startsida_get_data() {
 		'featured_iuc' => $featured,
 		'news_items'   => $news_items,
 		'events'       => $events,
+		'sidebar_items' => $sidebar_items,
 		'new_members'  => $new_members,
 		'forum_posts'  => iuc_startsida_forum_posts(),
 	);
