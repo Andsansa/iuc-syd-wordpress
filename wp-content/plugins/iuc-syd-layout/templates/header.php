@@ -1,0 +1,130 @@
+
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+$initials = '';
+
+foreach ( explode( ' ', $data['user_name'] ) as $part ) {
+    $initials .= mb_strtoupper( mb_substr( $part, 0, 1 ) );
+}
+
+$navigation = array(
+    'home' => 'Start',
+    'network' => 'Nätverk & Forum',
+    'members' => 'Medlemsföretag',
+    'news' => 'Nyheter & Event',
+    'my_company' => 'Mitt företag',
+);
+
+?>
+
+<!-- TOPPNAVIGATION -->
+<header class="iuc-topbar">
+
+    <div class="iuc-topbar__inner">
+
+        <!-- Logotyp -->
+        <a href="<?php echo esc_url( $data['urls']['home'] ); ?>"
+           class="iuc-logo"
+           aria-label="Gå till startsidan för IUC Syd Medlemsportal">
+
+            <img
+                src="<?php echo esc_url( IUC_LAYOUT_URL . 'assets/images/iuc-syd-vit.svg' ); ?>"
+                alt="IUC Syd"
+                class="iuc-logo__img"
+            >
+
+            <span class="iuc-logo__portal-label">
+                MEDLEMSPORTAL
+            </span>
+
+        </a>
+
+        <!-- Huvudmeny -->
+        <nav class="iuc-nav" aria-label="Huvudmeny">
+
+            <?php foreach ( $navigation as $key => $label ) : ?>
+
+                <?php
+                $is_active = ! empty( $data['active'][ $key ] );
+                $url = $data['urls'][ $key ];
+                ?>
+
+                <?php if ( $url ) : ?>
+
+                    <a href="<?php echo esc_url( $url ); ?>"
+                       class="iuc-nav__link<?php if ( $is_active ) echo ' is-active'; ?>"
+                       <?php if ( $is_active ) echo 'aria-current="page"'; ?>>
+
+                        <?php echo esc_html( $label ); ?>
+
+                    </a>
+
+                <?php else : ?>
+
+                    <span class="iuc-nav__link" aria-disabled="true">
+                        <?php echo esc_html( $label ); ?>
+                    </span>
+
+                <?php endif; ?>
+
+            <?php endforeach; ?>
+
+        </nav>
+
+        <!-- Kontakt och användarprofil -->
+        <div class="iuc-topbar__actions">
+
+            <?php if ( $data['urls']['contact'] ) : ?>
+
+                <a href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
+                   class="iuc-btn iuc-btn--outline-light">
+
+                    Personlig kontakt med IUC
+
+                </a>
+
+            <?php endif; ?>
+
+            <?php if ( $data['profile_url'] ) : ?>
+
+                <a href="<?php echo esc_url( $data['profile_url'] ); ?>"
+                   class="iuc-user-badge"
+                   title="Hantera ditt företag och din profil">
+
+            <?php else : ?>
+
+                <span class="iuc-user-badge" aria-disabled="true">
+
+            <?php endif; ?>
+
+                <span class="iuc-avatar">
+                    <?php echo esc_html( mb_substr( $initials, 0, 2 ) ); ?>
+                </span>
+
+                <span class="iuc-user-badge__info">
+
+                    <strong>
+                        <?php echo esc_html( $data['user_name'] ); ?>
+                    </strong>
+
+                    <small>
+                        <?php echo esc_html( $data['company_name'] ); ?>
+                    </small>
+
+                </span>
+
+            <?php if ( $data['profile_url'] ) : ?>
+                </a>
+            <?php else : ?>
+                </span>
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
+</header>

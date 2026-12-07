@@ -534,6 +534,33 @@ function iuc_company_render_card( $company ) {
 				<?php endforeach; ?>
 			</section>
 
+			<?php if ( function_exists( 'iuc_ci_invited_users' ) ) : ?>
+				<?php $invited = iuc_ci_invited_users( $id ); ?>
+				<section class="iuc-card" aria-labelledby="iuc-invite-title">
+					<div class="iuc-card-head">
+						<h2 id="iuc-invite-title">Inbjudningar</h2>
+						<span><?php echo esc_html( count( $invited ) ); ?> väntar på svar</span>
+					</div>
+
+					<?php if ( ! $invited ) : ?>
+						<p class="iuc-empty">Inga väntande inbjudningar.</p>
+					<?php endif; ?>
+
+					<?php foreach ( $invited as $guest ) : ?>
+						<div class="iuc-row">
+							<div class="iuc-person">
+								<span class="iuc-avatar" aria-hidden="true"><?php echo esc_html( iuc_admin_initials( $guest->display_name ) ); ?></span>
+								<div>
+									<strong><?php echo esc_html( $guest->display_name ); ?></strong>
+									<span class="iuc-meta"><?php echo esc_html( $guest->user_email ); ?></span>
+								</div>
+							</div>
+							<?php iuc_admin_action_form( 'invite', $guest->ID, array( array( 'revoke', 'Återkalla', 'iuc-btn-ghost' ) ), $id ); ?>
+						</div>
+					<?php endforeach; ?>
+				</section>
+			<?php endif; ?>
+
 			<section class="iuc-card" aria-labelledby="iuc-req-title">
 				<div class="iuc-card-head">
 					<h2 id="iuc-req-title">Privata förfrågningar</h2>

@@ -62,6 +62,7 @@ function iuc_admin_set_user_company( $user_id, $company_id ) {
 
 	update_user_meta( $user_id, 'iuc_company_id', (int) $company_id );
 	update_user_meta( $user_id, 'iuc_company', $title );
+	delete_user_meta( $user_id, 'iuc_company_invite' );
 
 	if ( $field_id && 'publish' === get_post_status( $company_id ) && function_exists( 'xprofile_set_field_data' ) ) {
 		xprofile_set_field_data( $field_id, $user_id, $title );
@@ -274,6 +275,10 @@ function iuc_user_admin_render() {
 								</select>
 								<button type="submit" class="iuc-btn iuc-btn-ghost">Spara</button>
 							</form>
+							<?php $invites = function_exists( 'iuc_ci_invites_for_user' ) ? wp_list_pluck( iuc_ci_invites_for_user( $user->ID ), 'post_title' ) : array(); ?>
+							<?php if ( $invites ) : ?>
+								<small>Inbjuden till: <?php echo esc_html( implode( ', ', $invites ) ); ?></small>
+							<?php endif; ?>
 						</span>
 						<span data-label="Status"><span class="<?php echo esc_attr( $badge[1] ); ?>"><?php echo esc_html( $badge[0] ); ?></span></span>
 						<span data-label="Åtgärd">

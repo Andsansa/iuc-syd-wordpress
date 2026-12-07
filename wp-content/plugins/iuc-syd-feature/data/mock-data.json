@@ -1667,7 +1667,7 @@
    "email": "rasmus.lindholm@exempel.example",
    "title": "Student",
    "company": "",
-   "status": "pending",
+   "status": "approved",
    "registered_days_ago": 2,
    "consent": true,
    "phone": ""
@@ -1678,7 +1678,7 @@
    "email": "tove.engberg@exempel.example",
    "title": "Konsult",
    "company": "",
-   "status": "pending",
+   "status": "approved",
    "registered_days_ago": 2,
    "consent": true,
    "phone": ""
@@ -2062,6 +2062,20 @@
    "location": "",
    "status": "publish",
    "signups": []
+  }
+ ],
+ "invites": [
+  {
+   "user": "rasmus.lindholm",
+   "company": "hoglunds"
+  },
+  {
+   "user": "tove.engberg",
+   "company": "hoglunds"
+  },
+  {
+   "user": "tove.engberg",
+   "company": "lunds-automation"
   }
  ]
 }
