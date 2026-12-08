@@ -333,6 +333,16 @@ function iuc_mock_seed() {
 		update_post_meta( $post_id, 'iuc_contact_email', $main->user_email );
 	}
 
+	// Pending invitations to companies (made by a company's main contact in Mitt företag).
+	foreach ( isset( $data['invites'] ) ? $data['invites'] : array() as $invite ) {
+		$uid = isset( $user_ids[ $invite['user'] ] ) ? $user_ids[ $invite['user'] ] : 0;
+		$cid = isset( $company_ids[ $invite['company'] ] ) ? $company_ids[ $invite['company'] ] : 0;
+
+		if ( $uid && $cid && ! get_user_meta( $uid, 'iuc_company_id', true ) && ! in_array( $cid, array_map( 'intval', get_user_meta( $uid, 'iuc_company_invite', false ) ), true ) ) {
+			add_user_meta( $uid, 'iuc_company_invite', $cid );
+		}
+	}
+
 	iuc_mock_seed_comments( $data['comments'], $user_ids );
 	iuc_mock_seed_requests( isset( $data['requests'] ) ? $data['requests'] : array(), $user_ids );
 	iuc_mock_seed_news( isset( $data['news'] ) ? $data['news'] : array(), $company_ids );

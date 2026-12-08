@@ -283,6 +283,9 @@ function iuc_admin_handle_action() {
 			$notice = iuc_admin_do_user( $id, $do );
 		} elseif ( 'company' === $kind ) {
 			$notice = iuc_admin_do_company( $id, $do );
+		} elseif ( 'invite' === $kind && 'revoke' === $do && $return_company ) {
+			delete_user_meta( $id, 'iuc_company_invite', $return_company );
+			$notice = 'invite_revoked';
 		} elseif ( 'comment' === $kind ) {
 			$notice = iuc_admin_do_comment( $id, $do );
 		}
@@ -419,6 +422,7 @@ function iuc_admin_notice_text( $key ) {
 		'user_blocked'     => 'Användaren är blockerad.',
 		'company_approved' => 'Företaget är godkänt.',
 		'company_rejected' => 'Företaget har avvisats och flyttats till papperskorgen.',
+		'invite_revoked'   => 'Inbjudan är återkallad.',
 		'comment_kept'     => 'Kommentaren är godkänd och behålls.',
 		'comment_hidden'   => 'Kommentaren är avpublicerad.',
 		'comment_deleted'  => 'Kommentaren är borttagen.',
@@ -627,7 +631,8 @@ function iuc_admin_render_page() {
 							<span class="iuc-avatar" aria-hidden="true"><?php echo esc_html( iuc_admin_initials( $company_post->post_title ) ); ?></span>
 							<div>
 								<strong><a href="<?php echo esc_url( iuc_company_card_url( $company_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $company_post ) ); ?></a></strong>
-								<span class="iuc-meta">Skapad <?php echo esc_html( iuc_admin_post_date( $company_post ) ); ?></span>
+								<?php $sender = get_userdata( (int) get_post_meta( $company_post->ID, 'iuc_main_user_id', true ) ); ?>
+								<span class="iuc-meta"><?php echo esc_html( ( $sender ? 'Förfrågan från ' . $sender->display_name . ' · ' : '' ) . 'Skapad ' . iuc_admin_post_date( $company_post ) ); ?></span>
 							</div>
 						</div>
 						<?php
