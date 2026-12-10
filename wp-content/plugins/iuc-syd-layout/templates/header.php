@@ -96,7 +96,7 @@ if ( ! $has_petrol_logo ) {
             <?php endforeach; ?>
         </nav>
 
-        <!-- Kontakt, notiser, tema och användarprofil -->
+        <!-- Kontakt, notiser och tema -->
         <div class="iuc-topbar__actions">
 
             <?php if ( function_exists( 'iuc_notices_render_bell' ) ) : ?>
@@ -114,59 +114,13 @@ if ( ! $has_petrol_logo ) {
             </button>
 
             <?php if ( $data['urls']['contact'] ) : ?>
-
                 <a href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
                    class="iuc-btn iuc-btn--outline-light">
-
                     Personlig kontakt med IUC
-
                 </a>
-
             <?php endif; ?>
 
-            <?php if ( $data['profile_url'] ) : ?>
-
-                <a href="<?php echo esc_url( $data['profile_url'] ); ?>"
-                   class="iuc-user-badge"
-                   title="Hantera ditt företag och din profil">
-
-            <?php else : ?>
-
-                <span class="iuc-user-badge" aria-disabled="true">
-
-            <?php endif; ?>
-
-                <span class="iuc-avatar">
-                    <?php echo esc_html( mb_substr( $initials, 0, 2 ) ); ?>
-                </span>
-
-                <span class="iuc-user-badge__info">
-
-                    <strong>
-                        <?php echo esc_html( $data['user_name'] ); ?>
-                    </strong>
-
-                    <small>
-                        <?php echo esc_html( $data['company_name'] ); ?>
-                    </small>
-
-                </span>
-
-            <?php if ( $data['profile_url'] ) : ?>
-                </a>
-            <?php else : ?>
-                </span>
-            <?php endif; ?>
-
-        </div> 
-      
-        
-        <?php if ( $data['urls']['contact'] ) : ?>
-            <a href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
-               class="iuc-btn iuc-btn--header-contact">
-                Personlig kontakt med IUC
-            </a>
-        <?php endif; ?>
+        </div>
 
     </div>
 
