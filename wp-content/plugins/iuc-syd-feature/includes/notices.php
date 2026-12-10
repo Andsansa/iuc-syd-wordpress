@@ -238,6 +238,12 @@ function iuc_notices_render_bell() {
 		<div class="iuc-notif__panel" hidden>
 			<p class="iuc-notif__empty">Inga nya notiser.</p>
 			<div class="iuc-notif__list"></div>
+			<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--iuc-page-border, #cbd9db); text-align: center;">
+				<a href="<?php echo esc_url( home_url( '/notiser' ) ); ?>" style="font-size: 13px; font-weight: bold; text-decoration: none;">
+					Visa alla notiser &rarr;
+				</a>
+			</div>
+
 			<button type="button" class="iuc-btn iuc-btn--outline-light iuc-notif__enable" hidden>Aktivera pushnotiser</button>
 		</div>
 	</div>
