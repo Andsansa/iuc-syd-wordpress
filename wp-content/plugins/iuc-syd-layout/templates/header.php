@@ -74,7 +74,7 @@ $navigation = array(
 
         </nav>
 
-        <!-- För kontakt, notiser, tema och användarprofil -->
+        <!-- Kontakt, notiser, tema och användarprofil -->
         <div class="iuc-topbar__actions">
 
             <?php if ( function_exists( 'iuc_notices_render_bell' ) ) : ?>

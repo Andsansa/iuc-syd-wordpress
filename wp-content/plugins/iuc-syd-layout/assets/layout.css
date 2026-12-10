@@ -1,10 +1,8 @@
-
 /* Gemensam grafisk profil för header och footer */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 
-.iuc-topbar,
-.iuc-footer {
+:root {
     --iuc-petrol: #036e78;
     --iuc-petrol-dark: #02525a;
     --iuc-drivkraft: #a4ffbb;
@@ -17,7 +15,32 @@
     --iuc-border: #cbd9db;
     --iuc-radius: 10px;
     --iuc-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* (Light Mode) */
+    --iuc-page-bg: #ffffff;
+    --iuc-page-text: #162628;
+    --iuc-page-muted: #4b5d60;
+    --iuc-page-border: #cbd9db;
+    --iuc-page-surface: #f0f0f0;
+    --iuc-topbar-bg: #036e78;
+    --iuc-footer-bg: #036e78;
+    color-scheme: light;
+}
 
+/* Dark Mode Variables */
+:root[data-theme="dark"] {
+    --iuc-page-bg: #10191b;
+    --iuc-page-text: #e4f0f1;
+    --iuc-page-muted: #9db4b7;
+    --iuc-page-border: #335055;
+    --iuc-page-surface: #182426;
+    --iuc-topbar-bg: #02454d;
+    --iuc-footer-bg: #02454d;
+    color-scheme: dark;
+}
+
+.iuc-topbar,
+.iuc-footer {
     font-family: var(--iuc-font);
     font-size: 16px;
     line-height: 1.55;
@@ -30,7 +53,7 @@
 
 /* Toppnavigation */
 .iuc-topbar {
-	background-color: var(--iuc-petrol);
+	background-color: var(--iuc-topbar-bg);
 	color: var(--iuc-white);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 	position: sticky;
@@ -178,7 +201,7 @@
 
 /* Sidfot */
 .iuc-footer {
-	background-color: var(--iuc-petrol);
+	background-color: var(--iuc-footer-bg);
 	color: var(--iuc-white);
 	border-top: 4px solid var(--iuc-drivkraft);
 	padding: 36px 0;
