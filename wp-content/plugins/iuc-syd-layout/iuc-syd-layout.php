@@ -1,4 +1,10 @@
 <?php
+/**
+ * Plugin Name: IUC Syd Layout
+ * Description: Gemensam header, footer och layout för IUC Syds medlemsportal.
+ * Version: 1.0.0
+ * Author: IUC Syd Projektteam
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
