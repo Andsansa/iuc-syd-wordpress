@@ -237,6 +237,28 @@ function iuc_mock_seed() {
 			clean_post_cache( $post_id );
 		}
 
+		// Dates for the statistics: when it was created, and when it was approved.
+		if ( isset( $company['created_days_ago'] ) ) {
+			$created = time() - (int) $company['created_days_ago'] * DAY_IN_SECONDS;
+
+			global $wpdb;
+			$wpdb->update(
+				$wpdb->posts,
+				array(
+					'post_date'     => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $created ) ),
+					'post_date_gmt' => gmdate( 'Y-m-d H:i:s', $created ),
+				),
+				array( 'ID' => $post_id )
+			);
+			clean_post_cache( $post_id );
+
+			if ( 'publish' === $company['status'] && isset( $company['approved_after_days'] ) ) {
+				update_post_meta( $post_id, IUC_APPROVED_AT_META, $created + (int) $company['approved_after_days'] * DAY_IN_SECONDS );
+			} else {
+				delete_post_meta( $post_id, IUC_APPROVED_AT_META );
+			}
+		}
+
 		$meta = array(
 			'iuc_org_nr'      => $company['org_nr'],
 			'iuc_kommun'      => $company['kommun'],

@@ -22,6 +22,7 @@ define(
 
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/private-requests.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/admin-dashboard.php';
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/stats-admin.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-admin.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-view.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-link.php';

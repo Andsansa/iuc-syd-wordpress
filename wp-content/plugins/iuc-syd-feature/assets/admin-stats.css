@@ -1,0 +1,87 @@
+/* IUC Syd admin – Statistik. Only loaded on the statistics page. */
+
+/* Full width, charts in a 2 x 2 grid */
+.iuc-admin.iuc-stats-page {
+	max-width: none;
+}
+
+.iuc-stats-page .iuc-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
+}
+
+@media (max-width: 900px) {
+	.iuc-stats-page .iuc-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.iuc-stats-page .iuc-stat-warn {
+	color: #9b2c22;
+}
+
+.iuc-stats-page .iuc-stats-toggle {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.iuc-stats-page .iuc-stats-toggle .iuc-btn.is-on,
+.iuc-stats-page .iuc-stats-toggle .iuc-btn.is-on:hover {
+	background: #0b6e63;
+	border-color: #0b6e63;
+	color: #fff;
+}
+
+.iuc-stats-page .iuc-stats-canvas {
+	position: relative;
+	width: 100%;
+	height: 260px;
+}
+
+.iuc-stats-page .iuc-stats-legend {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12.5px;
+	color: #56615b;
+}
+
+.iuc-stats-page .iuc-stats-legend li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.iuc-stats-page .iuc-stats-legend i {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+
+.iuc-stats-page .iuc-stats-legend b {
+	margin-left: auto;
+	font-weight: 600;
+	color: #171f1d;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Waiting-time chart: taller, so it lines up with the pie card beside it */
+.iuc-stats-page .iuc-stats-canvas-bar {
+	height: 400px;
+}
+
+/* Verktygsknappar i sidhuvudet */
+.iuc-stats-page .iuc-header{position:relative}
+.iuc-stats-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.iuc-stats-tools form{margin:0}
+
+/* Klickbara nyckeltal */
+a.iuc-stat-link{display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer;transition:box-shadow .15s,transform .15s,border-color .15s}
+a.iuc-stat-link:hover,a.iuc-stat-link:focus-visible{border-color:#0b6e63;box-shadow:0 2px 10px rgba(11,110,99,.15);transform:translateY(-1px)}

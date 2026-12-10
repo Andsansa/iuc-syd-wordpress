@@ -620,16 +620,23 @@ function iuc_admin_render_page() {
 
 	$stats = array(
 		array( 'Användare att godkänna', $count_users ),
-		array( 'Företag att godkänna', $count_companies ),
+		array( 'Företag att godkänna', $count_companies, iuc_company_list_url( array( 'status' => 'pending' ) ) ),
 		array( 'Kommentarer att granska', $count_comments ),
 		array( 'Obesvarade privata förfrågningar', $count_requests ),
-		array( 'Godkända företag', $count_approved ),
+		array( 'Godkända företag', $count_approved, iuc_company_list_url( array( 'status' => 'publish' ) ) ),
 	);
+
+	if ( function_exists( 'iuc_stats_collect' ) ) {
+		$all     = iuc_stats_collect();
+		$kpi     = $all['kpi'];
+		$stats[] = array( 'Medelväntetid', iuc_stats_days( $kpi['average'] ), iuc_company_list_url( array( 'status' => 'pending' ) ) );
+		$stats[] = array( 'Längst väntande', iuc_stats_days( $kpi['longest'] ), ! empty( $all['waiting'][0]['url'] ) ? $all['waiting'][0]['url'] : '' );
+	}
 	?>
 	<div class="wrap iuc-admin">
 		<header class="iuc-header">
 			<h1>Översikt</h1>
-			<p>Det som väntar på IUC Syd just nu</p>
+			<p>Det som väntar på IUC Syd just nu<?php if ( defined( 'IUC_STATS_PAGE' ) ) : ?> · <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . IUC_STATS_PAGE ) ); ?>">Se statistik</a><?php endif; ?></p>
 		</header>
 
 		<?php if ( $notice ) : ?>
@@ -640,10 +647,12 @@ function iuc_admin_render_page() {
 
 		<div class="iuc-stats">
 			<?php foreach ( $stats as $stat ) : ?>
-				<div class="iuc-card iuc-stat">
+				<?php $href = isset( $stat[2] ) ? $stat[2] : ''; ?>
+				<?php $tag = $href ? 'a' : 'div'; ?>
+				<<?php echo $tag; ?> class="iuc-card iuc-stat <?php echo $href ? 'iuc-stat-link' : ''; ?>"<?php echo $href ? ' href="' . esc_url( $href ) . '"' : ''; ?>>
 					<span class="iuc-stat-label"><?php echo esc_html( $stat[0] ); ?></span>
 					<span class="iuc-stat-value"><?php echo esc_html( (string) $stat[1] ); ?></span>
-				</div>
+				</<?php echo $tag; ?>>
 			<?php endforeach; ?>
 		</div>
 

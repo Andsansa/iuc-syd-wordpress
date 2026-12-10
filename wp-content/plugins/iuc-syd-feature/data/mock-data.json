@@ -7,7 +7,7 @@
    "status": "publish",
    "kommun": "Malmö",
    "city": "Malmö",
-   "industry": "Verkstadsindustri",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556201-1001",
    "address": "Verkstadsgatan 12",
    "postcode": "211 20",
@@ -40,7 +40,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 170,
+   "approved_after_days": 2
   },
   {
    "key": "nordisk",
@@ -48,7 +50,7 @@
    "status": "publish",
    "kommun": "Lund",
    "city": "Lund",
-   "industry": "Plåtbearbetning",
+   "industry": "Plåt, svets och gjutning",
    "org_nr": "556312-2002",
    "address": "Plåtvägen 4",
    "postcode": "224 64",
@@ -76,7 +78,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 150,
+   "approved_after_days": 1
   },
   {
    "key": "sydstal",
@@ -84,7 +88,7 @@
    "status": "publish",
    "kommun": "Helsingborg",
    "city": "Helsingborg",
-   "industry": "Legotillverkning",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556423-3003",
    "address": "Stålgatan 8",
    "postcode": "252 21",
@@ -106,7 +110,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 142,
+   "approved_after_days": 3
   },
   {
    "key": "ystad",
@@ -114,7 +120,7 @@
    "status": "publish",
    "kommun": "Ystad",
    "city": "Ystad",
-   "industry": "Maskinindustri",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556534-4004",
    "address": "Pumpgränd 3",
    "postcode": "271 39",
@@ -142,7 +148,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 131,
+   "approved_after_days": 2
   },
   {
    "key": "trelleborg",
@@ -150,7 +158,7 @@
    "status": "publish",
    "kommun": "Trelleborg",
    "city": "Trelleborg",
-   "industry": "Verktygstillverkning",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556645-5005",
    "address": "Verktygsvägen 6",
    "postcode": "231 41",
@@ -167,7 +175,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 120,
+   "approved_after_days": 4
   },
   {
    "key": "skane-ytbehandling",
@@ -175,7 +185,7 @@
    "status": "pending",
    "kommun": "Landskrona",
    "city": "Landskrona",
-   "industry": "Ytbehandling",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556756-6006",
    "address": "Lackeringsvägen 2",
    "postcode": "261 35",
@@ -193,7 +203,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 3
+   "created_days_ago": 9
   },
   {
    "key": "lunds-automation",
@@ -201,7 +211,7 @@
    "status": "publish",
    "kommun": "Lund",
    "city": "Lund",
-   "industry": "Automation",
+   "industry": "Elektronik och automation",
    "org_nr": "556867-7007",
    "address": "Robotvägen 9",
    "postcode": "224 78",
@@ -229,7 +239,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 118,
+   "approved_after_days": 1
   },
   {
    "key": "helsingborgs-plast",
@@ -237,7 +249,7 @@
    "status": "publish",
    "kommun": "Helsingborg",
    "city": "Helsingborg",
-   "industry": "Plastteknik",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556978-8008",
    "address": "Formgatan 15",
    "postcode": "252 25",
@@ -265,7 +277,9 @@
      "sub": "Genomfört i september",
      "status": "Deltog"
     }
-   ]
+   ],
+   "created_days_ago": 104,
+   "approved_after_days": 2
   },
   {
    "key": "eslov-svets",
@@ -273,7 +287,7 @@
    "status": "publish",
    "kommun": "Eslöv",
    "city": "Eslöv",
-   "industry": "Svetsning",
+   "industry": "Plåt, svets och gjutning",
    "org_nr": "556089-9009",
    "address": "Svetsvägen 5",
    "postcode": "241 38",
@@ -290,7 +304,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 96,
+   "approved_after_days": 6
   },
   {
    "key": "kristianstad-elektronik",
@@ -298,7 +314,7 @@
    "status": "pending",
    "kommun": "Kristianstad",
    "city": "Kristianstad",
-   "industry": "Elektronik",
+   "industry": "Elektronik och automation",
    "org_nr": "556190-1010",
    "address": "Kretsvägen 1",
    "postcode": "291 33",
@@ -316,7 +332,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 5
+   "created_days_ago": 6
   },
   {
    "key": "hassleholm-maskin",
@@ -324,7 +340,7 @@
    "status": "publish",
    "kommun": "Hässleholm",
    "city": "Hässleholm",
-   "industry": "Maskinindustri",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556201-1111",
    "address": "Maskingatan 7",
    "postcode": "281 31",
@@ -357,7 +373,9 @@
      "sub": "Genomfört i september",
      "status": "Deltog"
     }
-   ]
+   ],
+   "created_days_ago": 88,
+   "approved_after_days": 3
   },
   {
    "key": "landskrona-svets",
@@ -365,7 +383,7 @@
    "status": "pending",
    "kommun": "Landskrona",
    "city": "Landskrona",
-   "industry": "Svetsning",
+   "industry": "Plåt, svets och gjutning",
    "org_nr": "556312-1212",
    "address": "Rörgatan 20",
    "postcode": "261 44",
@@ -383,7 +401,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 8
+   "created_days_ago": 4
   },
   {
    "key": "malmo-verktyg",
@@ -391,7 +409,7 @@
    "status": "publish",
    "kommun": "Malmö",
    "city": "Malmö",
-   "industry": "Verktygstillverkning",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556423-1313",
    "address": "Hamnvägen 30",
    "postcode": "211 19",
@@ -419,7 +437,9 @@
      "sub": "Genomfört i september",
      "status": "Deltog"
     }
-   ]
+   ],
+   "created_days_ago": 83,
+   "approved_after_days": 2
   },
   {
    "key": "lundagard-mekanik",
@@ -427,7 +447,7 @@
    "status": "publish",
    "kommun": "Lund",
    "city": "Lund",
-   "industry": "Legotillverkning",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556534-1414",
    "address": "Mekanikvägen 11",
    "postcode": "224 66",
@@ -444,7 +464,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 75,
+   "approved_after_days": 1
   },
   {
    "key": "kristianstad-plast",
@@ -452,7 +474,7 @@
    "status": "pending",
    "kommun": "Kristianstad",
    "city": "Kristianstad",
-   "industry": "Plastteknik",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556645-1515",
    "address": "Plastvägen 8",
    "postcode": "291 39",
@@ -470,7 +492,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 11
+   "created_days_ago": 3
   },
   {
    "key": "lomma-fordon",
@@ -478,7 +500,7 @@
    "status": "publish",
    "kommun": "Lomma",
    "city": "Lomma",
-   "industry": "Fordonsindustri",
+   "industry": "Fordon, flyg och rymd",
    "org_nr": "556543-9916",
    "address": "Verkstadsgatan 54",
    "postcode": "288 22",
@@ -511,7 +533,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 71,
+   "approved_after_days": 5
   },
   {
    "key": "simrishamn-livs",
@@ -519,7 +543,7 @@
    "status": "publish",
    "kommun": "Simrishamn",
    "city": "Simrishamn",
-   "industry": "Maskinindustri",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556433-7061",
    "address": "Smedjegatan 28",
    "postcode": "238 79",
@@ -552,7 +576,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 66,
+   "approved_after_days": 2
   },
   {
    "key": "svedala-gjuteri",
@@ -560,7 +586,7 @@
    "status": "pending",
    "kommun": "Svedala",
    "city": "Svedala",
-   "industry": "Gjutning",
+   "industry": "Plåt, svets och gjutning",
    "org_nr": "556785-2073",
    "address": "Bruksgatan 25",
    "postcode": "258 41",
@@ -588,7 +614,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 14
+   "created_days_ago": 2
   },
   {
    "key": "angelholm-flyg",
@@ -596,7 +622,7 @@
    "status": "publish",
    "kommun": "Ängelholm",
    "city": "Ängelholm",
-   "industry": "Flyg och rymd",
+   "industry": "Fordon, flyg och rymd",
    "org_nr": "556313-8687",
    "address": "Bruksgatan 6",
    "postcode": "231 44",
@@ -629,7 +655,9 @@
      "sub": "Genomfört i september",
      "status": "Deltog"
     }
-   ]
+   ],
+   "created_days_ago": 61,
+   "approved_after_days": 3
   },
   {
    "key": "sodersslatt-kabel",
@@ -637,7 +665,7 @@
    "status": "publish",
    "kommun": "Vellinge",
    "city": "Vellinge",
-   "industry": "Elektronik",
+   "industry": "Elektronik och automation",
    "org_nr": "556565-4839",
    "address": "Verkstadsgatan 12",
    "postcode": "277 61",
@@ -659,7 +687,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 55,
+   "approved_after_days": 1
   },
   {
    "key": "hoor-packaging",
@@ -667,7 +697,7 @@
    "status": "publish",
    "kommun": "Höör",
    "city": "Höör",
-   "industry": "Plastteknik",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556496-8704",
    "address": "Smedjegatan 20",
    "postcode": "220 28",
@@ -705,7 +735,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 49,
+   "approved_after_days": 2
   },
   {
    "key": "staffanstorp-cnc",
@@ -713,7 +745,7 @@
    "status": "publish",
    "kommun": "Staffanstorp",
    "city": "Staffanstorp",
-   "industry": "Verkstadsindustri",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556853-8804",
    "address": "Hamnvägen 36",
    "postcode": "232 56",
@@ -730,7 +762,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 44,
+   "approved_after_days": 4
   },
   {
    "key": "kavlinge-sensor",
@@ -738,7 +772,7 @@
    "status": "pending",
    "kommun": "Kävlinge",
    "city": "Kävlinge",
-   "industry": "Elektronik",
+   "industry": "Elektronik och automation",
    "org_nr": "556706-3467",
    "address": "Industrivägen 15",
    "postcode": "287 56",
@@ -766,7 +800,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 17
+   "created_days_ago": 1
   },
   {
    "key": "osby-tra",
@@ -774,7 +808,7 @@
    "status": "publish",
    "kommun": "Osby",
    "city": "Osby",
-   "industry": "Träindustri",
+   "industry": "Trä och papper",
    "org_nr": "556537-3484",
    "address": "Smedjegatan 32",
    "postcode": "253 34",
@@ -802,7 +836,9 @@
      "sub": "Pågående projekt",
      "status": "Deltar"
     }
-   ]
+   ],
+   "created_days_ago": 40,
+   "approved_after_days": 2
   },
   {
    "key": "perstorp-kemi",
@@ -810,7 +846,7 @@
    "status": "pending",
    "kommun": "Perstorp",
    "city": "Perstorp",
-   "industry": "Processindustri",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556835-7388",
    "address": "Verkstadsgatan 60",
    "postcode": "269 35",
@@ -828,7 +864,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 20
+   "created_days_ago": 0
   },
   {
    "key": "tomelilla-metall",
@@ -836,7 +872,7 @@
    "status": "publish",
    "kommun": "Tomelilla",
    "city": "Tomelilla",
-   "industry": "Plåtbearbetning",
+   "industry": "Plåt, svets och gjutning",
    "org_nr": "556315-2049",
    "address": "Bruksgatan 44",
    "postcode": "264 29",
@@ -863,7 +899,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 35,
+   "approved_after_days": 1
   },
   {
    "key": "bromolla-robot",
@@ -871,7 +909,7 @@
    "status": "publish",
    "kommun": "Östra Göinge",
    "city": "Broby",
-   "industry": "Automation",
+   "industry": "Elektronik och automation",
    "org_nr": "556463-1701",
    "address": "Smedjegatan 36",
    "postcode": "273 26",
@@ -904,7 +942,9 @@
      "sub": "Genomfört i september",
      "status": "Deltog"
     }
-   ]
+   ],
+   "created_days_ago": 31,
+   "approved_after_days": 3
   },
   {
    "key": "sjobo-lack",
@@ -912,7 +952,7 @@
    "status": "pending",
    "kommun": "Sjöbo",
    "city": "Sjöbo",
-   "industry": "Ytbehandling",
+   "industry": "Plast, kemi och ytbehandling",
    "org_nr": "556608-1508",
    "address": "Fabriksgatan 19",
    "postcode": "225 22",
@@ -935,7 +975,7 @@
     }
    ],
    "participation": [],
-   "created_days_ago": 24
+   "created_days_ago": 5
   },
   {
    "key": "vellinge-3d",
@@ -943,7 +983,7 @@
    "status": "publish",
    "kommun": "Vellinge",
    "city": "Vellinge",
-   "industry": "Additiv tillverkning",
+   "industry": "Metall- och verkstadsindustri",
    "org_nr": "556575-8745",
    "address": "Hamnvägen 28",
    "postcode": "235 60",
@@ -965,7 +1005,9 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 27,
+   "approved_after_days": 2
   },
   {
    "key": "landskrona-logistik",
@@ -973,7 +1015,7 @@
    "status": "publish",
    "kommun": "Landskrona",
    "city": "Landskrona",
-   "industry": "Logistik",
+   "industry": "Logistik och tjänster",
    "org_nr": "556696-7994",
    "address": "Företagsvägen 34",
    "postcode": "271 53",
@@ -990,7 +1032,884 @@
      "vis": "Alla medlemmar"
     }
    ],
-   "participation": []
+   "participation": [],
+   "created_days_ago": 22,
+   "approved_after_days": 1
+  },
+  {
+   "key": "kavlinge-kemiteknik",
+   "name": "Kävlinge Kemiteknik AB",
+   "status": "publish",
+   "kommun": "Kristianstad",
+   "city": "Kristianstad",
+   "industry": "Plast, kemi och ytbehandling",
+   "org_nr": "556960-8382",
+   "address": "Verkstadsvägen 13",
+   "postcode": "2915 7",
+   "phone": "044-365 67 46",
+   "website": "https://www.kavlinge-kemiteknik.example",
+   "employees": 20,
+   "description": "Formsprutning och ytbehandling av detaljer i plast och metall.",
+   "notes": "",
+   "main": "helena.nilsson",
+   "needs": [
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Effektivisera materialflödet",
+     "amne": "Effektivisering",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 8,
+   "approved_after_days": 5
+  },
+  {
+   "key": "sjobo-komponenter",
+   "name": "Sjöbo Komponenter AB",
+   "status": "publish",
+   "kommun": "Helsingborg",
+   "city": "Helsingborg",
+   "industry": "Fordon, flyg och rymd",
+   "org_nr": "556563-6458",
+   "address": "Industrigatan 19",
+   "postcode": "25 843",
+   "phone": "042-161 97 75",
+   "website": "https://www.sjobo-komponenter.example",
+   "employees": 55,
+   "description": "Underleverantör av komponenter till fordons- och flygindustrin.",
+   "notes": "",
+   "main": "eva.persson",
+   "needs": [
+    {
+     "text": "Effektivisera materialflödet",
+     "amne": "Effektivisering",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 19,
+   "approved_after_days": 3
+  },
+  {
+   "key": "rosengard-kemiteknik",
+   "name": "Rosengård Kemiteknik AB",
+   "status": "publish",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Plast, kemi och ytbehandling",
+   "org_nr": "556719-6810",
+   "address": "Fabriksvägen 18",
+   "postcode": "22 221",
+   "phone": "046-497 20 41",
+   "website": "https://www.rosengard-kemiteknik.example",
+   "employees": 14,
+   "description": "Formsprutning och ytbehandling av detaljer i plast och metall.",
+   "notes": "",
+   "main": "eva.ekstrom",
+   "needs": [
+    {
+     "text": "Rekrytera maskinoperatörer",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 19,
+   "approved_after_days": 2
+  },
+  {
+   "key": "vombs-tra",
+   "name": "Vombs Trä AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Trä och papper",
+   "org_nr": "556233-3389",
+   "address": "Hamngatan 7",
+   "postcode": "21 775",
+   "phone": "040-483 89 72",
+   "website": "https://www.vombs-tra.example",
+   "employees": 14,
+   "description": "Tillverkning av träprodukter för bygg och industri.",
+   "notes": "",
+   "main": "helena.gustafsson",
+   "needs": [
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 127,
+   "approved_after_days": 2
+  },
+  {
+   "key": "kronan-maskin",
+   "name": "Kronan Maskin AB",
+   "status": "publish",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556608-7161",
+   "address": "Fabriksvägen 41",
+   "postcode": "22 347",
+   "phone": "046-354 45 38",
+   "website": "https://www.kronan-maskin.example",
+   "employees": 30,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "ida.sandberg",
+   "needs": [
+    {
+     "text": "Minska energiförbrukningen i produktionen",
+     "amne": "Hållbarhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 140,
+   "approved_after_days": 3
+  },
+  {
+   "key": "falsterbo-plast",
+   "name": "Falsterbo Plast AB",
+   "status": "publish",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Plast, kemi och ytbehandling",
+   "org_nr": "556422-3835",
+   "address": "Fabriksvägen 20",
+   "postcode": "22 412",
+   "phone": "046-220 11 73",
+   "website": "https://www.falsterbo-plast.example",
+   "employees": 15,
+   "description": "Formsprutning och ytbehandling av detaljer i plast och metall.",
+   "notes": "",
+   "main": "daniel.wallin",
+   "needs": [
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Förbättra cybersäkerheten i produktionssystemen",
+     "amne": "Cybersäkerhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 74,
+   "approved_after_days": 1
+  },
+  {
+   "key": "hallands-precision",
+   "name": "Hallands Precision AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556974-1488",
+   "address": "Hamngatan 44",
+   "postcode": "21 580",
+   "phone": "040-614 52 90",
+   "website": "https://www.hallands-precision.example",
+   "employees": 12,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "jonas.lundqvist",
+   "needs": [
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 47,
+   "approved_after_days": 7
+  },
+  {
+   "key": "ringsjo-gjuteri",
+   "name": "Ringsjö Gjuteri AB",
+   "status": "publish",
+   "kommun": "Eslöv",
+   "city": "Eslöv",
+   "industry": "Plåt, svets och gjutning",
+   "org_nr": "556125-3769",
+   "address": "Fabriksgatan 5",
+   "postcode": "2412 5",
+   "phone": "0413-784 66 22",
+   "website": "https://www.ringsjo-gjuteri.example",
+   "employees": 28,
+   "description": "Plåtbearbetning, svets och gjutna detaljer för industri- och byggkunder.",
+   "notes": "",
+   "main": "lars.hedlund",
+   "needs": [
+    {
+     "text": "Rekrytera maskinoperatörer",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Effektivisera materialflödet",
+     "amne": "Effektivisering",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 171,
+   "approved_after_days": 4
+  },
+  {
+   "key": "sydkust-smide",
+   "name": "Sydkust Smide AB",
+   "status": "publish",
+   "kommun": "Helsingborg",
+   "city": "Helsingborg",
+   "industry": "Plåt, svets och gjutning",
+   "org_nr": "556889-4101",
+   "address": "Industrigatan 4",
+   "postcode": "25 704",
+   "phone": "042-870 83 63",
+   "website": "https://www.sydkust-smide.example",
+   "employees": 48,
+   "description": "Plåtbearbetning, svets och gjutna detaljer för industri- och byggkunder.",
+   "notes": "",
+   "main": "hanna.eriksson",
+   "needs": [
+    {
+     "text": "Minska energiförbrukningen i produktionen",
+     "amne": "Hållbarhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 66,
+   "approved_after_days": 2
+  },
+  {
+   "key": "soderslatt-smide",
+   "name": "Söderslätt Smide AB",
+   "status": "publish",
+   "kommun": "Trelleborg",
+   "city": "Trelleborg",
+   "industry": "Plåt, svets och gjutning",
+   "org_nr": "556203-7211",
+   "address": "Hamnvägen 12",
+   "postcode": "2319 9",
+   "phone": "0410-386 45 39",
+   "website": "https://www.soderslatt-smide.example",
+   "employees": 42,
+   "description": "Plåtbearbetning, svets och gjutna detaljer för industri- och byggkunder.",
+   "notes": "",
+   "main": "malin.persson",
+   "needs": [
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 36,
+   "approved_after_days": 2
+  },
+  {
+   "key": "ronne-precision",
+   "name": "Rönne Precision AB",
+   "status": "publish",
+   "kommun": "Ängelholm",
+   "city": "Ängelholm",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556591-5900",
+   "address": "Flygvägen 43",
+   "postcode": "2627 6",
+   "phone": "0431-336 59 59",
+   "website": "https://www.ronne-precision.example",
+   "employees": 28,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "malin.bengtsson",
+   "needs": [
+    {
+     "text": "Minska energiförbrukningen i produktionen",
+     "amne": "Hållbarhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 5,
+   "approved_after_days": 2
+  },
+  {
+   "key": "nordic-precision",
+   "name": "Nordic Precision AB",
+   "status": "pending",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556959-8913",
+   "address": "Fabriksvägen 4",
+   "postcode": "22 313",
+   "phone": "046-911 42 48",
+   "website": "https://www.nordic-precision.example",
+   "employees": 180,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "johan.nordstrom",
+   "needs": [
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Rekrytera maskinoperatörer",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 2
+  },
+  {
+   "key": "limhamns-sensor",
+   "name": "Limhamns Sensor AB",
+   "status": "pending",
+   "kommun": "Helsingborg",
+   "city": "Helsingborg",
+   "industry": "Elektronik och automation",
+   "org_nr": "556531-8585",
+   "address": "Industrigatan 41",
+   "postcode": "25 206",
+   "phone": "042-200 81 67",
+   "website": "https://www.limhamns-sensor.example",
+   "employees": 180,
+   "description": "Utvecklar styrsystem och automationslösningar för tillverkande företag.",
+   "notes": "",
+   "main": "lars.johansson",
+   "needs": [
+    {
+     "text": "Rekrytera maskinoperatörer",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Automatisera monteringen",
+     "amne": "Automation",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 11
+  },
+  {
+   "key": "skane-logistik",
+   "name": "Skåne Logistik AB",
+   "status": "publish",
+   "kommun": "Kristianstad",
+   "city": "Kristianstad",
+   "industry": "Logistik och tjänster",
+   "org_nr": "556818-4491",
+   "address": "Verkstadsvägen 24",
+   "postcode": "2917 4",
+   "phone": "044-701 55 21",
+   "website": "https://www.skane-logistik.example",
+   "employees": 70,
+   "description": "Lager, transport och produktionsnära logistiktjänster.",
+   "notes": "",
+   "main": "mikael.svensson",
+   "needs": [
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Förbättra cybersäkerheten i produktionssystemen",
+     "amne": "Cybersäkerhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 190,
+   "approved_after_days": 3
+  },
+  {
+   "key": "ronne-automation",
+   "name": "Rönne Automation AB",
+   "status": "publish",
+   "kommun": "Hässleholm",
+   "city": "Hässleholm",
+   "industry": "Elektronik och automation",
+   "org_nr": "556972-7643",
+   "address": "Stationsgatan 28",
+   "postcode": "2810 1",
+   "phone": "0451-318 45 46",
+   "website": "https://www.ronne-automation.example",
+   "employees": 48,
+   "description": "Utvecklar styrsystem och automationslösningar för tillverkande företag.",
+   "notes": "",
+   "main": "sara.larsson",
+   "needs": [
+    {
+     "text": "Minska energiförbrukningen i produktionen",
+     "amne": "Hållbarhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 52,
+   "approved_after_days": 2
+  },
+  {
+   "key": "vombs-sensor",
+   "name": "Vombs Sensor AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Elektronik och automation",
+   "org_nr": "556897-7681",
+   "address": "Hamngatan 16",
+   "postcode": "21 514",
+   "phone": "040-613 24 64",
+   "website": "https://www.vombs-sensor.example",
+   "employees": 110,
+   "description": "Utvecklar styrsystem och automationslösningar för tillverkande företag.",
+   "notes": "",
+   "main": "eva.hansson",
+   "needs": [
+    {
+     "text": "Förbättra cybersäkerheten i produktionssystemen",
+     "amne": "Cybersäkerhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 15,
+   "approved_after_days": 3
+  },
+  {
+   "key": "ven-gjuteri",
+   "name": "Ven Gjuteri AB",
+   "status": "publish",
+   "kommun": "Landskrona",
+   "city": "Landskrona",
+   "industry": "Plåt, svets och gjutning",
+   "org_nr": "556981-3773",
+   "address": "Lundgatan 25",
+   "postcode": "2616 6",
+   "phone": "0418-141 60 20",
+   "website": "https://www.ven-gjuteri.example",
+   "employees": 55,
+   "description": "Plåtbearbetning, svets och gjutna detaljer för industri- och byggkunder.",
+   "notes": "",
+   "main": "sara.bengtsson",
+   "needs": [
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Rekrytera maskinoperatörer",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 190,
+   "approved_after_days": 4
+  },
+  {
+   "key": "hallands-aerotech",
+   "name": "Hallands Aerotech AB",
+   "status": "publish",
+   "kommun": "Landskrona",
+   "city": "Landskrona",
+   "industry": "Fordon, flyg och rymd",
+   "org_nr": "556879-8542",
+   "address": "Lundgatan 13",
+   "postcode": "2616 8",
+   "phone": "0418-203 37 29",
+   "website": "https://www.hallands-aerotech.example",
+   "employees": 25,
+   "description": "Underleverantör av komponenter till fordons- och flygindustrin.",
+   "notes": "",
+   "main": "anders.persson",
+   "needs": [
+    {
+     "text": "Minska energiförbrukningen i produktionen",
+     "amne": "Hållbarhet",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 155,
+   "approved_after_days": 2
+  },
+  {
+   "key": "hammar-mekaniska",
+   "name": "Hammar Mekaniska AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556865-1725",
+   "address": "Hamngatan 48",
+   "postcode": "21 240",
+   "phone": "040-810 24 29",
+   "website": "https://www.hammar-mekaniska.example",
+   "employees": 110,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "johanna.jansson",
+   "needs": [
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 74,
+   "approved_after_days": 4
+  },
+  {
+   "key": "fyrverkeri-plast",
+   "name": "Fyrverkeri Plast AB",
+   "status": "publish",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Plast, kemi och ytbehandling",
+   "org_nr": "556401-7623",
+   "address": "Fabriksvägen 11",
+   "postcode": "22 580",
+   "phone": "046-324 22 25",
+   "website": "https://www.fyrverkeri-plast.example",
+   "employees": 70,
+   "description": "Formsprutning och ytbehandling av detaljer i plast och metall.",
+   "notes": "",
+   "main": "anna.fransson",
+   "needs": [
+    {
+     "text": "Automatisera monteringen",
+     "amne": "Automation",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 127,
+   "approved_after_days": 7
+  },
+  {
+   "key": "hallands-sensor",
+   "name": "Hallands Sensor AB",
+   "status": "pending",
+   "kommun": "Helsingborg",
+   "city": "Helsingborg",
+   "industry": "Elektronik och automation",
+   "org_nr": "556561-8998",
+   "address": "Industrigatan 3",
+   "postcode": "25 115",
+   "phone": "042-928 51 49",
+   "website": "https://www.hallands-sensor.example",
+   "employees": 10,
+   "description": "Utvecklar styrsystem och automationslösningar för tillverkande företag.",
+   "notes": "",
+   "main": "mikael.rydberg",
+   "needs": [
+    {
+     "text": "Förbättra cybersäkerheten i produktionssystemen",
+     "amne": "Cybersäkerhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 5
+  },
+  {
+   "key": "ringsjo-plat",
+   "name": "Ringsjö Plåt AB",
+   "status": "publish",
+   "kommun": "Helsingborg",
+   "city": "Helsingborg",
+   "industry": "Plåt, svets och gjutning",
+   "org_nr": "556360-4951",
+   "address": "Industrigatan 28",
+   "postcode": "25 525",
+   "phone": "042-798 70 92",
+   "website": "https://www.ringsjo-plat.example",
+   "employees": 70,
+   "description": "Plåtbearbetning, svets och gjutna detaljer för industri- och byggkunder.",
+   "notes": "",
+   "main": "patrik.holm",
+   "needs": [
+    {
+     "text": "Effektivisera materialflödet",
+     "amne": "Effektivisering",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 41,
+   "approved_after_days": 5
+  },
+  {
+   "key": "kavlinge-komponenter",
+   "name": "Kävlinge Komponenter AB",
+   "status": "publish",
+   "kommun": "Ystad",
+   "city": "Ystad",
+   "industry": "Fordon, flyg och rymd",
+   "org_nr": "556247-3120",
+   "address": "Österleden 19",
+   "postcode": "2716 6",
+   "phone": "0411-938 80 72",
+   "website": "https://www.kavlinge-komponenter.example",
+   "employees": 30,
+   "description": "Underleverantör av komponenter till fordons- och flygindustrin.",
+   "notes": "",
+   "main": "emma.larsson",
+   "needs": [
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Automatisera monteringen",
+     "amne": "Automation",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 47,
+   "approved_after_days": 1
+  },
+  {
+   "key": "soderslatt-automation",
+   "name": "Söderslätt Automation AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Elektronik och automation",
+   "org_nr": "556159-6770",
+   "address": "Hamngatan 11",
+   "postcode": "21 298",
+   "phone": "040-624 14 44",
+   "website": "https://www.soderslatt-automation.example",
+   "employees": 180,
+   "description": "Utvecklar styrsystem och automationslösningar för tillverkande företag.",
+   "notes": "",
+   "main": "johanna.hansson",
+   "needs": [
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 113,
+   "approved_after_days": 1
+  },
+  {
+   "key": "fyrverkeri-maskin",
+   "name": "Fyrverkeri Maskin AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556701-5196",
+   "address": "Hamngatan 25",
+   "postcode": "21 357",
+   "phone": "040-892 35 99",
+   "website": "https://www.fyrverkeri-maskin.example",
+   "employees": 16,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "hanna.ekstrom",
+   "needs": [
+    {
+     "text": "Komma igång med AI i kvalitetskontrollen",
+     "amne": "Artificiell intelligens",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 47,
+   "approved_after_days": 1
+  },
+  {
+   "key": "fyrverkeri-lackering",
+   "name": "Fyrverkeri Lackering AB",
+   "status": "publish",
+   "kommun": "Lund",
+   "city": "Lund",
+   "industry": "Plast, kemi och ytbehandling",
+   "org_nr": "556686-8093",
+   "address": "Fabriksvägen 43",
+   "postcode": "22 605",
+   "phone": "046-697 96 53",
+   "website": "https://www.fyrverkeri-lackering.example",
+   "employees": 42,
+   "description": "Formsprutning och ytbehandling av detaljer i plast och metall.",
+   "notes": "",
+   "main": "johan.johansson",
+   "needs": [
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Förbättra cybersäkerheten i produktionssystemen",
+     "amne": "Cybersäkerhet",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 24,
+   "approved_after_days": 2
+  },
+  {
+   "key": "ven-mekaniska",
+   "name": "Ven Mekaniska AB",
+   "status": "pending",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556519-5053",
+   "address": "Hamngatan 36",
+   "postcode": "21 772",
+   "phone": "040-477 94 49",
+   "website": "https://www.ven-mekaniska.example",
+   "employees": 14,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "johanna.svensson",
+   "needs": [
+    {
+     "text": "Kartlägga kompetensbehov inför omställning",
+     "amne": "Kompetensutveckling",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Hitta samarbetspartner inom elektronik",
+     "amne": "Utveckla affären",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [],
+   "created_days_ago": 1
+  },
+  {
+   "key": "vega-verkstad",
+   "name": "Vega Verkstad AB",
+   "status": "publish",
+   "kommun": "Malmö",
+   "city": "Malmö",
+   "industry": "Metall- och verkstadsindustri",
+   "org_nr": "556564-5834",
+   "address": "Hamngatan 21",
+   "postcode": "21 985",
+   "phone": "040-857 77 42",
+   "website": "https://www.vega-verkstad.example",
+   "employees": 48,
+   "description": "Tillverkar bearbetade komponenter och mindre serier åt verkstadsindustrin i södra Sverige.",
+   "notes": "",
+   "main": "karin.jonsson",
+   "needs": [
+    {
+     "text": "Effektivisera materialflödet",
+     "amne": "Effektivisering",
+     "vis": "Alla medlemmar"
+    },
+    {
+     "text": "Automatisera monteringen",
+     "amne": "Automation",
+     "vis": "Alla medlemmar"
+    }
+   ],
+   "participation": [
+    {
+     "name": "Produktionslyftet",
+     "sub": "Pågående projekt",
+     "status": "Deltar"
+    }
+   ],
+   "created_days_ago": 205,
+   "approved_after_days": 9
   }
  ],
  "users": [
@@ -1682,6 +2601,558 @@
    "registered_days_ago": 2,
    "consent": true,
    "phone": ""
+  },
+  {
+   "login": "helena.nilsson",
+   "name": "Helena Nilsson",
+   "email": "helena.nilsson@kavlinge-kemiteknik.example",
+   "title": "VD",
+   "company": "kavlinge-kemiteknik",
+   "status": "approved",
+   "registered_days_ago": 10,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "eva.persson",
+   "name": "Eva Persson",
+   "email": "eva.persson@sjobo-komponenter.example",
+   "title": "VD",
+   "company": "sjobo-komponenter",
+   "status": "approved",
+   "registered_days_ago": 20,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.bengtsson",
+   "name": "Johanna Bengtsson",
+   "email": "johanna.bengtsson@sjobo-komponenter.example",
+   "title": "Kvalitetschef",
+   "company": "sjobo-komponenter",
+   "status": "approved",
+   "registered_days_ago": 4,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "eva.ekstrom",
+   "name": "Eva Ekström",
+   "email": "eva.ekstrom@rosengard-kemiteknik.example",
+   "title": "VD",
+   "company": "rosengard-kemiteknik",
+   "status": "approved",
+   "registered_days_ago": 19,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "helena.gustafsson",
+   "name": "Helena Gustafsson",
+   "email": "helena.gustafsson@vombs-tra.example",
+   "title": "VD",
+   "company": "vombs-tra",
+   "status": "approved",
+   "registered_days_ago": 129,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "malin.larsson",
+   "name": "Malin Larsson",
+   "email": "malin.larsson@vombs-tra.example",
+   "title": "HR-ansvarig",
+   "company": "vombs-tra",
+   "status": "approved",
+   "registered_days_ago": 107,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "ida.sandberg",
+   "name": "Ida Sandberg",
+   "email": "ida.sandberg@kronan-maskin.example",
+   "title": "VD",
+   "company": "kronan-maskin",
+   "status": "approved",
+   "registered_days_ago": 142,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "daniel.wallin",
+   "name": "Daniel Wallin",
+   "email": "daniel.wallin@falsterbo-plast.example",
+   "title": "VD",
+   "company": "falsterbo-plast",
+   "status": "approved",
+   "registered_days_ago": 74,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "lars.ekstrom",
+   "name": "Lars Ekström",
+   "email": "lars.ekstrom@falsterbo-plast.example",
+   "title": "Kvalitetschef",
+   "company": "falsterbo-plast",
+   "status": "approved",
+   "registered_days_ago": 68,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "jonas.lundqvist",
+   "name": "Jonas Lundqvist",
+   "email": "jonas.lundqvist@hallands-precision.example",
+   "title": "VD",
+   "company": "hallands-precision",
+   "status": "approved",
+   "registered_days_ago": 49,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "elin.nilsson",
+   "name": "Elin Nilsson",
+   "email": "elin.nilsson@hallands-precision.example",
+   "title": "Produktionschef",
+   "company": "hallands-precision",
+   "status": "approved",
+   "registered_days_ago": 38,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "lars.hedlund",
+   "name": "Lars Hedlund",
+   "email": "lars.hedlund@ringsjo-gjuteri.example",
+   "title": "VD",
+   "company": "ringsjo-gjuteri",
+   "status": "approved",
+   "registered_days_ago": 172,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "erik.persson",
+   "name": "Erik Persson",
+   "email": "erik.persson@ringsjo-gjuteri.example",
+   "title": "Hållbarhetschef",
+   "company": "ringsjo-gjuteri",
+   "status": "approved",
+   "registered_days_ago": 155,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "hanna.eriksson",
+   "name": "Hanna Eriksson",
+   "email": "hanna.eriksson@sydkust-smide.example",
+   "title": "VD",
+   "company": "sydkust-smide",
+   "status": "approved",
+   "registered_days_ago": 66,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "malin.persson",
+   "name": "Malin Persson",
+   "email": "malin.persson@soderslatt-smide.example",
+   "title": "VD",
+   "company": "soderslatt-smide",
+   "status": "approved",
+   "registered_days_ago": 39,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "stefan.hansson",
+   "name": "Stefan Hansson",
+   "email": "stefan.hansson@soderslatt-smide.example",
+   "title": "Hållbarhetschef",
+   "company": "soderslatt-smide",
+   "status": "approved",
+   "registered_days_ago": 20,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "malin.bengtsson",
+   "name": "Malin Bengtsson",
+   "email": "malin.bengtsson@ronne-precision.example",
+   "title": "VD",
+   "company": "ronne-precision",
+   "status": "approved",
+   "registered_days_ago": 6,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "sofia.fransson",
+   "name": "Sofia Fransson",
+   "email": "sofia.fransson@ronne-precision.example",
+   "title": "Hållbarhetschef",
+   "company": "ronne-precision",
+   "status": "approved",
+   "registered_days_ago": 0,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johan.nordstrom",
+   "name": "Johan Nordström",
+   "email": "johan.nordstrom@nordic-precision.example",
+   "title": "VD",
+   "company": "nordic-precision",
+   "status": "pending",
+   "registered_days_ago": 3,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "lars.johansson",
+   "name": "Lars Johansson",
+   "email": "lars.johansson@limhamns-sensor.example",
+   "title": "VD",
+   "company": "limhamns-sensor",
+   "status": "pending",
+   "registered_days_ago": 12,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "mikael.svensson",
+   "name": "Mikael Svensson",
+   "email": "mikael.svensson@skane-logistik.example",
+   "title": "VD",
+   "company": "skane-logistik",
+   "status": "approved",
+   "registered_days_ago": 193,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "sara.larsson",
+   "name": "Sara Larsson",
+   "email": "sara.larsson@ronne-automation.example",
+   "title": "VD",
+   "company": "ronne-automation",
+   "status": "approved",
+   "registered_days_ago": 52,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "anna.pettersson",
+   "name": "Anna Pettersson",
+   "email": "anna.pettersson@ronne-automation.example",
+   "title": "Projektledare",
+   "company": "ronne-automation",
+   "status": "approved",
+   "registered_days_ago": 52,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.larsson",
+   "name": "Johanna Larsson",
+   "email": "johanna.larsson@ronne-automation.example",
+   "title": "Inköpschef",
+   "company": "ronne-automation",
+   "status": "approved",
+   "registered_days_ago": 32,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "eva.hansson",
+   "name": "Eva Hansson",
+   "email": "eva.hansson@vombs-sensor.example",
+   "title": "VD",
+   "company": "vombs-sensor",
+   "status": "approved",
+   "registered_days_ago": 17,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "sara.bengtsson",
+   "name": "Sara Bengtsson",
+   "email": "sara.bengtsson@ven-gjuteri.example",
+   "title": "VD",
+   "company": "ven-gjuteri",
+   "status": "approved",
+   "registered_days_ago": 192,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "anna.lundqvist",
+   "name": "Anna Lundqvist",
+   "email": "anna.lundqvist@ven-gjuteri.example",
+   "title": "Hållbarhetschef",
+   "company": "ven-gjuteri",
+   "status": "approved",
+   "registered_days_ago": 173,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "anders.persson",
+   "name": "Anders Persson",
+   "email": "anders.persson@hallands-aerotech.example",
+   "title": "VD",
+   "company": "hallands-aerotech",
+   "status": "approved",
+   "registered_days_ago": 155,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "ida.fransson",
+   "name": "Ida Fransson",
+   "email": "ida.fransson@hallands-aerotech.example",
+   "title": "IT-ansvarig",
+   "company": "hallands-aerotech",
+   "status": "approved",
+   "registered_days_ago": 150,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.jansson",
+   "name": "Johanna Jansson",
+   "email": "johanna.jansson@hammar-mekaniska.example",
+   "title": "VD",
+   "company": "hammar-mekaniska",
+   "status": "approved",
+   "registered_days_ago": 77,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "maria.nordstrom",
+   "name": "Maria Nordström",
+   "email": "maria.nordstrom@hammar-mekaniska.example",
+   "title": "Projektledare",
+   "company": "hammar-mekaniska",
+   "status": "approved",
+   "registered_days_ago": 54,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "anna.fransson",
+   "name": "Anna Fransson",
+   "email": "anna.fransson@fyrverkeri-plast.example",
+   "title": "VD",
+   "company": "fyrverkeri-plast",
+   "status": "approved",
+   "registered_days_ago": 128,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "mikael.rydberg",
+   "name": "Mikael Rydberg",
+   "email": "mikael.rydberg@hallands-sensor.example",
+   "title": "VD",
+   "company": "hallands-sensor",
+   "status": "pending",
+   "registered_days_ago": 6,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "niklas.strand",
+   "name": "Niklas Strand",
+   "email": "niklas.strand@hallands-sensor.example",
+   "title": "Projektledare",
+   "company": "hallands-sensor",
+   "status": "pending",
+   "registered_days_ago": 0,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "patrik.holm",
+   "name": "Patrik Holm",
+   "email": "patrik.holm@ringsjo-plat.example",
+   "title": "VD",
+   "company": "ringsjo-plat",
+   "status": "approved",
+   "registered_days_ago": 44,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "elin.lindgren",
+   "name": "Elin Lindgren",
+   "email": "elin.lindgren@ringsjo-plat.example",
+   "title": "Hållbarhetschef",
+   "company": "ringsjo-plat",
+   "status": "approved",
+   "registered_days_ago": 40,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "emma.larsson",
+   "name": "Emma Larsson",
+   "email": "emma.larsson@kavlinge-komponenter.example",
+   "title": "VD",
+   "company": "kavlinge-komponenter",
+   "status": "approved",
+   "registered_days_ago": 48,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "niklas.lindgren",
+   "name": "Niklas Lindgren",
+   "email": "niklas.lindgren@kavlinge-komponenter.example",
+   "title": "Produktionschef",
+   "company": "kavlinge-komponenter",
+   "status": "approved",
+   "registered_days_ago": 37,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.hansson",
+   "name": "Johanna Hansson",
+   "email": "johanna.hansson@soderslatt-automation.example",
+   "title": "VD",
+   "company": "soderslatt-automation",
+   "status": "approved",
+   "registered_days_ago": 114,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "hanna.ekstrom",
+   "name": "Hanna Ekström",
+   "email": "hanna.ekstrom@fyrverkeri-maskin.example",
+   "title": "VD",
+   "company": "fyrverkeri-maskin",
+   "status": "approved",
+   "registered_days_ago": 49,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "per.gustafsson",
+   "name": "Per Gustafsson",
+   "email": "per.gustafsson@fyrverkeri-maskin.example",
+   "title": "Kvalitetschef",
+   "company": "fyrverkeri-maskin",
+   "status": "approved",
+   "registered_days_ago": 34,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johan.johansson",
+   "name": "Johan Johansson",
+   "email": "johan.johansson@fyrverkeri-lackering.example",
+   "title": "VD",
+   "company": "fyrverkeri-lackering",
+   "status": "approved",
+   "registered_days_ago": 25,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.svensson",
+   "name": "Johanna Svensson",
+   "email": "johanna.svensson@ven-mekaniska.example",
+   "title": "VD",
+   "company": "ven-mekaniska",
+   "status": "pending",
+   "registered_days_ago": 3,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "karin.jonsson",
+   "name": "Karin Jonsson",
+   "email": "karin.jonsson@vega-verkstad.example",
+   "title": "VD",
+   "company": "vega-verkstad",
+   "status": "approved",
+   "registered_days_ago": 207,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "johanna.lundqvist",
+   "name": "Johanna Lundqvist",
+   "email": "johanna.lundqvist@vega-verkstad.example",
+   "title": "Konstruktör",
+   "company": "vega-verkstad",
+   "status": "approved",
+   "registered_days_ago": 183,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
+  },
+  {
+   "login": "camilla.jansson",
+   "name": "Camilla Jansson",
+   "email": "camilla.jansson@vega-verkstad.example",
+   "title": "Konstruktör",
+   "company": "vega-verkstad",
+   "status": "approved",
+   "registered_days_ago": 187,
+   "consent": true,
+   "phone": "",
+   "company_consent": true
   }
  ],
  "comments": [
@@ -1896,7 +3367,16 @@
     "simrishamn-livs",
     "staffanstorp-cnc",
     "tomelilla-metall",
-    "vellinge-3d"
+    "vellinge-3d",
+    "sjobo-komponenter",
+    "falsterbo-plast",
+    "hallands-precision",
+    "sydkust-smide",
+    "soderslatt-smide",
+    "ronne-precision",
+    "hallands-aerotech",
+    "ringsjo-plat",
+    "kavlinge-komponenter"
    ]
   },
   {
@@ -1917,7 +3397,11 @@
     "simrishamn-livs",
     "angelholm-flyg",
     "sodersslatt-kabel",
-    "staffanstorp-cnc"
+    "staffanstorp-cnc",
+    "sjobo-komponenter",
+    "falsterbo-plast",
+    "ronne-automation",
+    "fyrverkeri-lackering"
    ]
   },
   {
@@ -1938,7 +3422,14 @@
     "sodersslatt-kabel",
     "hoor-packaging",
     "staffanstorp-cnc",
-    "tomelilla-metall"
+    "tomelilla-metall",
+    "falsterbo-plast",
+    "ringsjo-gjuteri",
+    "ronne-precision",
+    "vombs-sensor",
+    "hammar-mekaniska",
+    "fyrverkeri-plast",
+    "vega-verkstad"
    ]
   },
   {
@@ -1953,7 +3444,11 @@
    "signups": [
     "angelholm-flyg",
     "hoor-packaging",
-    "bromolla-robot"
+    "bromolla-robot",
+    "sjobo-komponenter",
+    "ronne-precision",
+    "ven-gjuteri",
+    "soderslatt-automation"
    ]
   },
   {
@@ -1968,7 +3463,9 @@
    "signups": [
     "trelleborg",
     "eslov-svets",
-    "lundagard-mekanik"
+    "lundagard-mekanik",
+    "kavlinge-kemiteknik",
+    "vombs-sensor"
    ]
   },
   {
@@ -1983,7 +3480,12 @@
    "signups": [
     "sodersslatt-kabel",
     "tomelilla-metall",
-    "landskrona-logistik"
+    "landskrona-logistik",
+    "kronan-maskin",
+    "sydkust-smide",
+    "soderslatt-smide",
+    "ronne-precision",
+    "soderslatt-automation"
    ]
   },
   {
@@ -2005,7 +3507,10 @@
     "lomma-fordon",
     "simrishamn-livs",
     "hoor-packaging",
-    "osby-tra"
+    "osby-tra",
+    "ronne-precision",
+    "skane-logistik",
+    "fyrverkeri-plast"
    ]
   },
   {
@@ -2017,7 +3522,9 @@
    "time": "",
    "location": "",
    "status": "draft",
-   "signups": []
+   "signups": [
+    "rosengard-kemiteknik"
+   ]
   },
   {
    "key": "n-ny-rapport",
