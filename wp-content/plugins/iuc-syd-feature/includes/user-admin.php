@@ -284,9 +284,9 @@ function iuc_user_admin_render() {
 						<span data-label="Åtgärd">
 							<?php
 							if ( 'approved' === $state ) {
-								iuc_admin_action_form( 'user', $user->ID, array( array( 'block', 'Blockera', 'iuc-btn-danger' ) ), 0, IUC_USERS_PAGE );
+								iuc_admin_action_form( 'user', $user->ID, array( array( 'block', 'Blockera', 'iuc-btn-danger' ), array( 'delete', 'Ta bort', 'iuc-btn-delete' ) ), 0, IUC_USERS_PAGE );
 							} elseif ( 'blocked' === $state ) {
-								iuc_admin_action_form( 'user', $user->ID, array( array( 'approve', 'Aktivera', 'iuc-btn-primary' ) ), 0, IUC_USERS_PAGE );
+								iuc_admin_action_form( 'user', $user->ID, array( array( 'approve', 'Aktivera', 'iuc-btn-primary' ), array( 'delete', 'Ta bort', 'iuc-btn-delete' ) ), 0, IUC_USERS_PAGE );
 							} else {
 								iuc_admin_action_form(
 									'user',
@@ -294,6 +294,7 @@ function iuc_user_admin_render() {
 									array(
 										array( 'approve', 'Godkänn', 'iuc-btn-primary' ),
 										array( 'block', 'Blockera', 'iuc-btn-danger' ),
+										array( 'delete', 'Ta bort', 'iuc-btn-delete' ),
 									),
 									0,
 									IUC_USERS_PAGE

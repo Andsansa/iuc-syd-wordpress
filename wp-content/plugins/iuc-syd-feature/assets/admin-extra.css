@@ -1,0 +1,259 @@
+/*
+ * IUC Syd admin – additions.
+ * Kept apart from admin.css and from the front-end stylesheets, so nothing
+ * merged into develop changes how the admin looks.
+ *
+ * 1. Delete button
+ * 2. Overview: users and companies share the full width 50/50
+ * 3. WordPress' own Media and Pages screens, styled like the IUC Syd pages
+ */
+
+/* 1. Delete ------------------------------------------------------------ */
+
+.iuc-admin .iuc-btn-delete {
+	background: #9b2c22;
+	color: #fff;
+	border-color: #9b2c22;
+}
+
+.iuc-admin .iuc-btn-delete:hover,
+.iuc-admin .iuc-btn-delete:focus {
+	background: #7a2019;
+	border-color: #7a2019;
+	color: #fff;
+}
+
+/* 2. Overview layout ---------------------------------------------------- */
+
+body.toplevel_page_iuc-syd-admin .iuc-admin {
+	max-width: none;
+}
+
+body.toplevel_page_iuc-syd-admin .iuc-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+	body.toplevel_page_iuc-syd-admin .iuc-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* 3. Native Media and Pages -------------------------------------------- */
+
+body.iuc-native {
+	--teal: #0b6e63;
+	--teal-dark: #0a423c;
+	--teal-tint: #e3f1ee;
+	--amber: #8f4f08;
+	--amber-tint: #fbebd7;
+	--red: #9b2c22;
+	--surface: #fff;
+	--border: #e4e0d6;
+	--ink: #171f1d;
+	--ink-soft: #56615b;
+}
+
+body.iuc-native #wpbody-content {
+	color: var(--ink);
+}
+
+body.iuc-native .wrap {
+	max-width: 1280px;
+	margin-right: 20px;
+}
+
+/* Header */
+body.iuc-native .wrap > h1.wp-heading-inline {
+	padding: 8px 0 4px;
+	font-size: 26px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+/* Buttons */
+body.iuc-native .page-title-action,
+body.iuc-native .button-primary,
+body.iuc-native .wrap .button.action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 38px;
+	padding: 6px 14px;
+	border-radius: 9px;
+	border: 1px solid var(--teal);
+	background: var(--teal);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+body.iuc-native .page-title-action:hover,
+body.iuc-native .page-title-action:focus,
+body.iuc-native .button-primary:hover,
+body.iuc-native .button-primary:focus,
+body.iuc-native .wrap .button.action:hover {
+	background: var(--teal-dark);
+	border-color: var(--teal-dark);
+	color: #fff;
+}
+
+body.iuc-native .button:not(.button-primary):not(.action):not(.page-title-action) {
+	min-height: 38px;
+	border-radius: 9px;
+	border: 1px solid var(--border);
+	background: transparent;
+	color: var(--teal-dark);
+	font-weight: 600;
+}
+
+body.iuc-native .button:not(.button-primary):not(.action):hover {
+	background: var(--teal-tint);
+	color: var(--teal-dark);
+}
+
+body.iuc-native :focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
+}
+
+/* Filters and search */
+body.iuc-native .subsubsub a {
+	color: var(--teal-dark);
+}
+
+body.iuc-native .subsubsub a.current {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+body.iuc-native .search-box input[type="search"],
+body.iuc-native .tablenav select,
+body.iuc-native .wp-filter select,
+body.iuc-native .wp-filter input[type="search"] {
+	min-height: 38px;
+	border: 1px solid #cfcabb;
+	border-radius: 9px;
+	padding: 4px 10px;
+	font-size: 14px;
+}
+
+body.iuc-native .wp-filter {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	box-shadow: none;
+	padding: 6px 14px;
+}
+
+/* List table (Pages) */
+body.iuc-native table.wp-list-table {
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	box-shadow: none;
+	background: var(--surface);
+}
+
+body.iuc-native table.wp-list-table thead th,
+body.iuc-native table.wp-list-table tfoot th {
+	background: var(--surface);
+	border-color: var(--border);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+body.iuc-native table.wp-list-table thead th a,
+body.iuc-native table.wp-list-table thead th a span {
+	color: var(--ink-soft);
+}
+
+body.iuc-native table.wp-list-table td,
+body.iuc-native table.wp-list-table th {
+	border-color: var(--border);
+}
+
+body.iuc-native table.wp-list-table.striped > tbody > :nth-child(odd) {
+	background: var(--surface);
+}
+
+body.iuc-native table.wp-list-table tbody tr:hover {
+	background: var(--teal-tint);
+}
+
+body.iuc-native table.wp-list-table .row-title {
+	color: var(--teal-dark);
+	font-weight: 700;
+}
+
+body.iuc-native table.wp-list-table .row-actions a {
+	color: var(--teal-dark);
+}
+
+body.iuc-native table.wp-list-table .row-actions .trash a,
+body.iuc-native table.wp-list-table .row-actions .delete a {
+	color: var(--red);
+}
+
+body.iuc-native .post-state {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--teal-tint);
+	color: var(--teal-dark);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Media library grid and uploader */
+body.iuc-native .attachments-browser .attachments {
+	padding: 4px;
+}
+
+body.iuc-native .attachment .attachment-preview {
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: none;
+	background: var(--surface);
+}
+
+body.iuc-native .attachment:focus .attachment-preview,
+body.iuc-native .attachment.details .attachment-preview,
+body.iuc-native .attachment.selected .attachment-preview {
+	box-shadow: 0 0 0 2px var(--teal);
+}
+
+body.iuc-native .attachment .check {
+	background: var(--teal);
+	box-shadow: none;
+}
+
+body.iuc-native .media-toolbar {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	margin-bottom: 12px;
+}
+
+body.iuc-native .uploader-inline,
+body.iuc-native .upload-ui {
+	border-color: var(--border);
+	border-radius: 14px;
+}
+
+/* Pagination */
+body.iuc-native .tablenav-pages .button,
+body.iuc-native .tablenav-pages .current-page {
+	border-radius: 9px;
+}

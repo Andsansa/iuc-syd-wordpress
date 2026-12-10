@@ -258,6 +258,41 @@ function iuc_admin_assets( $hook ) {
 }
 add_action( 'admin_enqueue_scripts', 'iuc_admin_assets' );
 
+/**
+ * Own stylesheet for additions and for WordPress' native Media and Pages
+ * screens. admin.css is left as it was.
+ */
+function iuc_admin_native_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	return $screen && in_array( $screen->id, array( 'upload', 'media', 'edit-page' ), true );
+}
+
+function iuc_admin_extra_assets() {
+	$page   = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$ours   = 0 === strpos( $page, 'iuc-syd-' ) || ( $screen && 'iuc_company' === $screen->post_type );
+
+	if ( ! $ours && ! iuc_admin_native_screen() ) {
+		return;
+	}
+
+	$path = IUC_PORTAL_FEATURES_PATH . 'assets/admin-extra.css';
+
+	wp_enqueue_style(
+		'iuc-syd-admin-extra',
+		IUC_PORTAL_FEATURES_URL . 'assets/admin-extra.css',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0'
+	);
+}
+add_action( 'admin_enqueue_scripts', 'iuc_admin_extra_assets' );
+
+function iuc_admin_native_body_class( $classes ) {
+	return iuc_admin_native_screen() ? $classes . ' iuc-native' : $classes;
+}
+add_filter( 'admin_body_class', 'iuc_admin_native_body_class' );
+
 /* ---------------------------------------------------------------------
  * Actions (approve / block / moderate)
  * ------------------------------------------------------------------ */
@@ -301,6 +336,10 @@ function iuc_admin_handle_action() {
 	if ( $company_post && 'iuc_company' === $company_post->post_type ) {
 		$args['page']       = 'iuc-syd-companies';
 		$args['company_id'] = $return_company;
+	}
+
+	if ( 'company' === $kind && 'delete' === $do && 'company_deleted' === $notice ) {
+		$args['page'] = 'iuc-syd-companies';
 	}
 
 	if ( isset( $_POST['iuc_return_page'] ) && 'iuc-syd-users' === sanitize_key( wp_unslash( $_POST['iuc_return_page'] ) ) ) {
@@ -352,6 +391,17 @@ function iuc_admin_do_user( $user_id, $do ) {
 		return 'user_blocked';
 	}
 
+	if ( 'delete' === $do ) {
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+
+		// Release the company link first, so a main contact is not left dangling.
+		if ( function_exists( 'iuc_admin_set_user_company' ) ) {
+			iuc_admin_set_user_company( $user_id, 0 );
+		}
+
+		return wp_delete_user( $user_id ) ? 'user_deleted' : 'error';
+	}
+
 	return 'error';
 }
 
@@ -377,6 +427,35 @@ function iuc_admin_do_company( $post_id, $do ) {
 		wp_trash_post( $post_id );
 
 		return 'company_rejected';
+	}
+
+	if ( 'delete' === $do ) {
+		// Members and open invitations are released before the company goes.
+		$linked = get_users(
+			array(
+				'meta_key'   => 'iuc_company_id',
+				'meta_value' => (string) $post_id,
+				'fields'     => 'ID',
+			)
+		);
+
+		foreach ( $linked as $uid ) {
+			iuc_admin_set_user_company( (int) $uid, 0 );
+		}
+
+		$invited = get_users(
+			array(
+				'meta_key'   => 'iuc_company_invite',
+				'meta_value' => $post_id,
+				'fields'     => 'ID',
+			)
+		);
+
+		foreach ( $invited as $uid ) {
+			delete_user_meta( (int) $uid, 'iuc_company_invite', $post_id );
+		}
+
+		return wp_delete_post( $post_id, true ) ? 'company_deleted' : 'error';
 	}
 
 	return 'error';
@@ -422,6 +501,8 @@ function iuc_admin_notice_text( $key ) {
 		'user_blocked'     => 'Användaren är blockerad.',
 		'company_approved' => 'Företaget är godkänt.',
 		'company_rejected' => 'Företaget har avvisats och flyttats till papperskorgen.',
+		'user_deleted'     => 'Användaren är borttagen.',
+		'company_deleted'  => 'Företaget är borttaget och medlemmarna är frikopplade.',
 		'invite_revoked'   => 'Inbjudan är återkallad.',
 		'comment_kept'     => 'Kommentaren är godkänd och behålls.',
 		'comment_hidden'   => 'Kommentaren är avpublicerad.',
@@ -465,7 +546,7 @@ function iuc_admin_action_form( $kind, $id, array $buttons, $return_company = 0,
 		<?php endif; ?>
 		<?php wp_nonce_field( 'iuc_admin_action', 'iuc_admin_nonce' ); ?>
 		<?php foreach ( $buttons as $button ) : ?>
-			<button type="submit" name="iuc_do" value="<?php echo esc_attr( $button[0] ); ?>" class="iuc-btn <?php echo esc_attr( $button[2] ); ?>">
+			<button type="submit" name="iuc_do" value="<?php echo esc_attr( $button[0] ); ?>" class="iuc-btn <?php echo esc_attr( $button[2] ); ?>"<?php echo 'delete' === $button[0] ? ' onclick="return confirm(\'Är du säker? Det går inte att ångra.\');"' : ''; ?>>
 				<?php echo esc_html( $button[1] ); ?>
 			</button>
 		<?php endforeach; ?>

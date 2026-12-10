@@ -408,6 +408,9 @@ function iuc_company_render_card( $company ) {
 			<?php if ( $desc ) : ?>
 				<p class="iuc-desc"><?php echo esc_html( $desc ); ?></p>
 			<?php endif; ?>
+			<div class="iuc-head-full">
+				<?php iuc_admin_action_form( 'company', $id, array( array( 'delete', 'Ta bort företaget', 'iuc-btn-delete' ) ) ); ?>
+			</div>
 			<?php if ( 'publish' !== $company->post_status ) : ?>
 				<div class="iuc-head-full">
 					<?php

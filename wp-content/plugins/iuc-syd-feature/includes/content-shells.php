@@ -1,6 +1,6 @@
 <?php
 /**
- * UI shells for Posts, Media, Pages and Comments under "IUC Syd".
+ * UI shell for Comments under "IUC Syd". Media and Pages use WordPress' own screens, styled in admin-extra.css.
  *
  * These pages only show the layout. Search, filters, buttons and rows are
  * static placeholders until the real functions are connected.
@@ -15,36 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function iuc_shell_pages() {
 	return array(
-		'iuc-syd-media'    => array(
-			'title'   => 'Media',
-			'menu'    => 'Media',
-			'intro'   => 'Bilder, dokument och filer som används i portalen.',
-			'button'  => 'Ladda upp',
-			'type'    => 'media',
-			'search'  => 'Sök på filnamn…',
-			'filters' => array(
-				'Typ'   => array( 'Alla typer', 'Bilder', 'Dokument', 'Video' ),
-				'Datum' => array( 'Alla datum', 'Senaste månaden', 'Senaste året' ),
-			),
-			'tiles'   => array( 'bild-1.jpg', 'bild-2.jpg', 'rapport.pdf', 'bild-3.jpg', 'presentation.pdf', 'logotyp.png', 'bild-4.jpg', 'faktablad.pdf' ),
-		),
-		'iuc-syd-pages'    => array(
-			'title'   => 'Sidor',
-			'menu'    => 'Sidor',
-			'intro'   => 'Statiska sidor, till exempel Om oss, Kontakt och Villkor.',
-			'button'  => 'Ny sida',
-			'type'    => 'list',
-			'search'  => 'Sök på sidtitel…',
-			'filters' => array(
-				'Status' => array( 'Alla', 'Publicerade', 'Utkast' ),
-			),
-			'cols'    => array( 'Sida', 'Författare', 'Senast ändrad', 'Synlighet', 'Status' ),
-			'rows'    => array(
-				array( 'Exempelsida: Om IUC Syd', 'Redaktör', '10 nov 2026', 'Alla', 'Publicerad' ),
-				array( 'Exempelsida: Kontakt', 'Redaktör', '3 nov 2026', 'Alla', 'Publicerad' ),
-				array( 'Exempelsida: Användarvillkor', 'Redaktör', '21 okt 2026', 'Inloggade', 'Utkast' ),
-			),
-		),
 		'iuc-syd-comments' => array(
 			'title'   => 'Kommentarer',
 			'menu'    => 'Kommentarer',
