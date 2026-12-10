@@ -159,9 +159,7 @@ if ( ! $has_petrol_logo ) {
             <?php endif; ?>
 
         </div> 
-        /**
-            kankse är fel
-        */
+      
         
         <?php if ( $data['urls']['contact'] ) : ?>
             <a href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
