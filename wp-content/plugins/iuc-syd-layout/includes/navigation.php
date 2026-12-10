@@ -1,4 +1,3 @@
-
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,6 +36,7 @@ function iuc_layout_get_header_data() {
     $user = wp_get_current_user();
 
     $start_id = iuc_layout_page_id( 'iuc_syd_startsida' );
+    $network_id = iuc_layout_page_id( 'iuc_syd_community' );
     $news_id = iuc_layout_page_id( 'iuc_news' );
     $company_page_id = iuc_layout_page_id( 'iuc_my_company' );
     $contact_id = iuc_layout_page_id( 'iuc_private_request_form' );
@@ -48,6 +48,7 @@ function iuc_layout_get_header_data() {
         $home_url = home_url( '/' );
     }
 
+    $network_url = iuc_layout_page_url( $network_id );
     $news_url = iuc_layout_page_url( $news_id );
     $company_url = iuc_layout_page_url( $company_page_id );
     $contact_url = iuc_layout_page_url( $contact_id );
@@ -88,7 +89,7 @@ function iuc_layout_get_header_data() {
 
         'urls' => array(
             'home' => $home_url,
-            'network' => $home_url . '#natverk-forum',
+            'network' => $network_url ?: $home_url . '#natverk-forum',
             'members' => $members_url,
             'news' => $news_url,
             'my_company' => $profile_url,
@@ -97,6 +98,7 @@ function iuc_layout_get_header_data() {
 
         'active' => array(
             'home' => is_front_page() || ( $start_id && is_page( $start_id ) ),
+            'network' => $network_id && is_page( $network_id ),
             'members' => $members_id && is_page( $members_id ),
             'news' => $news_id && is_page( $news_id ),
             'my_company' => $company_page_id && is_page( $company_page_id ),
