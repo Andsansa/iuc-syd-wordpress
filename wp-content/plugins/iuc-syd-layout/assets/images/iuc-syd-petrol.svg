@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="280" viewBox="0 0 630 280" role="img" aria-labelledby="title desc">
+  <title id="title">IUC Syd logo</title>
+  <desc id="desc">Transparent vector logo with a teal circle containing white letters IUC and the word SYD in teal to the right.</desc>
+  <defs>
+    <style>
+      .teal { fill: #036e78; }
+      .white { fill: #ffffff; }
+      .iuc-text { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 62px; letter-spacing: 0px; }
+      .syd-text { font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -1px; }
+    </style>
+  </defs>
+  <circle class="teal" cx="258" cy="140" r="82"/>
+  <text class="white iuc-text" x="258" y="158" text-anchor="middle">IUC</text>
+  <text class="teal syd-text" x="348" y="156">SYD</text>
+</svg>

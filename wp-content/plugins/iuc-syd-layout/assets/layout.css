@@ -1,288 +1,482 @@
-/* Gemensam grafisk profil för header och footer */
+/* Gemensam grafisk profil fÃ¶r IUC Syds medlemsportal.
+   ProfilfÃ¤rger: IUC-nÃ¤tverkets kommunikationsplattform.
+   Typografi och knappmÃ¥tt: verifierade vÃ¤rden frÃ¥n iucsyd.se. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
+/* Gemensamma designvariabler. Sidornas egna CSS-filer kan Ã¥teranvÃ¤nda
+   dessa nÃ¤r layout.css Ã¤r inlÃ¤st. Inga globala elementstilar Ã¤ndras. */
 :root {
-    --iuc-petrol: #036e78;
-    --iuc-petrol-dark: #02525a;
-    --iuc-drivkraft: #a4ffbb;
-    --iuc-guld: #ddb349;
-    --iuc-platina: #f0f0f0;
-    --iuc-syre: #e4f0f1;
-    --iuc-white: #ffffff;
-    --iuc-text: #162628;
-    --iuc-muted: #4b5d60;
-    --iuc-border: #cbd9db;
-    --iuc-radius: 10px;
-    --iuc-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    
-    /* (Light Mode) */
-    --iuc-page-bg: #ffffff;
-    --iuc-page-text: #162628;
-    --iuc-page-muted: #4b5d60;
-    --iuc-page-border: #cbd9db;
-    --iuc-page-surface: #f0f0f0;
-    --iuc-topbar-bg: #036e78;
-    --iuc-footer-bg: #036e78;
-    color-scheme: light;
+  --iuc-petrol: #036e78;
+  --iuc-petrol-dark: #02525a;
+  --iuc-drivkraft: #a4ffbb;
+  --iuc-guld: #ddb349;
+  --iuc-platina: #f0f0f0;
+  --iuc-syre: #e4f0f1;
+  --iuc-white: #ffffff;
+  --iuc-text: #000000;
+  --iuc-muted: #4b5d60;
+  --iuc-border: #cbd9db;
+  --iuc-radius: 10px;
+  --iuc-font:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* (Light Mode) */
+  --iuc-page-bg: #ffffff;
+  --iuc-page-text: #162628;
+  --iuc-page-muted: #4b5d60;
+  --iuc-page-border: #cbd9db;
+  --iuc-page-surface: #f0f0f0;
+  --iuc-topbar-bg: #036e78;
+  --iuc-footer-bg: #036e78;
+  color-scheme: light;
 }
 
 /* Dark Mode Variables */
 :root[data-theme="dark"] {
-    --iuc-page-bg: #10191b;
-    --iuc-page-text: #e4f0f1;
-    --iuc-page-muted: #9db4b7;
-    --iuc-page-border: #335055;
-    --iuc-page-surface: #182426;
-    --iuc-topbar-bg: #02454d;
-    --iuc-footer-bg: #02454d;
-    color-scheme: dark;
+  --iuc-page-bg: #10191b;
+  --iuc-page-text: #e4f0f1;
+  --iuc-page-muted: #9db4b7;
+  --iuc-page-border: #335055;
+  --iuc-page-surface: #182426;
+  --iuc-topbar-bg: #02454d;
+  --iuc-footer-bg: #02454d;
+  color-scheme: dark;
 }
 
 .iuc-topbar,
 .iuc-footer {
-    font-family: var(--iuc-font);
-    font-size: 16px;
-    line-height: 1.55;
+  font-family: var(--iuc-font);
+  font-size: 16px;
+  line-height: 1.55;
+  --iuc-body-size: 18px;
+  --iuc-body-weight: 400;
+  --iuc-line-height: 1.55;
+  --iuc-heading-size: 36px;
+  --iuc-heading-weight: 600;
+  --iuc-button-radius: 99px;
+  --iuc-button-size: 16px;
+  --iuc-button-weight: 400;
+  --iuc-button-padding: 12px 24px;
+  --iuc-button-small-size: 14px;
+  --iuc-button-small-padding: 8px 20px;
+  --iuc-container-width: 1280px;
 }
 
+/* Gemensam layout */
+.iuc-topbar,
+.iuc-footer {
+  font-family: var(--iuc-font);
+  font-size: 16px;
+  font-weight: var(--iuc-body-weight);
+  line-height: var(--iuc-line-height);
+}
+
+.iuc-topbar,
+.iuc-footer,
 .iuc-topbar *,
-.iuc-footer * {
-    box-sizing: border-box;
+.iuc-footer *,
+.iuc-topbar *::before,
+.iuc-topbar *::after,
+.iuc-footer *::before,
+.iuc-footer *::after {
+  box-sizing: border-box;
 }
 
-/* Toppnavigation */
+/* Toppnavigation â€“ inspirerad av IUC Syds publika webbplats. */
 .iuc-topbar {
-	background-color: var(--iuc-topbar-bg);
-	color: var(--iuc-white);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-	position: sticky;
-	top: 0;
-	z-index: 50;
+  background-color: var(--iuc-white);
+  color: var(--iuc-text);
+  border-bottom: 2px solid var(--iuc-petrol);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.iuc-topbar__utility {
+  background-color: var(--iuc-syre);
+  color: var(--iuc-text);
+}
+
+.iuc-topbar__utility-inner,
+.iuc-topbar__inner {
+  max-width: var(--iuc-container-width);
+  margin: 0 auto;
+  padding-inline: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.iuc-topbar__utility-inner {
+  min-height: 48px;
+  padding-block: 4px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
 }
 
 .iuc-topbar__inner {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 14px 24px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
-	flex-wrap: wrap;
+  min-height: 96px;
+  padding-block: 16px;
+  flex-wrap: wrap;
 }
 
-.iuc-logo {
-	display: inline-flex;
-	align-items: center;
-	gap: 12px;
-	text-decoration: none;
-	color: var(--iuc-white);
+.iuc-topbar .iuc-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--iuc-petrol);
+  max-width: 100%;
 }
 
-.iuc-logo__img {
-	height: 42px;
-	width: auto;
-	display: block;
+.iuc-topbar .iuc-logo__img {
+  height: 60px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
 }
 
-.iuc-logo__portal-label {
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	color: var(--iuc-syre);
-	border-left: 1px solid rgba(255, 255, 255, 0.35);
-	padding-left: 12px;
+/* The existing white secondary logo remains legible until replaced. */
+.iuc-topbar .iuc-logo--fallback {
+  background-color: var(--iuc-petrol);
+  border-radius: 6px;
+  padding: 6px 12px;
 }
 
-.iuc-nav {
-	display: flex;
-	gap: 8px;
-	flex-wrap: wrap;
+.iuc-topbar .iuc-logo--fallback .iuc-logo__img {
+  height: 48px;
 }
 
-.iuc-nav__link {
-	color: var(--iuc-white);
-	text-decoration: none;
-	font-weight: 600;
-	font-size: 15px;
-	padding: 8px 14px;
-	border-radius: 6px;
-	transition: background-color 0.15s ease;
+.iuc-topbar .iuc-logo__portal-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iuc-petrol);
+  overflow-wrap: anywhere;
 }
 
-.iuc-nav__link:hover,
-.iuc-nav__link.is-active {
-	background-color: rgba(255, 255, 255, 0.16);
+.iuc-topbar .iuc-nav {
+  display: flex;
+  flex: 1 1 500px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.iuc-topbar__actions {
-	display: flex;
-	align-items: center;
-	gap: 14px;
+.iuc-topbar .iuc-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 4px;
+  background: transparent;
+  color: var(--iuc-text);
+  font-family: var(--iuc-font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border-radius: 0;
+  transition: color 0.15s ease;
 }
 
-.iuc-user-badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	text-decoration: none;
-	color: var(--iuc-white);
-	background: rgba(0, 0, 0, 0.18);
-	padding: 6px 12px;
-	border-radius: 999px;
+.iuc-topbar a.iuc-nav__link:hover,
+.iuc-topbar .iuc-nav__link.is-active {
+  background: transparent;
+  color: var(--iuc-petrol);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 
-.iuc-user-badge:hover {
-	background: rgba(0, 0, 0, 0.3);
+.iuc-topbar .iuc-nav__link[aria-disabled="true"] {
+  color: var(--iuc-muted);
+  cursor: default;
 }
 
-.iuc-user-badge__info {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.2;
+.iuc-topbar .iuc-topbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.iuc-user-badge__info strong {
-	font-size: 14px;
+.iuc-topbar .iuc-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 4px 10px;
+  text-decoration: none;
+  color: var(--iuc-text);
+  background: transparent;
+  border-radius: var(--iuc-button-radius);
 }
 
-.iuc-user-badge__info small {
-	font-size: 12px;
-	color: var(--iuc-syre);
+.iuc-topbar a.iuc-user-badge:hover {
+  background-color: var(--iuc-white);
+  color: var(--iuc-petrol);
 }
 
+.iuc-topbar .iuc-user-badge__info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
-/* Användarens avatar i headern */
+.iuc-topbar .iuc-user-badge__info strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.iuc-topbar .iuc-user-badge__info small {
+  font-size: 12px;
+  color: var(--iuc-muted);
+}
 
 .iuc-topbar .iuc-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--iuc-drivkraft);
-    color: var(--iuc-petrol);
-    font-weight: 800;
-    font-size: 13px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--iuc-petrol);
+  color: var(--iuc-white);
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
-
-/* Knappar i headern */
 
 .iuc-topbar .iuc-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-family: var(--iuc-font);
-    font-weight: 700;
-    font-size: 15px;
-    padding: 10px 18px;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    text-decoration: none;
-    transition: transform 0.1s ease, background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  font-family: var(--iuc-font);
+  font-weight: var(--iuc-button-weight);
+  font-size: var(--iuc-button-size);
+  line-height: 1.5;
+  padding: var(--iuc-button-padding);
+  border-radius: var(--iuc-button-radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
+.iuc-topbar .iuc-btn--header-contact {
+  flex-shrink: 0;
+  background-color: var(--iuc-petrol);
+  color: var(--iuc-drivkraft);
+  border-color: var(--iuc-petrol);
+}
+
+.iuc-topbar .iuc-btn--header-contact:hover {
+  background-color: var(--iuc-petrol-dark);
+  border-color: var(--iuc-petrol-dark);
+  color: var(--iuc-drivkraft);
+}
+
+/* Retain compatibility with any other header links using this class. */
 .iuc-topbar .iuc-btn--outline-light {
-    border-color: rgba(255, 255, 255, 0.7);
-    color: var(--iuc-white);
-    background: transparent;
-    font-size: 14px;
-    padding: 8px 14px;
+  border-color: var(--iuc-petrol);
+  color: var(--iuc-petrol);
+  background: transparent;
+  font-size: var(--iuc-button-small-size);
+  padding: var(--iuc-button-small-padding);
 }
 
 .iuc-topbar .iuc-btn--outline-light:hover {
-    background: rgba(255, 255, 255, 0.12);
+  background: var(--iuc-syre);
+  color: var(--iuc-petrol-dark);
+}
+
+.iuc-topbar .iuc-btn:disabled,
+.iuc-topbar .iuc-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 /* Sidfot */
 .iuc-footer {
-	background-color: var(--iuc-footer-bg);
-	color: var(--iuc-white);
-	border-top: 4px solid var(--iuc-drivkraft);
-	padding: 36px 0;
-	margin-top: 24px;
+  background-color: var(--iuc-petrol);
+  color: var(--iuc-white);
+  border-top: 4px solid var(--iuc-petrol-dark);
+  padding: 36px 0;
+  margin-top: 24px;
 }
 
 .iuc-footer__inner {
-	display: grid;
-	grid-template-columns: 1.2fr 1fr 1fr 1fr;
-	gap: 24px;
-	align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
 }
 
 .iuc-footer__logo {
-	height: 48px;
-	width: auto;
-	display: block;
-	margin-bottom: 10px;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  margin-bottom: 10px;
 }
 
 .iuc-footer__org,
 .iuc-footer__copy {
-	margin: 0;
-	font-size: 13px;
-	color: var(--iuc-syre);
+  margin: 0;
+  font-size: 13px;
+  color: var(--iuc-syre);
+}
+
+.iuc-footer__col {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .iuc-footer__col h3 {
-	margin: 0 0 8px;
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--iuc-drivkraft);
-	letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: var(--iuc-heading-weight);
+  color: var(--iuc-white);
 }
 
 .iuc-footer__col p {
-	margin: 0 0 6px;
-	font-size: 14px;
-	line-height: 1.6;
-	color: var(--iuc-white);
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--iuc-white);
 }
 
 .iuc-footer__col a {
-	color: var(--iuc-white);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--iuc-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .iuc-footer__col a:hover {
-	color: var(--iuc-drivkraft);
+  color: var(--iuc-drivkraft);
 }
 
 .iuc-footer .iuc-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px;
+  max-width: var(--iuc-container-width);
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-
-/* Responsivitet */
-
-@media (max-width: 960px) {
-    .iuc-footer__inner {
-        grid-template-columns: 1fr 1fr;
-    }
+/* Dark focus indicator on the light header, light indicator on the footer.
+   Explicit header scope also overrides the community's former mint focus. */
+header.iuc-topbar .iuc-topbar__inner a:focus-visible,
+header.iuc-topbar .iuc-topbar__inner button:focus-visible,
+header.iuc-topbar .iuc-topbar__utility a:focus-visible,
+header.iuc-topbar .iuc-topbar__utility button:focus-visible {
+  outline: 3px solid var(--iuc-petrol-dark);
+  outline-offset: 4px;
 }
 
-@media (max-width: 560px) {
-    .iuc-footer__inner {
-        grid-template-columns: 1fr;
-    }
+.iuc-footer a:focus-visible,
+.iuc-footer button:focus-visible {
+  outline: 3px solid var(--iuc-drivkraft);
+  outline-offset: 4px;
 }
 
 /* Anpassning till WordPress admin-bar */
-
 body.admin-bar .iuc-topbar {
-    top: 32px;
+  top: 32px;
+}
+
+/* Responsivitet */
+@media (max-width: 960px) {
+  .iuc-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 782px) {
-    body.admin-bar .iuc-topbar {
-        top: 46px;
-    }
+  body.admin-bar .iuc-topbar {
+    top: 46px;
+  }
+}
+
+/* Undvik att en hÃ¶g, radbruten header tÃ¤cker innehÃ¥llet pÃ¥ smÃ¥ skÃ¤rmar. */
+@media (max-width: 1100px), (max-height: 600px) {
+  .iuc-topbar {
+    position: static;
+  }
+}
+
+@media (max-width: 1100px) {
+  .iuc-topbar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .iuc-topbar .iuc-nav {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .iuc-topbar__inner,
+  .iuc-topbar__utility-inner {
+    padding-inline: 16px;
+  }
+
+  .iuc-topbar__inner {
+    padding-block: 12px;
+  }
+
+  .iuc-topbar .iuc-nav {
+    gap: 2px 14px;
+  }
+
+  .iuc-topbar .iuc-nav__link {
+    font-size: 14px;
+  }
+
+  .iuc-topbar .iuc-btn--header-contact {
+    width: 100%;
+    flex-shrink: 1;
+  }
+
+  .iuc-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iuc-footer .iuc-container {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iuc-topbar *,
+  .iuc-footer * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
