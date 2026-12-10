@@ -1,0 +1,102 @@
+:root {
+    --iuc-page-bg: #ffffff;
+    --iuc-page-text: #162628;
+    --iuc-page-muted: #4b5d60;
+    --iuc-page-border: #cbd9db;
+    --iuc-page-surface: #f0f0f0;
+    --iuc-topbar-bg: #036e78;
+    --iuc-footer-bg: #036e78;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --iuc-page-bg: #0d1415;
+    --iuc-page-text: #e4f0f1;
+    --iuc-page-muted: #9db4b7;
+    --iuc-page-border: #335055;
+    --iuc-page-surface: #182426;
+    --iuc-topbar-bg: #02454d;
+    --iuc-footer-bg: #02454d;
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--iuc-page-bg);
+    color: var(--iuc-page-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.iuc-topbar {
+    background-color: var(--iuc-topbar-bg);
+}
+
+.iuc-footer {
+    background-color: var(--iuc-footer-bg);
+}
+
+.iuc-card,
+[class*="iuc-"] .iuc-card,
+.wp-block-group.is-style-iuc-card {
+    background-color: var(--iuc-page-surface);
+    color: var(--iuc-page-text);
+    border-color: var(--iuc-page-border);
+}
+
+.iuc-portal-content a,
+.iuc-news-list a,
+.iuc-event-list a {
+    color: var(--iuc-petrol, #036e78);
+}
+
+.iuc-meta,
+.iuc-muted {
+    color: var(--iuc-page-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+    background-color: var(--iuc-page-bg);
+    color: var(--iuc-page-text);
+    border-color: var(--iuc-page-border);
+}
+
+.iuc-btn {
+    color: inherit;
+}
+
+.iuc-theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.18);
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.iuc-theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Visar ett ikon på taget */
+.iuc-theme-toggle__icon {
+    display: none;
+}
+
+:root:not([data-theme="dark"]) .iuc-theme-toggle__icon--sun,
+:root[data-theme="dark"] .iuc-theme-toggle__icon--moon {
+    display: inline;
+}
