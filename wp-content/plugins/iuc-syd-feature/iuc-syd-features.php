@@ -20,6 +20,7 @@ define(
 	plugin_dir_url( __FILE__ )
 );
 
+require_once IUC_PORTAL_FEATURES_PATH . 'includes/member-companies.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/private-requests.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/admin-dashboard.php';
 require_once IUC_PORTAL_FEATURES_PATH . 'includes/company-admin.php';
