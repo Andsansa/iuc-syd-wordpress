@@ -40,6 +40,7 @@ function iuc_layout_get_header_data() {
     $news_id = iuc_layout_page_id( 'iuc_news' );
     $company_page_id = iuc_layout_page_id( 'iuc_my_company' );
     $contact_id = iuc_layout_page_id( 'iuc_private_request_form' );
+    $members_id = iuc_layout_page_id( 'iuc_member_companies' );
 
     $home_url = iuc_layout_page_url( $start_id );
 
@@ -50,6 +51,11 @@ function iuc_layout_get_header_data() {
     $news_url = iuc_layout_page_url( $news_id );
     $company_url = iuc_layout_page_url( $company_page_id );
     $contact_url = iuc_layout_page_url( $contact_id );
+    $members_url = iuc_layout_page_url( $members_id );
+
+    if ( ! $members_url ) {
+        $members_url = $home_url . '#medlemsforetag';
+    }
 
     if ( is_user_logged_in() ) {
 
@@ -83,7 +89,7 @@ function iuc_layout_get_header_data() {
         'urls' => array(
             'home' => $home_url,
             'network' => $home_url . '#natverk-forum',
-            'members' => $home_url . '#medlemsforetag',
+            'members' => $members_url,
             'news' => $news_url,
             'my_company' => $profile_url,
             'contact' => $contact_url,
@@ -91,6 +97,7 @@ function iuc_layout_get_header_data() {
 
         'active' => array(
             'home' => is_front_page() || ( $start_id && is_page( $start_id ) ),
+            'members' => $members_id && is_page( $members_id ),
             'news' => $news_id && is_page( $news_id ),
             'my_company' => $company_page_id && is_page( $company_page_id ),
         ),

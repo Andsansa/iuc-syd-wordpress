@@ -2,13 +2,12 @@
 /**
  * Medlemsföretag: kort över de godkända företagen, för inloggade medlemmar.
  *
- * - [iuc_member_companies] visar ett kort per godkänt företag. Det går att
- *   söka (namn, kommun, adress, bransch) och filtrera på bransch.
- * - Ett klick på kortet öppnar företaget (?foretag=ID). Där visas bara
- *   företagsnamn, kommun, adress, webbplats och bransch.
- * - Allt annat om företaget (kontaktpersoner, organisationsnummer, telefon,
- *   e-post, antal anställda, beskrivning och interna anteckningar) visas aldrig
- *   här. Det ser bara företaget självt (Mitt företag) och IUC Syd.
+ * - Ett klick på kortet öppnar företaget (?foretag=ID). Där visas samma
+ *   företagskort som på Mitt företag (my-company.php), i den vy som andra
+ *   medlemmar ska se: företagsuppgifterna och de kontaktpersoner som har
+ *   samtycke från både företaget och personen.
+ * - Organisationsnummer, antal anställda och interna anteckningar visas aldrig
+ *   här. Det ser bara IUC Syd.
  *
  * Usage: [iuc_member_companies]  [iuc_member_companies limit="12"]
  */
@@ -110,51 +109,45 @@ function iuc_mem_matches( $company_id, array $terms ) {
  * ------------------------------------------------------------------ */
 
 function iuc_mem_render_detail( $company ) {
-	$fields = iuc_mem_public_fields( $company->ID );
-	$back   = remove_query_arg( 'foretag' ) . '#iuc-members';
-	$host   = $fields['website'] ? wp_parse_url( $fields['website'], PHP_URL_HOST ) : '';
+	$back = remove_query_arg( 'foretag' ) . '#iuc-members';
+
+	// Samma kort och samma CSS som Mitt företag, så att det bara finns ett
+	// företagskort i portalen.
+	$path = IUC_PORTAL_FEATURES_PATH . 'assets/my-company.css';
+
+	wp_enqueue_style(
+		'iuc-my-company',
+		IUC_PORTAL_FEATURES_URL . 'assets/my-company.css',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0'
+	);
+
+	// Bara kontaktpersoner som IUC Syd har godkänt och som har samtycke från
+	// både företaget och personen.
+	$contact_persons = array_filter(
+		iuc_mc_get_contact_persons( $company->ID ),
+		'iuc_mc_is_visible_to_members'
+	);
 
 	ob_start();
 	?>
-	<section id="iuc-members" class="iuc-members" aria-label="<?php echo esc_attr( $fields['name'] ); ?>">
-		<p class="iuc-members-back">
-			<a href="<?php echo esc_url( $back ); ?>">&larr; Tillbaka till medlemsföretag</a>
-		</p>
-
-		<article class="iuc-members-detail">
-			<header>
-				<span class="iuc-members-avatar iuc-members-avatar--<?php echo esc_attr( (string) iuc_mem_tone( $company->ID ) ); ?>" aria-hidden="true"><?php echo esc_html( iuc_mem_initials( $fields['name'] ) ); ?></span>
+	<section id="iuc-members" class="mf-page" aria-label="<?php echo esc_attr( $company->post_title ); ?>">
+		<div class="mf-container">
+			<header class="mf-page-header">
 				<div>
-					<h2><?php echo esc_html( $fields['name'] ); ?></h2>
-					<?php if ( '' !== $fields['industry'] ) : ?>
-						<span class="iuc-members-tag"><?php echo esc_html( $fields['industry'] ); ?></span>
-					<?php endif; ?>
+					<h1 class="mf-page-title">Företagskort</h1>
+					<p class="mf-page-intro">
+						Företagsuppgifterna och de kontaktpersoner som har samtycke från både företaget och personen.
+					</p>
 				</div>
+				<a class="mf-button-quiet" href="<?php echo esc_url( $back ); ?>">Tillbaka till medlemsföretag</a>
 			</header>
 
-			<dl class="iuc-members-facts">
-				<dt>Företagsnamn</dt>
-				<dd><?php echo esc_html( $fields['name'] ); ?></dd>
-
-				<dt>Kommun</dt>
-				<dd><?php echo '' !== $fields['kommun'] ? esc_html( $fields['kommun'] ) : '–'; ?></dd>
-
-				<dt>Adress</dt>
-				<dd><?php echo '' !== $fields['address'] ? esc_html( $fields['address'] ) : '–'; ?></dd>
-
-				<dt>Webbplats</dt>
-				<dd>
-					<?php if ( '' !== $fields['website'] ) : ?>
-						<a href="<?php echo esc_url( $fields['website'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $host ? $host : $fields['website'] ); ?></a>
-					<?php else : ?>
-						–
-					<?php endif; ?>
-				</dd>
-
-				<dt>Bransch</dt>
-				<dd><?php echo '' !== $fields['industry'] ? esc_html( $fields['industry'] ) : '–'; ?></dd>
-			</dl>
-		</article>
+			<div class="mf-preview">
+				<?php iuc_mc_render_company_card( $company, false ); ?>
+				<?php iuc_mc_render_member_preview( $contact_persons ); ?>
+			</div>
+		</div>
 	</section>
 	<?php
 	return ob_get_clean();
