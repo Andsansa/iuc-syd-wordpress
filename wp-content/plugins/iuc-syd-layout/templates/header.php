@@ -1,4 +1,3 @@
-
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,8 +74,22 @@ $navigation = array(
 
         </nav>
 
-        <!-- Kontakt och användarprofil -->
+        <!-- För kontakt, notiser, tema och användarprofil -->
         <div class="iuc-topbar__actions">
+
+            <?php if ( function_exists( 'iuc_notices_render_bell' ) ) : ?>
+                <?php iuc_notices_render_bell(); ?>
+            <?php endif; ?>
+
+            <button type="button"
+                    class="iuc-theme-toggle"
+                    aria-label="Växla mellan ljust och mörkt tema"
+                    aria-pressed="false">
+
+                <span class="iuc-theme-toggle__icon iuc-theme-toggle__icon--sun" aria-hidden="true">&#9728;</span>
+                <span class="iuc-theme-toggle__icon iuc-theme-toggle__icon--moon" aria-hidden="true">&#9790;</span>
+
+            </button>
 
             <?php if ( $data['urls']['contact'] ) : ?>
 
