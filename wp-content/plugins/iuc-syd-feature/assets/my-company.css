@@ -7,21 +7,22 @@
    Alla klasser börjar med mf- så att de inte krockar med temat eller BuddyPress. */
 
 .mf-page {
-  --mf-petrol: #036e78;
-  --mf-petrol-dark: #025860;
-  --mf-drivkraft: #a4ffbb;
-  --mf-guld: #ddb349;
-  --mf-syre: #e4f0f1;
-  --mf-white: #ffffff;
-  --mf-text: #1a1a1a;
-  --mf-text-muted: #4a5a5c;
-  --mf-line: rgba(3, 110, 120, 0.2);
+  /* Mappar de lokala mf-variablerna till de globala iuc-variablerna */
+  --mf-petrol: var(--iuc-petrol, #036e78);
+  --mf-petrol-dark: var(--iuc-petrol-dark, #025860);
+  --mf-drivkraft: var(--iuc-drivkraft, #a4ffbb);
+  --mf-guld: var(--iuc-guld, #ddb349);
+  --mf-syre: var(--iuc-page-surface, #e4f0f1);
+  --mf-white: var(--iuc-page-bg, #ffffff);
+  --mf-text: var(--iuc-page-text, #1a1a1a);
+  --mf-text-muted: var(--iuc-page-muted, #4a5a5c);
+  --mf-line: var(--iuc-page-border, rgba(3, 110, 120, 0.2));
   --mf-error: #a33a2c;
   --mf-focus: rgba(3, 110, 120, 0.45);
   --mf-font: Arial, "Helvetica Neue", Helvetica, sans-serif;
 
   padding: 2.5rem 1.25rem 4rem;
-  background: var(--mf-white);
+  background: var(--iuc-page-bg) !important;
   color: var(--mf-text);
   font-family: var(--mf-font);
   font-size: 1rem;
@@ -49,7 +50,7 @@
   gap: 1.25rem 2rem;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--mf-text);
+  border-bottom: 1px solid var(--mf-line);
   background: transparent;
 }
 
@@ -99,7 +100,7 @@
 .mf-card {
   padding: 1.75rem;
   background: var(--mf-syre);
-  border: 0;
+  border: 1px solid var(--mf-line); /* Added border for dark mode visibility */
   border-radius: 6px;
 }
 
@@ -474,7 +475,7 @@
   width: 100%;
   padding: 0.65rem 0.8rem;
   background: var(--mf-white);
-  border: 1px solid var(--mf-petrol);
+  border: 1px solid var(--mf-line);
   border-radius: 4px;
   color: var(--mf-text);
   font-family: var(--mf-font);
