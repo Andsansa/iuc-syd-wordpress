@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="iuc-container iuc-footer__inner">
 			<div class="iuc-footer__brand">
 				<img
-					src="<?php echo esc_url( IUC_LAYOUT_URL . 'assets/images/iuc-syd-vit.svg' ); ?>"
+					src="<?php echo esc_url( IUC_LAYOUT_URL . 'assets/images/iuc-syd-petrol.svg' ); ?>"
 					alt="IUC Syd"
 					class="iuc-footer__logo"
 				>

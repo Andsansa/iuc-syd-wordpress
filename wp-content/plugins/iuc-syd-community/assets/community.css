@@ -1,0 +1,1713 @@
+/* IUC Syd â€“ NÃ¤tverk & Forum
+ * Verified website values: Inter, 18px/400 body, 36px/600 H1,
+ * Petrol #036e78, Drivkraft #a4ffbb, 99px action buttons.
+ * Portal-specific layout, accessibility and metadata styles are retained.
+ */
+
+/* Global layout and graphic profile */
+
+body.iuc-community-body {
+    margin: 0;
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.iuc-community-main {
+    flex: 1;
+    width: 100%;
+    scroll-margin-top: 180px;
+    min-width: 0;
+}
+
+.iuc-community {
+    --iuc-petrol: #036e78;
+    --iuc-petrol-dark: #02525a;
+    --iuc-drivkraft: #a4ffbb;
+    --iuc-guld: #ddb349;
+    --iuc-platina: #f0f0f0;
+    --iuc-syre: #e4f0f1;
+    --iuc-white: #ffffff;
+    --iuc-text: #000000;
+    --iuc-muted: #4b5d60;
+    --iuc-border: #cbd9db;
+    --iuc-radius: 10px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--iuc-text);
+    --iuc-button-radius: 99px;
+}
+
+.iuc-community,
+.iuc-community *,
+.iuc-community *::before,
+.iuc-community *::after {
+    box-sizing: border-box;
+}
+
+/* Page heading and primary action */
+
+.iuc-community__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.iuc-community__heading h1 {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__intro {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.iuc-community__visibility {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--iuc-muted);
+}
+
+.iuc-community__visibility svg {
+    flex-shrink: 0;
+}
+
+.iuc-community__create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    min-height: 48px;
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-drivkraft);
+    border: 2px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    white-space: normal;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    max-width: 100%;
+    text-align: center;
+}
+
+.iuc-community__create-btn span {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.iuc-community__create-btn:not(:disabled):hover {
+    background-color: var(--iuc-petrol-dark);
+    color: var(--iuc-drivkraft);
+    border-color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__create-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Private contact */
+
+.iuc-community__private-contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    background-color: var(--iuc-syre);
+    border-radius: var(--iuc-radius);
+}
+
+.iuc-community__contact-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.iuc-community__contact-info svg {
+    color: var(--iuc-petrol);
+    flex-shrink: 0;
+}
+
+.iuc-community__contact-info h2 {
+    margin: 0 0 4px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__contact-info p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--iuc-petrol-dark);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.iuc-community__contact-link:hover {
+    color: var(--iuc-petrol);
+}
+
+/* Forum navigation */
+
+.iuc-community__tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--iuc-border);
+}
+
+.iuc-community__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol-dark);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.iuc-community__tab:hover {
+    border-color: var(--iuc-petrol);
+    color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__tab.is-active {
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+    font-weight: 600;
+}
+
+/* Search and filters */
+
+.iuc-community__filters {
+    margin-bottom: 28px;
+}
+
+.iuc-community__filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+}
+
+.iuc-community__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.iuc-community__field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--iuc-text);
+}
+
+.iuc-community__field input,
+.iuc-community__field select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    background-color: var(--iuc-white);
+    color: var(--iuc-text);
+    border: 1px solid #829da0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    min-width: 0;
+}
+
+.iuc-community__field input::placeholder {
+    color: var(--iuc-muted);
+}
+
+.iuc-community__field input:hover,
+.iuc-community__field select:hover {
+    border-color: var(--iuc-petrol);
+}
+
+.iuc-community__search-wrapper {
+    position: relative;
+}
+
+.iuc-community__search-wrapper svg {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: var(--iuc-petrol);
+    pointer-events: none;
+}
+
+.iuc-community__search-wrapper input {
+    padding-left: 44px;
+}
+
+.iuc-community__filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.iuc-community__filter-btn {
+    min-height: 44px;
+    padding: 12px 24px;
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+    border: 2px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.iuc-community__filter-btn:hover {
+    background-color: var(--iuc-petrol-dark);
+    border-color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__reset {
+    color: var(--iuc-petrol-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.iuc-community__field input:disabled,
+.iuc-community__field select:disabled {
+    background-color: var(--iuc-white);
+    color: var(--iuc-muted);
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+/* Discussion feed */
+
+.iuc-community__feed {
+    margin-bottom: 32px;
+}
+
+.iuc-community__feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.iuc-community__feed-header h2 {
+    margin: 0;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__result-count {
+    color: var(--iuc-muted);
+    font-size: 14px;
+}
+
+.iuc-community__post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Post cards, topics and status */
+
+.iuc-community__post-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--iuc-white);
+    border: 1px solid var(--iuc-border);
+    border-radius: var(--iuc-radius);
+    transition: border-color 0.15s ease;
+}
+
+.iuc-community__post-card:hover {
+    border-color: var(--iuc-petrol);
+}
+
+.iuc-community__post-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+    border-radius: 8px;
+}
+
+.iuc-community__post-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.iuc-community__post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.iuc-community__post-type {
+    padding: 4px 10px;
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol-dark);
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.iuc-community__post-company {
+    color: var(--iuc-petrol);
+    font-weight: 600;
+}
+
+a.iuc-community__post-company {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.iuc-community__post-date {
+    color: var(--iuc-muted);
+}
+
+.iuc-community__post-title {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__post-description {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--iuc-text);
+    font-weight: 400;
+    white-space: pre-line;
+}
+
+.iuc-community__post-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.iuc-community__topic {
+    padding: 4px 12px;
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol-dark);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 400;
+    max-width: 100%;
+}
+
+.iuc-community__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 14px;
+    border: 1px solid var(--iuc-petrol);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.iuc-community__status--active {
+    background-color: var(--iuc-white);
+    color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__status--resolved {
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__post-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 20px;
+}
+
+.iuc-community__reply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 20px;
+    margin-top: auto;
+    background-color: var(--iuc-white);
+    color: var(--iuc-petrol);
+    border: 1px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: normal;
+    cursor: pointer;
+    max-width: 100%;
+    text-align: center;
+}
+
+.iuc-community__reply-btn:not(:disabled):hover {
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+}
+
+.iuc-community__reply-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Empty state */
+
+.iuc-community__empty-state {
+    padding: 48px 24px;
+    background-color: var(--iuc-syre);
+    border-radius: var(--iuc-radius);
+    text-align: center;
+}
+
+.iuc-community__empty-state h3 {
+    margin: 0 0 10px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__empty-state p {
+    margin: 0;
+    color: var(--iuc-petrol);
+    font-size: 16px;
+}
+
+.iuc-community__empty-state svg {
+    display: block;
+    margin: 0 auto 16px;
+    color: var(--iuc-petrol);
+}
+
+/* Accessibility and flexible content */
+
+.iuc-community :focus-visible {
+    outline: 3px solid var(--iuc-petrol-dark);
+    outline-offset: 4px;
+}
+
+.iuc-community__skip-link {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 100000;
+    padding: 12px 20px;
+    background-color: #036e78;
+    color: #ffffff;
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200px);
+}
+
+.iuc-community__skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid #02525a;
+    outline-offset: 3px;
+}
+
+body.admin-bar .iuc-community__skip-link {
+    top: 56px;
+}
+
+.iuc-community-body .iuc-topbar a:focus-visible,
+.iuc-community-body .iuc-topbar button:focus-visible,
+.iuc-community-body .iuc-footer a:focus-visible {
+    outline: 3px solid #a4ffbb;
+    outline-offset: 4px;
+}
+
+.iuc-community__heading,
+.iuc-community__contact-info,
+.iuc-community__contact-info > div,
+.iuc-community__post-content,
+.iuc-community__post-actions {
+    min-width: 0;
+}
+
+.iuc-community__post-title,
+.iuc-community__post-description,
+.iuc-community__post-company,
+.iuc-community__topic,
+.iuc-community__contact-link {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+    .iuc-community__filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .iuc-community__post-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .iuc-community__post-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .iuc-community__post-actions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .iuc-community__reply-btn {
+        margin-top: 0;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .iuc-community {
+        padding: 24px 16px;
+    }
+
+    .iuc-community__header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .iuc-community__create-btn {
+        width: 100%;
+    }
+
+    .iuc-community__private-contact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .iuc-community__filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .iuc-community__tabs {
+        gap: 8px;
+    }
+
+    .iuc-community__tab {
+        flex: 1;
+        padding: 10px 12px;
+    }
+
+    .iuc-community__filter-actions {
+        justify-content: space-between;
+    }
+
+    .iuc-community__post-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .iuc-community__post-icon {
+        display: none;
+    }
+
+    .iuc-community__post-actions {
+        grid-column: 1;
+    }
+
+    .iuc-community__post-title {
+        font-size: 18px;
+    }
+
+    .iuc-community__post-meta {
+        gap: 8px;
+    }
+
+    .iuc-community__post-description {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .iuc-community {
+        padding: 24px 12px;
+    }
+
+    .iuc-community__heading h1 {
+        font-size: 28px;
+    }
+
+    .iuc-community__intro {
+        font-size: 18px;
+    }
+
+    .iuc-community__private-contact {
+        padding: 16px;
+    }
+
+    .iuc-community__contact-info {
+        align-items: flex-start;
+    }
+
+    .iuc-community__filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .iuc-community__filter-btn {
+        width: 100%;
+    }
+
+    .iuc-community__reset {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .iuc-community__post-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .iuc-community__reply-btn {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .iuc-community__post-card {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 960px), (max-height: 600px) {
+    .iuc-community-body .iuc-topbar {
+        position: static;
+    }
+
+    .iuc-community-main {
+        scroll-margin-top: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iuc-community *,
+        .iuc-community *::before,
+        .iuc-community *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========================================
+   PUBLISHING PERMISSIONS
+   ======================================== */
+
+.iuc-community__create-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+
+    max-width: 320px;
+}
+
+.iuc-community__publish-notice {
+    margin: 0;
+    padding: 12px 16px;
+
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    text-align: left;
+}
+
+@media (max-width: 640px) {
+
+    .iuc-community__create-action {
+        width: 100%;
+        max-width: none;
+        align-items: stretch;
+    }
+
+}
+
+/* ========================================
+   CREATE POST DIALOG
+   ======================================== */
+
+.iuc-community__dialog {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 720px;
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: var(--iuc-white);
+    color: var(--iuc-text);
+
+    border: 0;
+    border-radius: var(--iuc-radius);
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.iuc-community__dialog:not([open]) {
+    display: none;
+}
+
+.iuc-community__dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* DIALOG HEADER */
+
+.iuc-community__dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 28px 32px;
+
+    background-color: var(--iuc-white);
+    border-bottom: 1px solid var(--iuc-border);
+}
+
+.iuc-community__dialog-eyebrow {
+    margin: 0 0 8px;
+
+    color: var(--iuc-petrol);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.iuc-community__dialog-header h2 {
+    margin: 0 0 12px;
+
+    color: var(--iuc-petrol);
+
+    font-family: inherit;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.iuc-community__dialog-intro {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    color: var(--iuc-text);
+}
+
+/* DIALOG CLOSE BUTTON */
+
+.iuc-community__dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: var(--iuc-petrol);
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.iuc-community__dialog-close:hover {
+    background-color: var(--iuc-syre);
+    border-color: var(--iuc-petrol);
+}
+
+/* CREATE POST FORM */
+
+.iuc-community__create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 28px 32px;
+    margin: 0;
+}
+
+/* PUBLISHING COMPANY */
+
+.iuc-community__publishing-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+
+    border-radius: var(--iuc-radius);
+}
+
+.iuc-community__publishing-company svg {
+    flex-shrink: 0;
+}
+
+.iuc-community__publishing-company > div {
+    min-width: 0;
+}
+
+.iuc-community__publishing-company span {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.iuc-community__publishing-company strong {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* FORM ACTIONS */
+
+.iuc-community__form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--iuc-border);
+}
+
+.iuc-community__publish-btn {
+    min-height: 48px;
+    padding: 12px 24px;
+
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-drivkraft);
+
+    border: 2px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.iuc-community__publish-btn:not(:disabled):hover {
+    background-color: var(--iuc-petrol-dark);
+    border-color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__publish-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.iuc-community__cancel-btn {
+    min-height: 44px;
+    padding: 12px 24px;
+
+    background-color: transparent;
+    color: var(--iuc-petrol);
+
+    border: 1px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.iuc-community__cancel-btn:hover {
+    background-color: var(--iuc-syre);
+}
+
+/* RESPONSIVE CREATE POST DIALOG */
+
+@media (max-width: 640px) {
+
+    .iuc-community__dialog {
+        width: calc(100% - 24px);
+        max-height: 94vh;
+    }
+
+    .iuc-community__dialog-header {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .iuc-community__dialog-intro {
+        font-size: 16px;
+    }
+
+    .iuc-community__create-form {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .iuc-community__publishing-company {
+        padding: 14px;
+    }
+
+    .iuc-community__form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .iuc-community__publish-btn,
+    .iuc-community__cancel-btn {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   POST TYPE SELECTION
+   ======================================== */
+
+.iuc-community__post-types {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.iuc-community__post-types legend {
+    margin-bottom: 8px;
+    padding: 0;
+
+    color: var(--iuc-petrol);
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.iuc-community__type-help {
+    margin: 0 0 4px;
+
+    color: var(--iuc-text);
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.iuc-community__type-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 18px 20px;
+
+    background-color: var(--iuc-white);
+
+    border: 1px solid #829da0;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease;
+}
+
+.iuc-community__type-option:hover {
+    border-color: var(--iuc-petrol);
+}
+
+.iuc-community__type-option:has(input:checked) {
+    background-color: var(--iuc-syre);
+    border-color: var(--iuc-petrol);
+    box-shadow: inset 0 0 0 1px var(--iuc-petrol);
+}
+
+.iuc-community__type-option:has(input:focus-visible) {
+    outline: 3px solid var(--iuc-petrol-dark);
+    outline-offset: 3px;
+}
+
+.iuc-community__type-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__type-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.iuc-community__type-content strong {
+    color: var(--iuc-petrol);
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.iuc-community__type-description {
+    color: var(--iuc-text);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.iuc-community__type-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--iuc-petrol);
+
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+
+    .iuc-community__post-types legend {
+        font-size: 20px;
+    }
+
+    .iuc-community__type-option {
+        align-items: flex-start;
+        gap: 12px;
+
+        padding: 14px;
+    }
+
+    .iuc-community__type-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .iuc-community__type-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .iuc-community__type-option input[type="radio"] {
+        margin-top: 4px;
+    }
+
+}
+
+/* ========================================
+   POST CONTENT FORM
+   ======================================== */
+
+.iuc-community__form-section-heading h3 {
+    margin: 0 0 8px;
+
+    color: var(--iuc-petrol);
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.iuc-community__form-section-heading p {
+    margin: 0;
+
+    color: var(--iuc-muted);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.iuc-community__form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.iuc-community__form-field label {
+    color: var(--iuc-petrol);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.iuc-community__form-field input,
+.iuc-community__form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    background-color: var(--iuc-white);
+    color: var(--iuc-text);
+
+    border: 1px solid var(--iuc-petrol);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    transition: border-color 0.15s ease;
+}
+
+.iuc-community__form-field textarea {
+    min-height: 180px;
+
+    resize: vertical;
+}
+
+.iuc-community__form-field input::placeholder,
+.iuc-community__form-field textarea::placeholder {
+    color: var(--iuc-muted);
+}
+
+.iuc-community__form-field input:focus-visible,
+.iuc-community__form-field textarea:focus-visible {
+    outline: 3px solid var(--iuc-petrol-dark);
+    outline-offset: 3px;
+}
+
+/* FIELD HELP AND CHARACTER COUNTERS */
+
+.iuc-community__field-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.iuc-community__field-help {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+
+    color: var(--iuc-muted);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.iuc-community__character-count {
+    color: var(--iuc-muted);
+
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.iuc-community__character-count.is-limit-reached {
+    color: var(--iuc-petrol-dark);
+    font-weight: 600;
+}
+
+/* TOPICS PREVIEW */
+
+.iuc-community__topics-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    list-style: none;
+
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.iuc-community__topics-preview[hidden] {
+    display: none;
+}
+
+.iuc-community__topics-preview .iuc-community__topic {
+    max-width: 100%;
+
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+
+    padding: 6px 12px;
+
+    border-radius: 99px;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE POST CONTENT FORM */
+
+@media (max-width: 640px) {
+
+    .iuc-community__form-section-heading h3 {
+        font-size: 20px;
+    }
+
+    .iuc-community__form-field input,
+    .iuc-community__form-field textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .iuc-community__form-field textarea {
+        min-height: 150px;
+    }
+
+    .iuc-community__field-footer {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .iuc-community__character-count {
+        align-self: flex-end;
+    }
+
+}
+
+/* ========================================
+   POST VISIBILITY INFORMATION
+   ======================================== */
+
+.iuc-community__form-visibility {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+
+    border-radius: var(--iuc-radius);
+}
+
+.iuc-community__visibility-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.iuc-community__visibility-row > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    color: var(--iuc-petrol);
+}
+
+.iuc-community__visibility-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.iuc-community__visibility-content h3 {
+    margin: 0 0 8px;
+
+    color: var(--iuc-petrol);
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.iuc-community__visibility-content p {
+    margin: 0;
+
+    color: var(--iuc-petrol);
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.iuc-community__visibility-content
+.iuc-community__ask-iuc-notice {
+    margin-top: 12px;
+    padding-left: 12px;
+
+    border-left: 3px solid var(--iuc-petrol);
+
+    font-weight: 600;
+}
+
+.iuc-community__ask-iuc-notice[hidden] {
+    display: none;
+}
+
+.iuc-community__visibility-divider {
+    height: 1px;
+
+    background-color: var(--iuc-border);
+}
+
+.iuc-community__private-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 10px;
+    padding: 4px 0;
+
+    color: var(--iuc-petrol);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    overflow-wrap: anywhere;
+}
+
+.iuc-community__private-contact-link:hover {
+    color: var(--iuc-petrol-dark);
+}
+
+/* RESPONSIVE VISIBILITY INFORMATION */
+
+@media (max-width: 640px) {
+
+    .iuc-community__form-visibility {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .iuc-community__visibility-row {
+        gap: 10px;
+    }
+
+    .iuc-community__visibility-row > svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .iuc-community__visibility-content h3 {
+        font-size: 16px;
+    }
+
+    .iuc-community__visibility-content p,
+    .iuc-community__private-contact-link {
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   PUBLICATION SUCCESS
+   ======================================== */
+
+.iuc-community__publication-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 20px 24px;
+    margin-bottom: 24px;
+
+    background-color: var(--iuc-syre);
+    color: var(--iuc-petrol);
+
+    border: 1px solid var(--iuc-petrol);
+    border-radius: var(--iuc-radius);
+}
+
+.iuc-community__publication-success > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.iuc-community__success-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.iuc-community__success-content strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.iuc-community__success-content p {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.iuc-community__feedback-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: var(--iuc-petrol);
+
+    border: 0;
+    border-radius: 50%;
+
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.iuc-community__feedback-close:hover {
+    background-color: var(--iuc-white);
+}
+
+/* ========================================
+   PUBLICATION ERROR
+   ======================================== */
+
+.iuc-community__publication-error {
+    padding: 18px 20px;
+
+    background-color: var(--iuc-white);
+    color: var(--iuc-text);
+
+    border: 1px solid #a12626;
+    border-left: 4px solid #a12626;
+    border-radius: 6px;
+}
+
+.iuc-community__publication-error strong {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #a12626;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.iuc-community__publication-error p {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+.iuc-community__publication-success[hidden],
+.iuc-community__publication-error[hidden] {
+    display: none;
+}
+
+/* PUBLICATION IN PROGRESS */
+
+.iuc-community__publish-btn.is-publishing {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.iuc-community__publish-btn.is-publishing::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+
+    vertical-align: middle;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+
+    animation: iuc-community-spin 0.8s linear infinite;
+}
+
+@keyframes iuc-community-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .iuc-community__publication-success {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .iuc-community__success-content strong {
+        font-size: 16px;
+    }
+
+    .iuc-community__success-content p {
+        font-size: 14px;
+    }
+
+    .iuc-community__publication-error {
+        padding: 14px;
+    }
+
+}
