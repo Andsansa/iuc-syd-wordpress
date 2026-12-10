@@ -635,3 +635,135 @@ a.iuc-news-page-link:focus-visible {
     font-size: 1.05rem;
   }
 }
+
+/* Infinite scroll ------------------------------------------------------ */
+
+/* Sidnumreringen göms när JavaScript laddar fler inlägg automatiskt. */
+.iuc-news.has-infinite .iuc-news-pagination {
+  display: none;
+}
+
+.iuc-news-more {
+  display: flex;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 2rem;
+}
+
+.iuc-news-more [hidden] {
+  display: none;
+}
+
+/* Laddningsindikator */
+.iuc-news-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--iuc-syre);
+  border-top-color: var(--iuc-petrol);
+  border-radius: 50%;
+  animation: iuc-news-spin 0.8s linear infinite;
+}
+
+@keyframes iuc-news-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Nya kort tonas in. "backwards" så att hover-effekten fungerar efteråt. */
+.iuc-news-card.is-new {
+  animation: iuc-news-in 0.35s ease backwards;
+}
+
+@keyframes iuc-news-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iuc-news-spinner {
+    animation-duration: 2s;
+  }
+
+  .iuc-news-card.is-new {
+    animation: none;
+  }
+}
+
+/* Search --------------------------------------------------------------- */
+
+.iuc-news-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+}
+
+.iuc-news-search-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid var(--iuc-petrol);
+  border-radius: 999px;
+  background: var(--iuc-white);
+  color: var(--iuc-petrol);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.iuc-news-search-input::placeholder {
+  color: var(--iuc-petrol);
+  opacity: 0.7;
+}
+
+.iuc-news-search-input:focus-visible {
+  outline: 3px solid var(--iuc-petrol);
+  outline-offset: 2px;
+}
+
+.iuc-news-search-btn {
+  margin: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.iuc-news-search-btn:hover {
+  background: var(--iuc-petrol);
+  color: var(--iuc-white);
+}
+
+.iuc-news-search-btn:focus-visible {
+  outline: 3px solid var(--iuc-petrol);
+  outline-offset: 2px;
+}
+
+.iuc-news-result {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.iuc-news-result a {
+  margin-left: 0.75rem;
+  color: var(--iuc-petrol);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Visually hidden, still read by screen readers. */
+.iuc-news-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

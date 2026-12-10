@@ -493,6 +493,10 @@ function iuc_news_shortcode( $atts ) {
 	}
 
 	$requested_page = isset( $_GET['sida'] ) ? absint( $_GET['sida'] ) : 1;
+
+	// Free-text search in title and text (?sok=...).
+	$search = isset( $_GET['sok'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['sok'] ) ) ) : '';
+	$search = mb_substr( $search, 0, 100 );
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 	$path = IUC_PORTAL_FEATURES_PATH . 'assets/news.css';
@@ -504,6 +508,20 @@ function iuc_news_shortcode( $atts ) {
 		file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0'
 	);
 
+	// Loads more items automatically when the member scrolls.
+	$js_path = IUC_PORTAL_FEATURES_PATH . 'assets/news-scroll.js';
+
+	wp_enqueue_script(
+		'iuc-syd-news-scroll',
+		IUC_PORTAL_FEATURES_URL . 'assets/news-scroll.js',
+		array(),
+		file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0',
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	// All matching IDs (capped), so that ordering and paging stay correct.
 	$ids = get_posts(
 		array(
@@ -513,6 +531,7 @@ function iuc_news_shortcode( $atts ) {
 			'orderby'        => 'date',
 			'order'          => 'DESC',
 			'fields'         => 'ids',
+			's'              => $search,
 			'no_found_rows'  => true,
 			'meta_query'     => iuc_news_meta_query( $filter ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 		)
@@ -590,6 +609,36 @@ function iuc_news_shortcode( $atts ) {
 				Det senaste från IUC Syd: nyheter och kommande event i nätverket.
 			</p>
 
+			<form class="iuc-news-search" role="search" method="get">
+				<?php
+				// Keep other query arguments (such as the filter), but start from page 1.
+				// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only.
+				foreach ( $_GET as $key => $value ) {
+					if ( in_array( $key, array( 'sok', 'sida', 'nyhet' ), true ) || ! is_scalar( $value ) ) {
+						continue;
+					}
+
+					printf(
+						'<input type="hidden" name="%s" value="%s">',
+						esc_attr( sanitize_key( $key ) ),
+						esc_attr( sanitize_text_field( wp_unslash( (string) $value ) ) )
+					);
+				}
+				// phpcs:enable WordPress.Security.NonceVerification.Recommended
+				?>
+				<label class="iuc-news-sr" for="iuc-news-search-input">Sök bland nyheter och event</label>
+				<input
+					id="iuc-news-search-input"
+					class="iuc-news-search-input"
+					type="search"
+					name="sok"
+					value="<?php echo esc_attr( $search ); ?>"
+					placeholder="Sök bland nyheter och event"
+					maxlength="100"
+				>
+				<button type="submit" class="iuc-news-page-link iuc-news-search-btn">Sök</button>
+			</form>
+
 			<?php if ( $show_tabs ) : ?>
 				<nav class="iuc-news-tabs" aria-label="Filtrera">
 					<?php foreach ( $tabs as $key => $label ) : ?>
@@ -608,10 +657,28 @@ function iuc_news_shortcode( $atts ) {
 				</nav>
 			<?php endif; ?>
 
+			<?php if ( '' !== $search ) : ?>
+				<p class="iuc-news-result" role="status">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: 1: number of hits, 2: search term */
+							_n( '%1$d träff för ”%2$s”', '%1$d träffar för ”%2$s”', $total, 'iuc-portal' ),
+							$total,
+							$search
+						)
+					);
+					?>
+					<a href="<?php echo esc_url( remove_query_arg( array( 'sok', 'sida' ) ) . '#iuc-news' ); ?>">Rensa sökning</a>
+				</p>
+			<?php endif; ?>
+
 			<?php if ( ! $items ) : ?>
-				<p class="iuc-news-empty">Inga nyheter eller event just nu.</p>
+				<p class="iuc-news-empty">
+					<?php echo '' !== $search ? 'Inga träffar. Prova ett annat sökord eller byt flik.' : 'Inga nyheter eller event just nu.'; ?>
+				</p>
 			<?php else : ?>
-				<div class="iuc-news-list">
+				<div class="iuc-news-list" aria-live="polite">
 					<?php foreach ( $items as $item ) : ?>
 						<?php iuc_news_render_card( $item ); ?>
 					<?php endforeach; ?>
