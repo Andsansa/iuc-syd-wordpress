@@ -27,6 +27,7 @@ function iuc_startsida_pages() {
 		'news'       => '[iuc_news',
 		'my_company' => '[iuc_my_company',
 		'contact'    => '[iuc_private_request_form',
+		'members'    => '[iuc_member_companies',
 	);
 }
 
@@ -207,6 +208,7 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 
 	// Newest approved companies.
 	$new_members = array();
+	$members_url = iuc_startsida_page_url( 'members' );
 
 	foreach ( get_posts(
 		array(
@@ -217,11 +219,17 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 			'order'          => 'DESC',
 		)
 	) as $company ) {
+		$company_url = '#';
+
+		if ( $members_url !== '#' ) {
+			$company_url = add_query_arg( 'foretag', $company->ID, $members_url ) . '#iuc-members';
+		}
+
 		$new_members[] = array(
 			'name'     => get_the_title( $company ),
 			'city'     => (string) get_post_meta( $company->ID, 'iuc_city', true ),
 			'industry' => (string) get_post_meta( $company->ID, 'iuc_industry', true ),
-			'url'      => '#',
+			'url'      => $company_url,
 		);
 	}
 
@@ -233,6 +241,7 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 			'news'       => $news,
 			'my_company' => $profile_url,
 			'contact'    => iuc_startsida_page_url( 'contact' ),
+			'members'    => $members_url,
 		),
 		'amnen'        => array( 'Automation', 'Artificiell intelligens', 'Cybersäkerhet', 'Effektivisering', 'Hållbarhet', 'Kompetensutveckling' ),
 		'featured_iuc' => $featured,

@@ -40,7 +40,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: var(--iuc-drivkraft);
+  background-color: var(--iuc-syre);
   color: var(--iuc-petrol);
   font-weight: 800;
   font-size: 13px;
@@ -92,6 +92,29 @@
   background-color: var(--iuc-petrol-dark);
 }
 
+.iuc-btn--petrol {
+  background-color: var(--iuc-petrol);
+  color: var(--iuc-white);
+}
+
+.iuc-btn--petrol:hover {
+  background-color: var(--iuc-petrol-dark);
+}
+
+.iuc-btn--light {
+  background-color: var(--iuc-white);
+  color: var(--iuc-petrol);
+}
+
+.iuc-btn--light:hover {
+  background-color: var(--iuc-syre);
+}
+
+.iuc-btn--small {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
 .iuc-btn--small-petrol {
   background-color: var(--iuc-petrol);
   color: var(--iuc-white);
@@ -136,7 +159,7 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--iuc-drivkraft);
+  color: var(--iuc-syre);
   margin-bottom: 8px;
 }
 
@@ -267,7 +290,7 @@
 }
 
 .iuc-sender-tag--member {
-  background-color: var(--iuc-platina);
+  background-color: var(--iuc-syre);
   color: var(--iuc-petrol);
 }
 
@@ -478,8 +501,8 @@
 }
 
 .iuc-chip {
-  background-color: var(--iuc-platina);
-  color: var(--iuc-text);
+  background-color: var(--iuc-syre);
+  color: var(--iuc-petrol);
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 6px 14px;
@@ -501,7 +524,8 @@
 }
 
 .iuc-post-card {
-  background-color: var(--iuc-platina);
+  background-color: var(--iuc-syre);
+  border: 1px solid var(--iuc-border);
   border-radius: 8px;
   padding: 18px;
 }
@@ -565,12 +589,12 @@
 
 .iuc-tag--iuc-answered {
   background-color: var(--iuc-petrol);
-  color: var(--iuc-drivkraft);
+  color: var(--iuc-white);
 }
 
 .iuc-post-card__body {
   margin: 0 0 12px;
-  color: var(--iuc-text);
+  color: var(--iuc-petrol);
 }
 
 .iuc-toggle-comments {
@@ -712,7 +736,7 @@
   bottom: 24px;
   right: 24px;
   background-color: var(--iuc-petrol);
-  color: var(--iuc-drivkraft);
+  color: var(--iuc-white);
   font-weight: 700;
   padding: 14px 20px;
   border-radius: 8px;

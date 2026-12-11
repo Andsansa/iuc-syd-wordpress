@@ -34,7 +34,12 @@ if ( ! $has_petrol_logo ) {
     <div class="iuc-topbar__utility">
         <div class="iuc-topbar__utility-inner">
 
-            <span class="iuc-logo__portal-label">Medlemsportal</span>
+            <div class="iuc-topbar__utility-left">
+                <span class="iuc-logo__portal-label">Medlemsportal</span>
+                <a href="https://iucsyd.se/" class="iuc-topbar__external-link">
+                    Gå till IUC Syds webbplats
+                </a>
+            </div>
 
             <div class="iuc-topbar__actions">
 

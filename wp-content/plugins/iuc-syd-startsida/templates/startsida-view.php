@@ -28,7 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					utbyt erfarenheter och hitta nya samarbeten
 					med andra medlemsföretag.
 				</p>
-				
 
 				<!-- Snabbsök bland inlägg i nätverket -->
 				<form class="iuc-global-search" role="search" onsubmit="return false;">
@@ -44,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						placeholder="Sök bland inlägg i nätverket..."
 					>
 
-					<button type="button" id="iuc-global-search-btn" class="iuc-btn iuc-btn--drivkraft">
+					<button type="button" id="iuc-global-search-btn" class="iuc-btn iuc-btn--light">
 						Sök
 					</button>
 
@@ -56,56 +55,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<!-- HUVUDINNEHÅLL: TYDLIG TVÅSPALTS-STRUKTUR -->
 	<main class="iuc-container iuc-main-grid">
-				<!-- Snabbgenvägar till medlemsportalens centrala funktioner -->
-		<nav class="iuc-quick-actions" aria-label="Snabbgenvägar">
-
-			<h2 class="iuc-quick-actions__heading">
-				Snabbgenvägar
-			</h2>
-
-			<div class="iuc-quick-actions__grid">
-
-				<button
-					type="button"
-					class="iuc-quick-action"
-					data-open-modal="iuc-new-post-modal"
-				>
-					<span class="iuc-quick-action__title">
-						Skapa inlägg
-					</span>
-					<span class="iuc-quick-action__description">
-						Dela en fråga, erfarenhet eller utmaning.
-					</span>
-				</button>
-
-				<a href="#medlemsforetag" class="iuc-quick-action">
-					<span class="iuc-quick-action__title">
-						Medlemsföretag
-					</span>
-					<span class="iuc-quick-action__description">
-						Upptäck företag i medlemsnätverket.
-					</span>
-				</a>
-
-				<a href="#aktuellt-event" class="iuc-quick-action">
-					<span class="iuc-quick-action__title">
-						Kommande event
-					</span>
-					<span class="iuc-quick-action__description">
-						Hitta aktuella aktiviteter från IUC Syd.
-					</span>
-				</a>
-
-				<a href="#personlig-kontakt" class="iuc-quick-action">
-					<span class="iuc-quick-action__title">
-						Privat kontakt
-					</span>
-					<span class="iuc-quick-action__description">
-						Kontakta IUC Syd utan att dela frågan med nätverket.
-					</span>
-				</a>
-			</div>
-		</nav>
 
 		<!-- VÄNSTER SPALT: FRÅN IUC SYD (Officiell avsändare i Petrol & Syre) -->
 		<section class="iuc-col-iuc" aria-labelledby="heading-fran-iuc">
@@ -115,7 +64,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<h2 id="heading-fran-iuc">Från IUC Syd</h2>
 				</div>
 				<span class="iuc-section-banner__sub">
-					Nyheter, event och medlemsförmåner
+					Nyheter och event
 				</span>
 			</div>
 
@@ -173,17 +122,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<h4><?php echo esc_html( $event['title'] ); ?></h4>
 								<p class="iuc-muted">
 									<?php if ( ! empty( $event['location'] ) ) : ?>
-
 										<?php echo esc_html( $event['location'] ); ?>
-
 									<?php else : ?>
-
 										Plats meddelas senare.
-
 									<?php endif; ?>
 								</p>
 							</div>
-							<a href="<?php echo esc_url( $event['url'] ); ?>" class="iuc-btn iuc-btn--small-petrol">
+							<a href="<?php echo esc_url( $event['url'] ); ?>" class="iuc-btn iuc-btn--petrol-drivkraft iuc-btn--small">
 								Anmäl
 							</a>
 						</li>
@@ -215,17 +160,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php endforeach; ?>
 				</ul>
 			</div>
-
-			<!-- Stöd och erbjudanden -->
-			<div class="iuc-card iuc-card--syre">
-				<span class="iuc-badge iuc-badge--outline">MEDLEMSFÖRMÅN</span>
-				<h3>Förtur i utvecklingsprojekt &amp; rådgivning</h3>
-				<p>Som medlem i IUC Syd har ni förtur till behovsanalyser, coachning och samverkansprojekt inom produktion och omställning.</p>
-				<a href="#stod-erbjudanden" class="iuc-text-link">Se ert medlemserbjudande &rarr;</a>
-			</div>
 		</section>
 
-		
+
 		<!-- HÖGER SPALT: COMMUNITY, MEDLEMSFÖRETAG OCH PRIVAT KONTAKT -->
 		<div class="iuc-dashboard-side">
 
@@ -248,115 +185,112 @@ if ( ! defined( 'ABSPATH' ) ) {
 					ställa frågor och hitta nya samarbeten.
 				</p>
 
-			<!-- Filter och ämnesval med "Rensa filter" (Samirs feedback) -->
-			<div class="iuc-filter-bar" aria-label="Filtrera inlägg efter ämne">
-				<div class="iuc-filter-bar__top">
-					<span class="iuc-filter-label">Filtrera på ämne:</span>
-					<button type="button" id="iuc-clear-filters" class="iuc-clear-btn" hidden>
-						Rensa filter &times;
-					</button>
-				</div>
-				<div class="iuc-chip-group">
-					<button type="button" class="iuc-chip is-active" data-filter-topic="all" aria-pressed="true">Alla ämnen</button>
-					<?php foreach ( $data['amnen'] as $amne ) : ?>
-						<button type="button" class="iuc-chip" data-filter-topic="<?php echo esc_attr( $amne ); ?>"
-							aria-pressed="false">
-
-							<?php echo esc_html( $amne ); ?>
+				<!-- Filter och ämnesval med "Rensa filter" (Samirs feedback) -->
+				<div class="iuc-filter-bar" aria-label="Filtrera inlägg efter ämne">
+					<div class="iuc-filter-bar__top">
+						<span class="iuc-filter-label">Filtrera på ämne:</span>
+						<button type="button" id="iuc-clear-filters" class="iuc-clear-btn" hidden>
+							Rensa filter &times;
 						</button>
+					</div>
+					<div class="iuc-chip-group">
+						<button type="button" class="iuc-chip is-active" data-filter-topic="all" aria-pressed="true">Alla ämnen</button>
+						<?php foreach ( $data['amnen'] as $amne ) : ?>
+							<button type="button" class="iuc-chip" data-filter-topic="<?php echo esc_attr( $amne ); ?>" aria-pressed="false">
+								<?php echo esc_html( $amne ); ?>
+							</button>
+						<?php endforeach; ?>
+					</div>
+				</div>
+
+				<p
+					id="iuc-search-results"
+					class="iuc-search-results"
+					role="status"
+					aria-live="polite"
+				></p>
+
+				<!-- Flöde med inlägg från medlemsföretag -->
+				<div class="iuc-feed" id="iuc-forum-feed">
+					<?php foreach ( $data['forum_posts'] as $post ) : ?>
+						<article class="iuc-post-card" data-topic="<?php echo esc_attr( $post['topic'] ); ?>">
+							<header class="iuc-post-card__header">
+								<div class="iuc-post-author">
+									<span class="iuc-avatar iuc-avatar--petrol"><?php echo esc_html( $post['initials'] ); ?></span>
+									<div>
+										<strong><?php echo esc_html( $post['author'] ); ?></strong>
+										<!-- Klickbar länk direkt till företagskortet (Kosovars feedback) -->
+										<a href="<?php echo esc_url( $post['company_url'] ); ?>" class="iuc-company-link">
+											<?php echo esc_html( $post['company'] ); ?>
+										</a>
+									</div>
+								</div>
+								<span class="iuc-post-time"><?php echo esc_html( $post['time'] ); ?></span>
+							</header>
+
+							<div class="iuc-post-tags">
+								<span class="iuc-tag iuc-tag--type"><?php echo esc_html( $post['post_type'] ); ?></span>
+								<span class="iuc-tag iuc-tag--topic"><?php echo esc_html( $post['topic'] ); ?></span>
+								<?php if ( $post['is_iuc_reply'] ) : ?>
+									<span class="iuc-tag iuc-tag--iuc-answered">Besvarad av IUC Syd</span>
+								<?php endif; ?>
+							</div>
+
+							<p class="iuc-post-card__body"><?php echo esc_html( $post['body'] ); ?></p>
+
+							<!-- Hopfällbara kommentarer som standard (Samirs feedback) -->
+							<?php if ( ! empty( $post['comments'] ) ) : ?>
+
+								<div class="iuc-comments-section">
+									<button
+										type="button"
+										class="iuc-toggle-comments"
+										aria-expanded="false"
+										aria-controls="comments-<?php echo esc_attr( $post['id'] ); ?>"
+										data-target="comments-<?php echo esc_attr( $post['id'] ); ?>"
+									>
+										Visa <?php echo count( $post['comments'] ); ?> kommentarer
+									</button>
+
+									<div id="comments-<?php echo esc_attr( $post['id'] ); ?>" class="iuc-comments-list" hidden>
+										<?php foreach ( $post['comments'] as $comment ) : ?>
+
+											<div class="iuc-comment <?php echo $comment['is_iuc'] ? 'is-iuc-comment' : ''; ?>">
+												<div class="iuc-comment__head">
+													<strong><?php echo esc_html( $comment['author'] ); ?></strong>
+													<span>· <?php echo esc_html( $comment['company'] ); ?></span>
+												</div>
+												<p><?php echo esc_html( $comment['text'] ); ?></p>
+											</div>
+
+										<?php endforeach; ?>
+									</div>
+								</div>
+
+							<?php else : ?>
+
+								<p class="iuc-muted">
+									Inga kommentarer ännu.
+								</p>
+
+							<?php endif; ?>
+						</article>
 					<?php endforeach; ?>
 				</div>
-			</div>
-
-			<p
-				id="iuc-search-results"
-				class="iuc-search-results"
-				role="status"
-				aria-live="polite"
-			></p>
-
-			<!-- Flöde med inlägg från medlemsföretag -->
-			<div class="iuc-feed" id="iuc-forum-feed">
-				<?php foreach ( $data['forum_posts'] as $post ) : ?>
-					<article class="iuc-post-card" data-topic="<?php echo esc_attr( $post['topic'] ); ?>">
-						<header class="iuc-post-card__header">
-							<div class="iuc-post-author">
-								<span class="iuc-avatar iuc-avatar--petrol"><?php echo esc_html( $post['initials'] ); ?></span>
-								<div>
-									<strong><?php echo esc_html( $post['author'] ); ?></strong>
-									<!-- Klickbar länk direkt till företagskortet (Kosovars feedback) -->
-									<a href="<?php echo esc_url( $post['company_url'] ); ?>" class="iuc-company-link">
-										<?php echo esc_html( $post['company'] ); ?>
-									</a>
-								</div>
-							</div>
-							<span class="iuc-post-time"><?php echo esc_html( $post['time'] ); ?></span>
-						</header>
-
-						<div class="iuc-post-tags">
-							<span class="iuc-tag iuc-tag--type"><?php echo esc_html( $post['post_type'] ); ?></span>
-							<span class="iuc-tag iuc-tag--topic"><?php echo esc_html( $post['topic'] ); ?></span>
-							<?php if ( $post['is_iuc_reply'] ) : ?>
-								<span class="iuc-tag iuc-tag--iuc-answered">Besvarad av IUC Syd</span>
-							<?php endif; ?>
-						</div>
-
-						<p class="iuc-post-card__body"><?php echo esc_html( $post['body'] ); ?></p>
-
-						<!-- Hopfällbara kommentarer som standard (Samirs feedback) -->
-						<?php if ( ! empty( $post['comments'] ) ) : ?>
-
-							<div class="iuc-comments-section">
-								<button
-									type="button"
-									class="iuc-toggle-comments"
-									aria-expanded="false"
-									aria-controls="comments-<?php echo esc_attr( $post['id'] ); ?>"
-									data-target="comments-<?php echo esc_attr( $post['id'] ); ?>"
-								>
-									Visa <?php echo count( $post['comments'] ); ?> kommentarer
-								</button>
-
-								<div id="comments-<?php echo esc_attr( $post['id'] ); ?>" class="iuc-comments-list" hidden>
-									<?php foreach ( $post['comments'] as $comment ) : ?>
-
-										<div class="iuc-comment <?php echo $comment['is_iuc'] ? 'is-iuc-comment' : ''; ?>">
-											<div class="iuc-comment__head">
-												<strong><?php echo esc_html( $comment['author'] ); ?></strong>
-												<span>· <?php echo esc_html( $comment['company'] ); ?></span>
-											</div>
-											<p><?php echo esc_html( $comment['text'] ); ?></p>
-										</div>
-
-									<?php endforeach; ?>
-								</div>
-							</div>
-
-						<?php else : ?>
-
-							<p class="iuc-muted">
-								Inga kommentarer ännu.
-							</p>
-
-						<?php endif; ?>
-					</article>
-				<?php endforeach; ?>
-			</div>
 
 			</section>
-			
-			<!-- Välkomna nya medlemsföretag (Kristines feedback) -->
+
+			<!-- Välkomna nya medlemsföretag -->
 			<section
-				class="iuc-card iuc-card--platina"
+				class="iuc-card iuc-card--syre"
 				id="medlemsforetag"
 				aria-labelledby="heading-medlemsforetag"
-				>
-			
+			>
 				<div class="iuc-card__header">
 					<h2 id="heading-medlemsforetag" class="iuc-standalone-heading">
 						Nya medlemsföretag
 					</h2>
-					<a href="#alla-medlemmar" class="iuc-text-link">Alla medlemsföretag &rarr;</a>
+					<a href="<?php echo esc_url( $data['urls']['members'] ); ?>" class="iuc-text-link">Alla medlemsföretag &rarr;</a>
 				</div>
 				<ul class="iuc-member-list">
 					<?php if ( empty( $data['new_members'] ) ) : ?>
@@ -367,7 +301,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php foreach ( $data['new_members'] as $member ) : ?>
 						<li class="iuc-member-item">
 							<div>
-								<strong><?php echo esc_html( $member['name'] ); ?></strong>
+								<strong>
+									<a href="<?php echo esc_url( $member['url'] ); ?>" class="iuc-company-link">
+										<?php echo esc_html( $member['name'] ); ?>
+									</a>
+								</strong>
 								<?php if ( $member['city'] || $member['industry'] ) : ?><span class="iuc-muted"> · <?php echo esc_html( $member['city'] ); ?><?php echo ( $member['city'] && $member['industry'] ) ? ' (' . esc_html( $member['industry'] ) . ')' : esc_html( $member['industry'] ); ?></span><?php endif; ?>
 							</div>
 							<a href="<?php echo esc_url( $member['url'] ); ?>" class="iuc-text-link">Visa kort &rarr;</a>
@@ -381,7 +319,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				class="iuc-card iuc-card--syre"
 				id="personlig-kontakt"
 				aria-labelledby="heading-personlig-kontakt"
-				>
+			>
 				<h2 id="heading-personlig-kontakt" class="iuc-standalone-heading">
 					Privat kontakt med IUC Syd
 				</h2>
@@ -398,7 +336,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 					<a
 						href="<?php echo esc_url( $data['urls']['contact'] ); ?>"
-						class="iuc-btn iuc-btn--petrol-drivkraft"
+						class="iuc-btn iuc-btn--petrol"
 					>
 						Skicka personligt meddelande till IUC Syd
 					</a>
@@ -420,7 +358,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		iuc_layout_render_footer();
 	}
 	?>
-	
+
 	<!-- MODAL FÖR ATT SKAPA INLÄGG (Lindas feedback om tydlig pop-up & synlighetsinfo) -->
 	<div id="iuc-new-post-modal" class="iuc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
 		<div class="iuc-modal__backdrop" data-close-modal></div>
@@ -471,4 +409,3 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div id="iuc-toast" class="iuc-toast" role="status" aria-live="polite" hidden></div>
 
 </div>
-

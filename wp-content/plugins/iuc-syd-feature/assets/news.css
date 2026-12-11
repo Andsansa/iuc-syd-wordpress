@@ -11,9 +11,11 @@
 
 .iuc-news {
   --iuc-petrol: #036e78;
+  --iuc-petrol-dark: #02525a;
   --iuc-syre: #e4f0f1;
   --iuc-guld: #ddb349;
   --iuc-white: #ffffff;
+  --iuc-drivkraft: #a4ffbb;
   /* --iuc-drivkraft: #a4ffbb; reserved for CTA buttons, e.g. "Boka din plats" */
 
   width: 100%;
@@ -220,7 +222,7 @@ body:has(.iuc-news) .wp-block-post-title {
 }
 
 .iuc-news-day {
-  color: var(--iuc-guld);
+  color: var(--iuc-white);
   font-size: 48px;
   font-weight: 700;
 }
@@ -303,6 +305,31 @@ a.iuc-news-page-link:focus-visible {
 /* Pill buttons. The event plate is petrol, so the button is inverted.
  * Drivkraft is not used here because the date box already uses Guld. */
 .iuc-news-button {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--iuc-drivkraft);
+  border-radius: 999px;
+  background: var(--iuc-drivkraft);
+  color: var(--iuc-petrol-dark);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.iuc-news-button:hover {
+  border-color: var(--iuc-white);
+  background: var(--iuc-white);
+  color: var(--iuc-petrol-dark);
+}
+
+.iuc-news-button-quiet,
+.iuc-news-button-quiet:hover {
+  border-color: var(--iuc-white);
+  background: transparent;
+  color: var(--iuc-white);
+}.iuc-news-button {
   display: inline-block;
   padding: 0.6rem 1.5rem;
   border: 2px solid var(--iuc-white);

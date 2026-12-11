@@ -373,7 +373,7 @@ body.iuc-community-body {
     align-items: start;
     gap: 20px;
     padding: 24px;
-    background-color: var(--iuc-white);
+    background-color: var(--iuc-syre);
     border: 1px solid var(--iuc-border);
     border-radius: var(--iuc-radius);
     transition: border-color 0.15s ease;
@@ -389,7 +389,7 @@ body.iuc-community-body {
     justify-content: center;
     width: 52px;
     height: 52px;
-    background-color: var(--iuc-syre);
+    background-color: var(--iuc-white);
     color: var(--iuc-petrol);
     border-radius: 8px;
 }
@@ -410,7 +410,7 @@ body.iuc-community-body {
 
 .iuc-community__post-type {
     padding: 4px 10px;
-    background-color: var(--iuc-syre);
+    background-color: var(--iuc-white);
     color: var(--iuc-petrol-dark);
     border-radius: 5px;
     font-weight: 600;
@@ -443,7 +443,7 @@ a.iuc-community__post-company {
     margin: 0 0 14px;
     font-size: 18px;
     line-height: 1.65;
-    color: var(--iuc-text);
+    color: var(--iuc-petrol);
     font-weight: 400;
     white-space: pre-line;
 }
@@ -459,7 +459,7 @@ a.iuc-community__post-company {
 
 .iuc-community__topic {
     padding: 4px 12px;
-    background-color: var(--iuc-syre);
+    background-color: var(--iuc-white);
     color: var(--iuc-petrol-dark);
     border-radius: 999px;
     font-size: 13px;
@@ -485,8 +485,8 @@ a.iuc-community__post-company {
 }
 
 .iuc-community__status--resolved {
-    background-color: var(--iuc-syre);
-    color: var(--iuc-petrol-dark);
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
 }
 
 .iuc-community__post-actions {

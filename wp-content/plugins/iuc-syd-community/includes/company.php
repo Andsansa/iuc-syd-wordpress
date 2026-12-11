@@ -49,6 +49,31 @@ function iuc_community_get_current_company_id() {
 
 
 /**
+ * Get the URL of the member companies page.
+ */
+function iuc_community_get_members_page_url() {
+
+    static $members_url = null;
+
+    if ( $members_url !== null ) {
+        return $members_url;
+    }
+
+    $members_url = '';
+
+    if (
+        function_exists( 'iuc_layout_page_id' ) &&
+        function_exists( 'iuc_layout_page_url' )
+    ) {
+        $members_page_id = iuc_layout_page_id( 'iuc_member_companies' );
+        $members_url = iuc_layout_page_url( $members_page_id );
+    }
+
+    return $members_url;
+}
+
+
+/**
  * Get company information for a community post.
  */
 function iuc_community_get_company_data( $company_id ) {
@@ -63,13 +88,24 @@ function iuc_community_get_company_data( $company_id ) {
 
     }
 
+    $company_url = '';
+    $members_url = iuc_community_get_members_page_url();
+
+    if ( $members_url !== '' ) {
+        $company_url = add_query_arg(
+            'foretag',
+            (int) $company_id,
+            $members_url
+        ) . '#iuc-members';
+    }
+
     return array(
 
         'id' => (int) $company_id,
 
         'name' => get_the_title( $company_id ),
 
-        'url' => '',
+        'url' => $company_url,
 
     );
 }

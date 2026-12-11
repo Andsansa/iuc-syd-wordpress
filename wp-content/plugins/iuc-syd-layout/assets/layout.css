@@ -480,3 +480,38 @@ body.admin-bar .iuc-topbar {
     animation: none !important;
   }
 }
+
+/* Länk tillbaka till iucsyd.se i övre utility-raden (mot petrolbakgrund) */
+.iuc-topbar__utility-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.iuc-topbar__external-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border: 1.5px solid #036e78;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #036e78;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.iuc-topbar__external-link:hover,
+.iuc-topbar__external-link:focus-visible {
+    background-color: #036e78;
+    color: #ffffff;
+}
+
+.iuc-topbar__external-link:focus-visible {
+    outline: 3px solid #036e78;
+    outline-offset: 2px;
+}
