@@ -606,7 +606,7 @@ function iuc_news_shortcode( $atts ) {
 			<?php iuc_news_render_card( $detail_post, true ); ?>
 		<?php else : ?>
 			<p class="iuc-news-lead">
-				Det senaste från IUC Syd: nyheter och kommande event i nätverket.
+				Nyheter och kommande event
 			</p>
 
 			<form class="iuc-news-search" role="search" method="get">
