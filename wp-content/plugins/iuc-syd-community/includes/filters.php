@@ -14,6 +14,7 @@ function iuc_community_filter_options() {
         'view' => array(
             'all' => 'Alla inlägg',
             'mine' => 'Mina inlägg',
+            'saved' => 'Sparade inlägg',
         ),
 
         'type' => array(

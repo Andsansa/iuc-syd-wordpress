@@ -173,8 +173,9 @@ function iuc_community_format_post( $activity ) {
 
     // Get company information.
 
-    $company = iuc_community_get_company_data(
-        $company_id
+    $company = iuc_community_get_author_company(
+        $company_id,
+        (int) $activity->user_id
     );
 
 
@@ -203,6 +204,21 @@ function iuc_community_format_post( $activity ) {
     $reply_count = iuc_community_count_replies(
         $comments
     );
+
+    $formatted_comments = iuc_community_format_comments(
+        $comments
+    );
+
+
+    // senaste aktivet.
+
+    $last_activity = $timestamp ? $timestamp : 0;
+
+    foreach ( $formatted_comments as $comment ) {
+        $last_activity = max( $last_activity, $comment['timestamp'] );
+    }
+
+    $author = get_userdata( (int) $activity->user_id );
 
 
     // Return the formatted community post.
@@ -237,7 +253,19 @@ function iuc_community_format_post( $activity ) {
 
         'reply_count' => $reply_count,
 
-        'discussion_url' => '',
+        'comments' => $formatted_comments,
+
+        'author' => $author ? $author->display_name : '',
+
+        'is_iuc' => ! empty( $company['is_iuc'] ),
+
+        'timestamp' => $timestamp ? $timestamp : 0,
+
+        'last_activity' => $last_activity,
+
+        'is_saved' => iuc_community_is_saved( $activity_id ),
+
+        'discussion_url' => iuc_community_post_url( $activity_id ),
 
     );
 }
@@ -298,6 +326,18 @@ function iuc_community_get_posts( $filters = array() ) {
 
     }
 
+    // sparar inlägg user har sparad.
+    $saved_ids = array();
+
+    if ( $filters['view'] === 'saved' ) {
+
+        $saved_ids = iuc_community_get_saved_ids();
+
+        if ( empty( $saved_ids ) ) {
+            return array();
+        }
+
+    }
 
     // Determine chronological order.
 
@@ -316,13 +356,15 @@ function iuc_community_get_posts( $filters = array() ) {
 
         array(
 
+            'in' => $saved_ids ? $saved_ids : false,
+
             'filter' => $activity_filter,
 
             'sort' => $sort,
 
             'page' => 1,
 
-            'per_page' => 20,
+            'per_page' => 100,
 
             'display_comments' => 'threaded',
 
@@ -347,7 +389,10 @@ function iuc_community_get_posts( $filters = array() ) {
                 $activity
             );
 
-            if ( $post !== null ) {
+            if (
+                $post !== null &&
+                iuc_community_post_matches( $post, $filters )
+            ) {
 
                 $posts[] = $post;
 
@@ -357,7 +402,179 @@ function iuc_community_get_posts( $filters = array() ) {
 
     }
 
+    // "Senaste aktivitet"
+
+    if ( $filters['sort'] === 'latest' ) {
+
+        usort(
+            $posts,
+            static function ( $a, $b ) {
+                return $b['last_activity'] <=> $a['last_activity'];
+            }
+        );
+
+    }
+
     return $posts;
+}
+
+/**
+ * Does a post match the search, type and status filters?
+ */
+function iuc_community_post_matches( $post, $filters ) {
+
+    if (
+        ! empty( $filters['type'] ) &&
+        $filters['type'] !== 'all' &&
+        $post['type'] !== $filters['type']
+    ) {
+        return false;
+    }
+
+    if (
+        ! empty( $filters['status'] ) &&
+        $filters['status'] !== 'all' &&
+        $post['status'] !== $filters['status']
+    ) {
+        return false;
+    }
+
+    $search = isset( $filters['search'] )
+        ? trim( (string) $filters['search'] )
+        : '';
+
+    if ( $search === '' ) {
+        return true;
+    }
+
+    $haystack = mb_strtolower(
+        implode(
+            ' ',
+            array_merge(
+                array(
+                    $post['title'],
+                    $post['content'],
+                    $post['company'],
+                    $post['author'],
+                    $post['type_label'],
+                ),
+                $post['topics']
+            )
+        ),
+        'UTF-8'
+    );
+
+    $terms = preg_split(
+        '/\s+/u',
+        mb_strtolower( $search, 'UTF-8' ),
+        -1,
+        PREG_SPLIT_NO_EMPTY
+    );
+
+    foreach ( $terms as $term ) {
+
+        if ( mb_strpos( $haystack, $term ) === false ) {
+            return false;
+        }
+
+    }
+
+    return true;
+}
+
+function iuc_community_format_comments( $comments, $depth = 0 ) {
+
+    $formatted = array();
+
+    if ( ! is_array( $comments ) ) {
+        return $formatted;
+    }
+
+    foreach ( $comments as $comment ) {
+
+        if ( ! empty( $comment->is_spam ) ) {
+            continue;
+        }
+
+        $user_id = (int) $comment->user_id;
+
+        $author = get_userdata( $user_id );
+
+        $company = iuc_community_get_author_company(
+            0,
+            $user_id
+        );
+
+        $timestamp = strtotime(
+            $comment->date_recorded . ' UTC'
+        );
+
+        $formatted[] = array(
+            'id' => (int) $comment->id,
+            'user_id' => $user_id,
+            'author' => $author ? $author->display_name : 'Okänd användare',
+            'company' => ( $company['id'] || ! empty( $company['is_iuc'] ) ) ? $company['name'] : '',
+            'company_url' => $company['url'],
+            'is_iuc' => ! empty( $company['is_iuc'] ),
+            'text' => wp_strip_all_tags( $comment->content ),
+            'date' => $timestamp ? wp_date( 'j M Y H:i', $timestamp ) : '',
+            'timestamp' => $timestamp ? $timestamp : 0,
+            'depth' => $depth,
+        );
+
+        if ( ! empty( $comment->children ) ) {
+
+            $formatted = array_merge(
+                $formatted,
+                iuc_community_format_comments(
+                    $comment->children,
+                    $depth + 1
+                )
+            );
+
+        }
+    }
+
+    return $formatted;
+}
+
+function iuc_community_post_url( $activity_id ) {
+
+    $page_id = function_exists( 'iuc_layout_page_id' )
+        ? iuc_layout_page_id( 'iuc_syd_community' )
+        : 0;
+
+    if ( ! $page_id ) {
+        return '';
+    }
+
+    return get_permalink( $page_id ) . '#iuc-post-' . (int) $activity_id;
+}
+
+function iuc_community_get_saved_ids( $user_id = 0 ) {
+
+    $user_id = $user_id ? (int) $user_id : get_current_user_id();
+
+    if ( ! $user_id ) {
+        return array();
+    }
+
+    $saved = get_user_meta( $user_id, 'iuc_saved_posts', true );
+
+    if ( ! is_array( $saved ) ) {
+        return array();
+    }
+
+    return array_values( array_unique( array_filter( array_map( 'absint', $saved ) ) ) );
+}
+
+function iuc_community_is_saved( $activity_id ) {
+
+    return in_array(
+        (int) $activity_id,
+        iuc_community_get_saved_ids(),
+        true
+    );
 }
 
 /**

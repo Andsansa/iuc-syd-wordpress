@@ -1711,3 +1711,231 @@ body.admin-bar .iuc-community__skip-link {
     }
 
 }
+.iuc-community__post-author {
+    font-weight: 600;
+    color: var(--iuc-text);
+}
+
+.iuc-community__post-card.is-from-iuc {
+    border-left: 5px solid var(--iuc-petrol);
+}
+
+.iuc-community__post-card:target {
+    border-color: var(--iuc-petrol);
+    box-shadow: 0 0 0 3px rgba(3, 110, 120, 0.25);
+}
+
+.iuc-community__post-card {
+    scroll-margin-top: 180px;
+}
+
+.iuc-community__save-form {
+    margin: 0;
+}
+
+.iuc-community__save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 16px;
+    background-color: transparent;
+    color: var(--iuc-petrol-text, var(--iuc-petrol));
+    border: 1px solid var(--iuc-petrol);
+    border-radius: var(--iuc-button-radius);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.iuc-community__save-btn:hover,
+.iuc-community__save-btn.is-saved {
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+}
+
+.iuc-community__replies {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--iuc-border);
+    padding-top: 14px;
+}
+
+.iuc-community__replies > summary {
+    list-style: none;
+    display: inline-flex;
+    margin-top: 0;
+}
+
+.iuc-community__replies > summary::-webkit-details-marker {
+    display: none;
+}
+
+.iuc-community__replies[open] > summary {
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-white);
+}
+
+.iuc-community__replies-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.iuc-community__comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.iuc-community__comment {
+    padding: 12px 16px;
+    background-color: var(--iuc-bg-white, var(--iuc-white));
+    border: 1px solid var(--iuc-border);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.iuc-community__comment.is-nested {
+    margin-left: 28px;
+}
+
+.iuc-community__comment.is-iuc {
+    border-left: 4px solid var(--iuc-petrol);
+}
+
+.iuc-community__comment-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.iuc-community__comment-head a,
+.iuc-community__comment-head span {
+    color: var(--iuc-petrol-text, var(--iuc-petrol));
+    font-weight: 600;
+}
+
+.iuc-community__comment-head a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.iuc-community__comment-head time {
+    color: var(--iuc-muted);
+    font-size: 13px;
+}
+
+.iuc-community__comment p,
+.iuc-community__no-replies {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.iuc-community__no-replies {
+    color: var(--iuc-muted);
+    font-size: 15px;
+}
+
+.iuc-community__comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.iuc-community__comment-form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--iuc-petrol-text, var(--iuc-petrol));
+}
+
+.iuc-community__comment-form textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    background-color: var(--iuc-bg-white, var(--iuc-white));
+    color: var(--iuc-text);
+    border: 1px solid var(--iuc-border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.iuc-community__comment-form textarea:focus-visible {
+    outline: 3px solid var(--iuc-petrol);
+    outline-offset: 2px;
+}
+
+.iuc-community__comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.iuc-community__comment-help {
+    font-size: 13px;
+    color: var(--iuc-muted);
+}
+
+.iuc-community__comment-submit {
+    min-height: 44px;
+    padding: 8px 22px;
+    background-color: var(--iuc-petrol);
+    color: var(--iuc-drivkraft);
+    border: 0;
+    border-radius: var(--iuc-button-radius);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.iuc-community__comment-submit:hover {
+    background-color: var(--iuc-petrol-dark);
+}
+
+.iuc-community__action-notice {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--iuc-bg-syre, var(--iuc-syre));
+    color: var(--iuc-petrol-dark-text, var(--iuc-petrol-dark));
+    border-left: 4px solid var(--iuc-petrol);
+}
+
+.iuc-community__action-notice.is-error {
+    background-color: #fbeaea;
+    color: #8a1f1f;
+    border-left-color: #b3261e;
+}
+
+.iuc-community .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    .iuc-community__comment.is-nested {
+        margin-left: 12px;
+    }
+
+    .iuc-community__comment-submit {
+        width: 100%;
+    }
+}

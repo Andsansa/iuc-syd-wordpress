@@ -2,8 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const topicChips = document.querySelectorAll(".iuc-chip");
   const clearFiltersBtn = document.getElementById("iuc-clear-filters");
   const forumPosts = document.querySelectorAll(".iuc-post-card");
-  const searchInput = document.getElementById("iuc-global-search-input");
-  const searchBtn = document.getElementById("iuc-global-search-btn");
   const toast = document.getElementById("iuc-toast");
 
   function showToast(message) {
@@ -18,15 +16,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. Ämnesfiltrering + Rensa filter (Samirs feedback)
   function applyTopicFilter(selectedTopic) {
     topicChips.forEach((chip) => {
-      chip.classList.toggle(
-        "is-active",
-        chip.dataset.filterTopic === selectedTopic,
-      );
+      const active = chip.dataset.filterTopic === selectedTopic;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
     });
 
     forumPosts.forEach((post) => {
-      const match =
-        selectedTopic === "all" || post.dataset.topic === selectedTopic;
+      const topics = (post.dataset.topics || "").split("|");
+      const match = selectedTopic === "all" || topics.includes(selectedTopic);
       post.style.display = match ? "" : "none";
     });
 
@@ -44,36 +41,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (clearFiltersBtn) {
     clearFiltersBtn.addEventListener("click", () => {
       applyTopicFilter("all");
-      if (searchInput) searchInput.value = "";
       showToast("Alla filter har rensats.");
     });
   }
 
-  // 2. Global snabbsök på startsidan (Kosovars feedback)
-  function handleSearch() {
-    const term = (searchInput?.value || "").trim().toLowerCase();
-    if (!term) {
-      applyTopicFilter("all");
-      return;
-    }
-
-    let hits = 0;
-    forumPosts.forEach((post) => {
-      const visible = post.textContent.toLowerCase().includes(term);
-      post.style.display = visible ? "" : "none";
-      if (visible) hits++;
-    });
-
-    if (clearFiltersBtn) clearFiltersBtn.hidden = false;
-    showToast(`Visar ${hits} träffar för "${term}".`);
-  }
-
-  if (searchBtn) searchBtn.addEventListener("click", handleSearch);
-  if (searchInput) {
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleSearch();
-    });
-  }
+  // 2. Snabbsöket i hero-sektionen skickas till Nätverk & Forum (vanligt formulär).
 
   // 3. Hopfällbara kommentarer som standard
   document.querySelectorAll(".iuc-toggle-comments").forEach((btn) => {
@@ -88,146 +60,4 @@ document.addEventListener("DOMContentLoaded", () => {
         : btn.textContent.replace("Visa", "Dölj");
     });
   });
-
-  // 4. Tillgänglig modal för att skapa nytt inlägg
-
-  const modal = document.getElementById("iuc-new-post-modal");
-
-  let previousFocus = null;
-
-  function openModal(trigger) {
-    if (!modal) return;
-
-    previousFocus = trigger;
-
-    modal.hidden = false;
-
-    const firstField = document.getElementById("iuc-post-type");
-
-    if (firstField) {
-      firstField.focus();
-    }
-  }
-
-  function closeModal() {
-    if (!modal) return;
-
-    modal.hidden = true;
-
-    if (previousFocus && previousFocus.isConnected) {
-      previousFocus.focus();
-    }
-
-    previousFocus = null;
-  }
-
-  // Öppna modalen
-
-  document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      openModal(trigger);
-    });
-  });
-
-  // Stäng modalen
-
-  document.querySelectorAll("[data-close-modal]").forEach((closer) => {
-    closer.addEventListener("click", () => {
-      closeModal();
-    });
-  });
-
-  // Tangentbordsnavigering i modalen
-
-  document.addEventListener("keydown", (event) => {
-    if (!modal || modal.hidden) return;
-
-    // Stäng modalen med Escape
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-
-      closeModal();
-
-      return;
-    }
-
-    // Behåll fokus inuti modalen
-
-    if (event.key === "Tab") {
-      const focusableElements = Array.from(
-        modal.querySelectorAll(
-          "button, a[href], input, select, textarea, [tabindex]",
-        ),
-      ).filter((element) => {
-        return (
-          !element.disabled &&
-          element.tabIndex >= 0 &&
-          element.getClientRects().length > 0
-        );
-      });
-
-      if (focusableElements.length === 0) return;
-
-      const firstElement = focusableElements[0];
-
-      const lastElement = focusableElements[focusableElements.length - 1];
-
-      if (!modal.contains(document.activeElement)) {
-        event.preventDefault();
-        firstElement.focus();
-      } else if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    }
-  });
-
-  // 5. Förhandsvisning vid publicering av nytt inlägg i skalet
-  const newPostForm = document.getElementById("iuc-new-post-form");
-  const forumFeed = document.getElementById("iuc-forum-feed");
-
-  if (newPostForm && forumFeed) {
-    newPostForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const postType = document.getElementById("iuc-post-type").value;
-      const topic = document.getElementById("iuc-post-topic").value;
-      const content = document.getElementById("iuc-post-content").value.trim();
-
-      if (!content) return;
-
-      const article = document.createElement("article");
-      article.className = "iuc-post-card";
-      article.dataset.topic = topic;
-      article.innerHTML = `
-				<header class="iuc-post-card__header">
-					<div class="iuc-post-author">
-						<span class="iuc-avatar iuc-avatar--petrol">DU</span>
-						<div>
-							<strong>Ditt företag</strong>
-							<a href="#mitt-foretag" class="iuc-company-link">Höglunds Verkstad AB</a>
-						</div>
-					</div>
-					<span class="iuc-post-time">Just nu</span>
-				</header>
-				<div class="iuc-post-tags">
-					<span class="iuc-tag iuc-tag--type"></span>
-					<span class="iuc-tag iuc-tag--topic"></span>
-				</div>
-				<p class="iuc-post-card__body"></p>
-			`;
-      article.querySelector(".iuc-tag--type").textContent = postType;
-      article.querySelector(".iuc-tag--topic").textContent = topic;
-      article.querySelector(".iuc-post-card__body").textContent = content;
-
-      forumFeed.prepend(article);
-      applyFilters();
-      newPostForm.reset();
-      closeModal();
-      showToast("Ditt inlägg har publicerats i Nätverk & Forum!");
-    });
-  }
 });

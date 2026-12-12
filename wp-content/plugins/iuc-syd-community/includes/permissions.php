@@ -229,6 +229,11 @@ function iuc_community_check_publish_permission() {
 
     $company_id = iuc_community_get_current_company_id();
 
+    // IUC Syd's staff publish as IUC Syd and need no member company.
+    if ( ! $company_id && current_user_can( 'manage_options' ) ) {
+        return 0;
+    }
+
     if ( ! $company_id ) {
 
         return new WP_Error(
@@ -251,4 +256,19 @@ function iuc_community_can_publish() {
         iuc_community_check_publish_permission()
     );
 
+}
+
+/**
+* Är publicering aktiverad? 
+*
+* Aktiverad som standard. För att inaktivera den, till exempel på en testkopia av webbplatsen,
+* lägg till define( 'IUC_COMMUNITY_TEST_PUBLISH', false ); i wp-config.php. 
+*/
+function iuc_community_publishing_enabled() {
+
+    if ( defined( 'IUC_COMMUNITY_TEST_PUBLISH' ) ) {
+        return IUC_COMMUNITY_TEST_PUBLISH === true;
+    }
+
+    return (bool) apply_filters( 'iuc_community_publishing_enabled', true );
 }

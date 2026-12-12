@@ -58,8 +58,11 @@ function iuc_startsida_enqueue_assets() {
 		return;
 	}
 
-	wp_enqueue_style( 'iuc-startsida-style', IUC_STARTSIDA_URL . 'assets/startsida/startsida.css', array(), '1.1.0' );
-	wp_enqueue_script( 'iuc-startsida-script', IUC_STARTSIDA_URL . 'assets/startsida/startsida.js', array(), '1.1.0', true );
+	$css = IUC_STARTSIDA_PATH . 'assets/startsida/startsida.css';
+	$js  = IUC_STARTSIDA_PATH . 'assets/startsida/startsida.js';
+
+	wp_enqueue_style( 'iuc-startsida-style', IUC_STARTSIDA_URL . 'assets/startsida/startsida.css', array(), file_exists( $css ) ? (string) filemtime( $css ) : '1.2.0' );
+	wp_enqueue_script( 'iuc-startsida-script', IUC_STARTSIDA_URL . 'assets/startsida/startsida.js', array(), file_exists( $js ) ? (string) filemtime( $js ) : '1.2.0', true );
 	wp_localize_script(
 		'iuc-startsida-script',
 		'iucPortalData',
@@ -225,13 +228,21 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 			$company_url = add_query_arg( 'foretag', $company->ID, $members_url ) . '#iuc-members';
 		}
 
+		$name = get_the_title( $company );
+
 		$new_members[] = array(
-			'name'     => get_the_title( $company ),
-			'city'     => (string) get_post_meta( $company->ID, 'iuc_city', true ),
+			'name'     => $name,
+			'initials' => function_exists( 'iuc_mem_initials' ) ? iuc_mem_initials( $name ) : mb_strtoupper( mb_substr( $name, 0, 1 ) ),
+			'city'     => (string) ( get_post_meta( $company->ID, 'iuc_kommun', true ) ?: get_post_meta( $company->ID, 'iuc_city', true ) ),
 			'industry' => (string) get_post_meta( $company->ID, 'iuc_industry', true ),
 			'url'      => $company_url,
 		);
 	}
+
+	// Nätverk & Forum.
+	$forum_posts = iuc_startsida_forum_posts( 4 );
+	$network_url = function_exists( 'iuc_layout_page_id' ) ? iuc_layout_page_url( iuc_layout_page_id( 'iuc_syd_community' ) ) : '';
+	$can_publish = function_exists( 'iuc_community_can_publish' ) && iuc_community_can_publish();
 
 	return array(
 		'user_name'    => $user_name,
@@ -242,68 +253,68 @@ $default_image = IUC_STARTSIDA_URL . 'assets/images/featured-industri.png';
 			'my_company' => $profile_url,
 			'contact'    => iuc_startsida_page_url( 'contact' ),
 			'members'    => $members_url,
+			'network'    => $network_url,
+			'new_post'   => $network_url ? add_query_arg( 'iuc_create', '1', $network_url ) : '',
 		),
-		'amnen'        => array( 'Automation', 'Artificiell intelligens', 'Cybersäkerhet', 'Effektivisering', 'Hållbarhet', 'Kompetensutveckling' ),
+		'amnen'        => iuc_startsida_forum_topics( $forum_posts ),
 		'featured_iuc' => $featured,
 		'news_items'   => $news_items,
 		'events'       => $events,
 		'new_members'  => $new_members,
-		'forum_posts'  => iuc_startsida_forum_posts(),
+		'forum_posts'  => $forum_posts,
+		'can_publish'  => $can_publish,
 	);
 }
 
 /**
- * Forum column. Prototype content until the community (BuddyPress) is connected.
- */
-function iuc_startsida_forum_posts() {
-	return array(
-		array(
-			'id'           => 101,
-			'initials'     => 'ES',
-			'author'       => 'Erik Sandberg',
-			'company'      => 'Nordisk Plåtteknik AB',
-			'company_url'  => '#',
-			'time'         => '2 tim sedan',
-			'post_type'    => 'Fråga till nätverket',
-			'topic'        => 'Automation',
-			'is_iuc_reply' => true,
-			'body'         => 'Någon som har erfarenhet av att koppla ihop ERP-systemet med en robotcell? Vi funderar på hur vi hanterar orderdata på ett säkert sätt.',
-			'comments'     => array(
-				array(
-					'author'  => 'Maria Bergström',
-					'company' => 'Ystad Pumpteknik AB',
-					'is_iuc'  => false,
-					'text'    => 'Vi gjorde det i våras. Det som tog mest tid var att bestämma vilket system som äger orderdatan.',
-				),
-				array(
-					'author'  => 'IUC Syd',
-					'company' => 'Rådgivare IUC Syd',
-					'is_iuc'  => true,
-					'text'    => 'Vi kan koppla ihop er med fler medlemsföretag som jobbat med detta. Hör av er om ni vill boka ett kort avstämningsmöte.',
-				),
-			),
+* De senaste inläggen från Nätverk & Forum (pluginet iuc-syd-community), i ordningen ”Senaste aktivitet”. Tomt när communityn inte är tillgänglig. 
+*/
+function iuc_startsida_forum_posts( $limit = 4 ) {
+	if ( ! function_exists( 'iuc_community_get_posts' ) ) {
+		return array();
+	}
+
+	$posts = array_slice(
+		iuc_community_get_posts(
+			array(
+				'view' => 'all',
+				'sort' => 'latest',
+			)
 		),
-		array(
-			'id'           => 102,
-			'initials'     => 'MB',
-			'author'       => 'Maria Bergström',
-			'company'      => 'Ystad Pumpteknik AB',
-			'company_url'  => '#',
-			'time'         => '3 dagar sedan',
-			'post_type'    => 'Söker samarbete',
-			'topic'        => 'Cybersäkerhet',
-			'is_iuc_reply' => false,
-			'body'         => 'Vi vill gå igenom vår cybersäkerhet inför skärpta kundkrav (NIS2). Finns det fler företag i Skåne som står inför samma sak och vill utbyta erfarenheter?',
-			'comments'     => array(
-				array(
-					'author'  => 'Johan Nilsson',
-					'company' => 'Trelleborg Verktyg AB',
-					'is_iuc'  => false,
-					'text'    => 'Vi håller precis på med en kartläggning och deltar gärna i ett gemensamt erfarenhetsutbyte.',
-				),
-			),
-		),
+		0,
+		$limit
 	);
+
+	foreach ( $posts as &$post ) {
+		$name = $post['author'] !== '' ? $post['author'] : $post['company'];
+		$initials = '';
+
+		foreach ( array_slice( preg_split( '/\s+/u', trim( $name ), -1, PREG_SPLIT_NO_EMPTY ), 0, 2 ) as $part ) {
+			$initials .= mb_strtoupper( mb_substr( $part, 0, 1 ) );
+		}
+
+		$post['initials'] = $initials;
+		$post['comments'] = array_slice( $post['comments'], -2 );
+	}
+	unset( $post );
+
+	return $posts;
+}
+
+function iuc_startsida_forum_topics( $posts ) {
+	$topics = array();
+
+	foreach ( $posts as $post ) {
+		foreach ( $post['topics'] as $topic ) {
+			$key = mb_strtolower( $topic );
+
+			if ( ! isset( $topics[ $key ] ) ) {
+				$topics[ $key ] = $topic;
+			}
+		}
+	}
+
+	return array_values( $topics );
 }
 
 function iuc_startsida_render_shortcode() {

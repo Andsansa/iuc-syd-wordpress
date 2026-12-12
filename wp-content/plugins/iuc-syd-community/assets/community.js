@@ -33,6 +33,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    // Öppnar dialog direkt när man kommer Skriv inlägg på start page.
+    try {
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("iuc_create") === "1" && !openButton.disabled) {
+
+            dialog.showModal();
+
+            params.delete("iuc_create");
+
+            const query = params.toString();
+
+            window.history.replaceState(
+                null,
+                "",
+                window.location.pathname + (query ? "?" + query : "") + window.location.hash
+            );
+
+        }
+
+    } catch (urlError) {}
+
     // Close the dialog.
 
     for (let i = 0; i < closeButtons.length; i++) {

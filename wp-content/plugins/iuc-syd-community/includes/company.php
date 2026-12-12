@@ -109,3 +109,36 @@ function iuc_community_get_company_data( $company_id ) {
 
     );
 }
+
+/**
+ * Company shown for a post or comment by this user.
+ */
+function iuc_community_get_author_company( $company_id, $user_id ) {
+
+    $company_id = absint( $company_id );
+
+    if ( ! $company_id && $user_id ) {
+        $company_id = (int) get_user_meta( $user_id, 'iuc_company_id', true );
+    }
+
+    if ( iuc_community_is_valid_company( $company_id ) ) {
+        $company = iuc_community_get_company_data( $company_id );
+        $company['is_iuc'] = false;
+
+        return $company;
+    }
+
+    if ( $user_id && user_can( $user_id, 'manage_options' ) ) {
+        return array(
+            'id'     => 0,
+            'name'   => 'IUC Syd',
+            'url'    => '',
+            'is_iuc' => true,
+        );
+    }
+
+    $company = iuc_community_get_company_data( 0 );
+    $company['is_iuc'] = false;
+
+    return $company;
+}

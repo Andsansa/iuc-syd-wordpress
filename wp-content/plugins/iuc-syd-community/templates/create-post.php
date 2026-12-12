@@ -8,8 +8,9 @@ if ( ! $can_publish ) {
     return;
 }
 
-$publishing_company = iuc_community_get_company_data(
-    $publish_permission
+$publishing_company = iuc_community_get_author_company(
+    $publish_permission,
+    get_current_user_id()
 );
 
 $post_types = array(
@@ -41,9 +42,7 @@ $post_types = array(
 
 );
 
-$test_publish_enabled =
-    defined( 'IUC_COMMUNITY_TEST_PUBLISH' ) &&
-    IUC_COMMUNITY_TEST_PUBLISH === true;
+$test_publish_enabled = iuc_community_publishing_enabled();
 
 $return_url = add_query_arg(
     array(

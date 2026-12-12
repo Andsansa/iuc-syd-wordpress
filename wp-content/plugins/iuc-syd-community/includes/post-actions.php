@@ -335,23 +335,18 @@ function iuc_community_handle_create_post() {
         (int) $publish_permission;
 
 
-   // Temporary protection during local development.
-
-    if (
-        ! defined( 'IUC_COMMUNITY_TEST_PUBLISH' ) ||
-        IUC_COMMUNITY_TEST_PUBLISH !== true
-    ) {
+    // Publicering kan stängas av i wp-config.php.
+    if ( ! iuc_community_publishing_enabled() ) {
 
         wp_send_json_error(
             array(
                 'message' =>
-                    'Publicering är ännu inte aktiverad.',
+                    'Publicering är inte aktiverad på den här webbplatsen.',
             ),
             403
         );
 
     }
-
 
     // Store the validated community post.
 
@@ -400,3 +395,185 @@ add_action(
     'iuc_community_handle_create_post'
 );
 
+/**
+ * Vart medlemmen ska skickas efter ett svar eller en sparning: tillbaka till sidan de kom ifrån, vid det inlägg de agerade på.
+ */
+function iuc_community_action_redirect( $activity_id, $notice = '' ) {
+
+    $fallback = iuc_community_post_url( $activity_id );
+
+    $url = wp_get_referer();
+
+    if ( ! $url ) {
+        $url = $fallback ? $fallback : home_url( '/' );
+    }
+
+    $url = strtok( $url, '#' );
+
+    $url = remove_query_arg( array( 'iuc_notice', 'iuc_open' ), $url );
+
+    if ( $notice !== '' ) {
+        $url = add_query_arg( 'iuc_notice', $notice, $url );
+    }
+
+    if ( strpos( $notice, 'comment' ) === 0 ) {
+        $url = add_query_arg( 'iuc_open', (int) $activity_id, $url );
+    }
+
+    wp_safe_redirect( $url . '#iuc-post-' . (int) $activity_id );
+    exit;
+}
+
+/**
+ * Hämta ett community-inlägg annars null om det inte finns.
+ */
+function iuc_community_get_post_activity( $activity_id ) {
+
+    $activity_id = absint( $activity_id );
+
+    if ( ! $activity_id || ! function_exists( 'bp_activity_get_specific' ) ) {
+        return null;
+    }
+
+    $result = bp_activity_get_specific(
+        array(
+            'activity_ids' => array( $activity_id ),
+            'show_hidden' => true,
+            'spam' => 'ham_only',
+            'display_comments' => false,
+        )
+    );
+
+    if ( empty( $result['activities'][0] ) ) {
+        return null;
+    }
+
+    $activity = $result['activities'][0];
+
+    if (
+        $activity->component !== 'activity' ||
+        $activity->type !== 'iuc_community_post'
+    ) {
+        return null;
+    }
+
+    return $activity;
+}
+
+/**
+ * replik till post.
+ */
+function iuc_community_handle_add_comment() {
+
+    nocache_headers();
+
+    if ( ! is_user_logged_in() ) {
+        auth_redirect();
+    }
+
+    $activity_id = isset( $_POST['iuc_activity_id'] ) ? absint( $_POST['iuc_activity_id'] ) : 0;
+
+    if (
+        ! isset( $_POST['iuc_comment_nonce'] ) ||
+        ! wp_verify_nonce(
+            sanitize_text_field( wp_unslash( $_POST['iuc_comment_nonce'] ) ),
+            'iuc_community_comment_' . $activity_id
+        )
+    ) {
+        iuc_community_action_redirect( $activity_id, 'comment_failed' );
+    }
+
+    if ( ! iuc_community_can_access() || ! iuc_community_get_post_activity( $activity_id ) ) {
+        iuc_community_action_redirect( $activity_id, 'comment_failed' );
+    }
+
+    $content = isset( $_POST['iuc_comment'] ) && is_string( $_POST['iuc_comment'] )
+        ? trim( sanitize_textarea_field( wp_unslash( $_POST['iuc_comment'] ) ) )
+        : '';
+
+    if ( $content === '' || mb_strlen( $content, 'UTF-8' ) > 3000 ) {
+        iuc_community_action_redirect( $activity_id, 'comment_empty' );
+    }
+
+    $comment_id = bp_activity_new_comment(
+        array(
+            'activity_id' => $activity_id,
+            'parent_id' => $activity_id,
+            'content' => $content,
+            'user_id' => get_current_user_id(),
+            'skip_notification' => false,
+        )
+    );
+
+    if ( ! $comment_id ) {
+        iuc_community_action_redirect( $activity_id, 'comment_failed' );
+    }
+
+    iuc_community_action_redirect( $activity_id, 'comment_added' );
+}
+
+add_action(
+    'admin_post_iuc_community_add_comment',
+    'iuc_community_handle_add_comment'
+);
+
+/**
+ * Sparr ett inlägg, eller ta bort det från de sparade inläggen.
+ */
+function iuc_community_handle_toggle_save() {
+
+    nocache_headers();
+
+    if ( ! is_user_logged_in() ) {
+        auth_redirect();
+    }
+
+    $activity_id = isset( $_POST['iuc_activity_id'] ) ? absint( $_POST['iuc_activity_id'] ) : 0;
+
+    if (
+        ! isset( $_POST['iuc_save_nonce'] ) ||
+        ! wp_verify_nonce(
+            sanitize_text_field( wp_unslash( $_POST['iuc_save_nonce'] ) ),
+            'iuc_community_save_' . $activity_id
+        ) ||
+        ! iuc_community_can_access() ||
+        ! iuc_community_get_post_activity( $activity_id )
+    ) {
+        iuc_community_action_redirect( $activity_id );
+    }
+
+    $saved = iuc_community_get_saved_ids();
+
+    if ( in_array( $activity_id, $saved, true ) ) {
+        $saved  = array_values( array_diff( $saved, array( $activity_id ) ) );
+        $notice = 'unsaved';
+    } else {
+        array_unshift( $saved, $activity_id );
+        $saved  = array_slice( $saved, 0, 200 );
+        $notice = 'saved';
+    }
+
+    update_user_meta( get_current_user_id(), 'iuc_saved_posts', $saved );
+
+    iuc_community_action_redirect( $activity_id, $notice );
+}
+
+add_action(
+    'admin_post_iuc_community_toggle_save',
+    'iuc_community_handle_toggle_save'
+);
+
+function iuc_community_action_notice() {
+
+    $messages = array(
+        'comment_added'  => array( 'success', 'Ditt svar har publicerats.' ),
+        'comment_empty'  => array( 'error', 'Skriv ett svar innan du skickar (högst 3000 tecken).' ),
+        'comment_failed' => array( 'error', 'Svaret kunde inte sparas. Ladda om sidan och försök igen.' ),
+        'saved'          => array( 'success', 'Inlägget har sparats. Du hittar det under Sparade inlägg.' ),
+        'unsaved'        => array( 'success', 'Inlägget har tagits bort från Sparade inlägg.' ),
+    );
+
+    $key = iuc_community_get_parameter( 'iuc_notice' );
+
+    return isset( $messages[ $key ] ) ? $messages[ $key ] : null;
+}
