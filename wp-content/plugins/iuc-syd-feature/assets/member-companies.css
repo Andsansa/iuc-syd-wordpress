@@ -12,11 +12,17 @@
   --iuc-mint: #8cf0b4;
   --iuc-white: #ffffff;
 
+  /* ÄNDRAT: bredden styrs av klassen alignwide (som Nyheter & event), inte av CSS-tricks. */
   width: 100%;
   margin-bottom: 4rem;
   scroll-margin-top: 2rem;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--iuc-petrol);
+}
+
+/* ÄNDRAT: låt sidtiteln linjera med den breda listan (blocktema), som på Nyheter & event. */
+body:has(.iuc-members) .wp-block-post-title {
+  max-width: var(--wp--style--global--wide-size, 1340px);
 }
 
 .iuc-members *,
@@ -192,7 +198,8 @@
 
 .iuc-members-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  /* ÄNDRAT: smalare minsta kortbredd (var 18rem) ger fler kort per rad. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -535,5 +542,56 @@ a.iuc-members-page-link:focus-visible {
 
   .iuc-members-facts dd {
     padding-top: 0.1rem;
+  }
+}
+
+/* ÄNDRAT (NYTT): Oändlig scroll ------------------------------------------ */
+
+.iuc-members-more {
+  display: flex;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 2rem;
+}
+
+.iuc-members-more [hidden] {
+  display: none;
+}
+
+/* Laddningsindikator */
+.iuc-members-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--iuc-syre);
+  border-top-color: var(--iuc-petrol);
+  border-radius: 50%;
+  animation: iuc-members-spin 0.8s linear infinite;
+}
+
+@keyframes iuc-members-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Nya kort tonas in. "backwards" så att hover-effekten fungerar efteråt. */
+.iuc-members-card.is-new {
+  animation: iuc-members-in 0.35s ease backwards;
+}
+
+@keyframes iuc-members-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iuc-members-spinner {
+    animation-duration: 2s;
+  }
+
+  .iuc-members-card.is-new {
+    animation: none;
   }
 }

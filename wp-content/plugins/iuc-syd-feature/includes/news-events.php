@@ -451,6 +451,138 @@ function iuc_news_render_card( $item, $detail = false ) {
 	<?php
 }
 
+/* ---------------------------------------------------------------------
+ * ÄNDRAT (NYTT): meddelande efter anmälan eller avanmälan
+ * ------------------------------------------------------------------ */
+
+/**
+ * ÄNDRAT (NYTT): Länk till sidan Mitt företag (sidan med [iuc_my_company]).
+ */
+function iuc_news_my_company_url() {
+	$page_id = (int) get_option( 'iuc_my_company_page_id' );
+
+	if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
+		global $wpdb;
+		$page_id = (int) $wpdb->get_var(
+			"SELECT ID FROM {$wpdb->posts}
+			 WHERE post_type = 'page' AND post_status = 'publish'
+			 AND post_content LIKE '%[iuc_my_company%'
+			 ORDER BY ID ASC LIMIT 1"
+		);
+		update_option( 'iuc_my_company_page_id', $page_id, false );
+	}
+
+	return $page_id ? get_permalink( $page_id ) . '#mf-participation-title' : '';
+}
+
+/**
+ * ÄNDRAT (NYTT): Skriver ut meddelandet efter en anmälan. Texten kommer från
+ * iuc_signup_render_notice() som förut, men visas som ett meddelande som
+ * försvinner av sig självt (ingen bekräftelse behövs). Utan
+ * JavaScript syns meddelandet som vanlig text i sidan, precis som tidigare.
+ */
+function iuc_news_render_signup_notice() {
+	ob_start();
+	iuc_signup_render_notice();
+	$html = trim( ob_get_clean() );
+
+	if ( '' === $html ) {
+		return;
+	}
+
+	$is_error = false !== stripos( $html, 'role="alert"' ) || false !== stripos( $html, 'error' );
+
+	// Skriptet laddas bara när det finns ett meddelande att visa.
+	wp_register_script( 'iuc-syd-news-popup', false, array(), '1.0.0', true );
+	wp_enqueue_script( 'iuc-syd-news-popup' );
+	wp_add_inline_script(
+		'iuc-syd-news-popup',
+		<<<'JS'
+(function () {
+  var wrap = document.querySelector("[data-iuc-popup]");
+  if (!wrap) return;
+
+  var isError = wrap.getAttribute("data-iuc-popup") === "error";
+  var message = (wrap.textContent || "").replace(/\s+/g, " ").trim();
+  var url = wrap.getAttribute("data-company-url") || "";
+  if (!message) return;
+
+  // Rubrik: avanmälan, anmälan eller fel.
+  var title;
+  if (isError) {
+    title = "Något gick fel";
+  } else if (/avanm|avbok|avregistr/i.test(message)) {
+    title = "Du har avanmält dig";
+  } else {
+    title = "Du är anmäld";
+  }
+
+  var toast = document.createElement("div");
+  toast.className = "iuc-news-toast" + (isError ? " is-error" : "");
+  toast.setAttribute("role", isError ? "alert" : "status");
+
+  var body = document.createElement("div");
+  body.className = "iuc-news-toast__body";
+
+  var strong = document.createElement("strong");
+  strong.textContent = title;
+  body.appendChild(strong);
+
+  // Visa meddelandets egen text om den säger något mer än rubriken.
+  var norm = function (t) { return t.toLowerCase().replace(/[^a-zåäö0-9 ]/g, "").trim(); };
+  if (norm(message) !== norm(title)) {
+    var detail = document.createElement("span");
+    detail.textContent = message;
+    body.appendChild(detail);
+  }
+
+  if (!isError && url && title === "Du är anmäld") {
+    var link = document.createElement("a");
+    link.href = url;
+    link.textContent = "Se mina anmälningar";
+    body.appendChild(link);
+  }
+
+  var close = document.createElement("button");
+  close.type = "button";
+  close.className = "iuc-news-toast__close";
+  close.setAttribute("aria-label", "Stäng meddelandet");
+  close.textContent = "×";
+
+  toast.appendChild(body);
+  toast.appendChild(close);
+  document.body.appendChild(toast);
+
+  // Meddelandet visas här i stället för i sidan.
+  wrap.hidden = true;
+
+  var timer;
+  function hide() {
+    clearTimeout(timer);
+    toast.classList.add("is-leaving");
+    setTimeout(function () { toast.remove(); }, 250);
+  }
+
+  close.addEventListener("click", hide);
+  toast.addEventListener("mouseenter", function () { clearTimeout(timer); });
+  toast.addEventListener("mouseleave", function () { timer = setTimeout(hide, 3000); });
+
+  // Försvinner av sig själv.
+  timer = setTimeout(hide, isError ? 9000 : 6000);
+})();
+JS
+	);
+	?>
+	<div
+		class="iuc-news-signup-notice"
+		data-iuc-popup="<?php echo $is_error ? 'error' : 'ok'; ?>"
+		data-company-url="<?php echo esc_url( iuc_news_my_company_url() ); ?>"
+	>
+		<?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- redan escaped av iuc_signup_render_notice(). ?>
+	</div>
+	<?php
+}
+
 /**
  * Display news and events a few at a time, with paging and a filter.
  *
@@ -597,7 +729,7 @@ function iuc_news_shortcode( $atts ) {
 	?>
 
 	<section id="iuc-news" class="iuc-news alignwide" aria-label="Nyheter och event">
-		<?php iuc_signup_render_notice(); ?>
+		<?php iuc_news_render_signup_notice(); /* ÄNDRAT: meddelandet visas som ett kort meddelande. */ ?>
 
 		<?php if ( $detail_post ) : ?>
 			<p class="iuc-news-back">

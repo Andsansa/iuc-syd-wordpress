@@ -36,8 +36,14 @@
 }
 
 .mf-container {
-  max-width: 1200px;
+  /* ÄNDRAT: ingen egen maxbredd. Bredden styrs av alignwide, som Nyheter & event. */
+  max-width: none;
   margin: 0 auto;
+}
+
+/* ÄNDRAT (NYTT): låt sidtiteln linjera med den breda sidan (blocktema). */
+body:has(.mf-page.alignwide) .wp-block-post-title {
+  max-width: var(--wp--style--global--wide-size, 1340px);
 }
 
 /* Sidhuvud */
@@ -92,7 +98,14 @@
 }
 
 .mf-preview {
-  max-width: 760px;
+  /* ÄNDRAT: tar hela bredden, två kolumner på stora skärmar (som Mitt företag). */
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .mf-preview {
+    grid-template-columns: 3fr 2fr;
+  }
 }
 
 /* Kort: Syre-platta med petrol rubrik */
@@ -278,6 +291,17 @@
   color: var(--mf-petrol-dark);
 }
 
+/* ÄNDRAT (NYTT): eventtitel i "Deltar i och anmäld till": samma storlek som titeln, petrol länk */
+.mf-row-name .mf-row-link {
+  color: var(--mf-petrol);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.mf-row-name .mf-row-link:hover {
+  color: var(--mf-petrol-dark);
+}
+
 .mf-row-actions {
   display: flex;
   flex-wrap: wrap;
@@ -377,7 +401,9 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .mf-button {
@@ -441,7 +467,6 @@
   white-space: nowrap;
   border: 0;
 }
-
 
 /* Skapa företag: formulär och väntemeddelande */
 
@@ -560,4 +585,15 @@
     width: 100%;
     padding-left: 3.4rem;
   }
+}
+/* ÄNDRAT (NYTT): redigera företagsuppgifter ------------------------------ */
+
+.mf-company-actions {
+  margin: 0 0 1.25rem;
+}
+
+.mf-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }

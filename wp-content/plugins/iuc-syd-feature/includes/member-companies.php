@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ------------------------------------------------------------------ */
 
 /**
- * ID för alla godkända företag, i namnordning.
+ * ID för alla godkända företag, nyaste först.
  */
 function iuc_mem_company_ids() {
 	$ids = get_posts(
@@ -29,8 +29,11 @@ function iuc_mem_company_ids() {
 			'post_type'      => 'iuc_company',
 			'post_status'    => 'publish',
 			'posts_per_page' => 1000,
-			'orderby'        => 'title',
-			'order'          => 'ASC',
+			// ÄNDRAT: nyaste företaget först (tidigare namnordning).
+			'orderby'        => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 		)
@@ -131,7 +134,7 @@ function iuc_mem_render_detail( $company ) {
 
 	ob_start();
 	?>
-	<section id="iuc-members" class="mf-page" aria-label="<?php echo esc_attr( $company->post_title ); ?>">
+	<section id="iuc-members" class="mf-page alignwide" aria-label="<?php echo esc_attr( $company->post_title ); ?>">
 		<div class="mf-container">
 			<header class="mf-page-header">
 				<div>
@@ -176,6 +179,85 @@ function iuc_member_companies_shortcode( $atts ) {
 		IUC_PORTAL_FEATURES_URL . 'assets/member-companies.css',
 		array(),
 		file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0'
+	);
+
+	// ÄNDRAT: laddar fler företag automatiskt när medlemmen scrollar. Skriptet är
+	// inbäddat här, så ingen separat JS-fil behöver laddas upp.
+	wp_register_script( 'iuc-syd-members-scroll', false, array(), '1.1.0', true );
+	wp_enqueue_script( 'iuc-syd-members-scroll' );
+	wp_add_inline_script(
+		'iuc-syd-members-scroll',
+		<<<'JS'
+(function () {
+  var root = document.getElementById("iuc-members");
+  var list = root && root.querySelector(".iuc-members-grid");
+  if (!list || !("IntersectionObserver" in window)) return;
+
+  var next = list.getAttribute("data-next");
+  if (!next) return;
+
+  var loading = false;
+
+  var sentinel = document.createElement("div");
+  sentinel.className = "iuc-members-more";
+  sentinel.innerHTML = '<span class="iuc-members-spinner" hidden></span>';
+  list.after(sentinel);
+  var spinner = sentinel.querySelector(".iuc-members-spinner");
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) loadMore();
+    },
+    { rootMargin: "600px 0px" }
+  );
+
+  function recheck() {
+    observer.unobserve(sentinel);
+    observer.observe(sentinel);
+  }
+
+  function loadMore() {
+    if (loading || !next) return;
+    loading = true;
+    spinner.hidden = false;
+
+    fetch(next, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var newList = doc.querySelector("#iuc-members .iuc-members-grid");
+        if (!newList) throw new Error("no list");
+
+        Array.prototype.slice.call(newList.children).forEach(function (card, i) {
+          card.classList.add("is-new");
+          card.style.animationDelay = i * 60 + "ms";
+          list.appendChild(card);
+        });
+
+        next = newList.getAttribute("data-next");
+        spinner.hidden = true;
+        loading = false;
+
+        if (next) {
+          recheck();
+        } else {
+          observer.disconnect();
+          sentinel.remove();
+        }
+      })
+      .catch(function () {
+        spinner.hidden = true;
+        loading = false;
+        setTimeout(recheck, 3000);
+      });
+  }
+
+  observer.observe(sentinel);
+})();
+JS
 	);
 
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only search, filter and paging.
@@ -273,7 +355,7 @@ function iuc_member_companies_shortcode( $atts ) {
 
 	ob_start();
 	?>
-	<section id="iuc-members" class="iuc-members" aria-label="Medlemsföretag">
+	<section id="iuc-members" class="iuc-members alignwide" aria-label="Medlemsföretag"><?php /* ÄNDRAT: alignwide, som Nyheter & event. */ ?>
 		<p class="iuc-members-lead">
 			Företagen som är medlemmar i IUC Syd. Sök eller välj ett kort för att se mer om företaget.
 		</p>
@@ -330,7 +412,8 @@ function iuc_member_companies_shortcode( $atts ) {
 				</p>
 			</div>
 		<?php else : ?>
-			<ul class="iuc-members-grid">
+			<?php /* ÄNDRAT: data-next pekar på nästa sida. Skriptet använder den för att ladda fler företag. */ ?>
+			<ul class="iuc-members-grid" aria-live="polite"<?php echo $current < $pages ? ' data-next="' . esc_url( add_query_arg( 'sida', $current + 1, remove_query_arg( array( 'sida', 'foretag' ) ) ) ) . '"' : ''; ?>>
 				<?php foreach ( $items as $id ) : ?>
 					<?php $fields = iuc_mem_public_fields( $id ); ?>
 					<li class="iuc-members-card">
@@ -351,24 +434,11 @@ function iuc_member_companies_shortcode( $atts ) {
 				<?php endforeach; ?>
 			</ul>
 
-			<?php if ( $pages > 1 ) : ?>
-				<nav class="iuc-members-pagination" aria-label="Bläddra bland företag">
-					<?php if ( $current > 1 ) : ?>
-						<a class="iuc-members-page-link" rel="prev" href="<?php echo esc_url( $page_url( $current - 1 ) ); ?>">&larr; Föregående</a>
-					<?php else : ?>
-						<span class="iuc-members-page-link is-disabled" aria-disabled="true">&larr; Föregående</span>
-					<?php endif; ?>
-
-					<span class="iuc-members-page-status">
-						Sida <?php echo esc_html( (string) $current ); ?> av <?php echo esc_html( (string) $pages ); ?>
-					</span>
-
-					<?php if ( $current < $pages ) : ?>
-						<a class="iuc-members-page-link" rel="next" href="<?php echo esc_url( $page_url( $current + 1 ) ); ?>">Nästa &rarr;</a>
-					<?php else : ?>
-						<span class="iuc-members-page-link is-disabled" aria-disabled="true">Nästa &rarr;</span>
-					<?php endif; ?>
-				</nav>
+			<?php if ( $current < $pages ) : ?>
+				<?php /* ÄNDRAT: ingen sidnumrering. Bara en länk för den som har JavaScript avstängt. */ ?>
+				<noscript>
+					<p><a class="iuc-members-page-link" rel="next" href="<?php echo esc_url( $page_url( $current + 1 ) ); ?>">Visa fler företag</a></p>
+				</noscript>
 			<?php endif; ?>
 		<?php endif; ?>
 	</section>
